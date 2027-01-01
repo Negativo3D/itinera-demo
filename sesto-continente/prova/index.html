@@ -388,6 +388,12 @@
   .ag-emergenza{border-radius:16px}
   #nuova button{border-radius:999px}
   .segno-in{font-weight:500}
+  .t-logo{height:44px;max-width:120px;object-fit:contain;flex:none}
+  .t-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--teal);color:#fff;
+    font-family:var(--sans);font-size:1rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .t-badge b{font-weight:700}
+  .home{padding-top:4px}
+  .btn.wa{background:#25d366;border-color:#25d366;color:#fff}
   /* Home: tutto in una schermata */
   .home .o-testa{padding:16px 18px;margin:10px 0 0;border-radius:22px}
   .home .o-grande{font-size:1.85rem}
@@ -592,7 +598,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"boFHYGgI+pZVfGF3IpZA3w==","iv":"lMWcrJfuQkYazoUS","ct":"L16nbtfCzy6Xog8LfvjPtUp3SWHww2MjolzrFE5huyNVinIQr1JFwfP9e9We2Tjbutpao2z3BqxYt7KIB0hGl+R1/sY6uBFYTmzDbJp9/K3pddu1dgHxna5FWOWHruCq5loBvAzoFMUXKiquKEDk4JZhpGE9jihbkPYhgMESEm4jX+0Dpan/qugA8yyYMz2uK1hW883LPUrNsIVrCELWDPN0SUBsOkS8L7Qkva5qBqvvHgH7r5yPfyxwFpt42QzTY1952gw3NgwGUV+b1elPOYm3sDBLw/xqWEb01/zWMGoCh7dN4Khv9nzh1T9xlXusD3VbwFhabXzwfu3zBNoN4nLe/dZj6uorztA0YZgSyRfU39/1jsnKNlRfsPHtzW0bsuFPOt0tDw2QpmUMPPN6FtlEHuRygl5JxfZezurBcAyydvaCX1sUqf5iCaXmESJX8qDjvR7JWaiXlMWkVdgZT3LKOh0W1nAoNMNjtD5lqCTrzqHjU2ZPdbGZEkOCZdt9yt4="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"95GJVdxOaE34jneYMkneHA==","iv":"brX8aeMG2SOhp9Pw","ct":"Sire0JOS8RknqS2zkafraiVNTIFp+Tkl3OpS2EB8TuiAac15L1DOIVTKQbLwULYZvPublqDQSrwnNqhaVlradOEQ+SXNRjYt/p9f/qmmIiHppZfZv47N1EOjpjOlV5KUFz2bbhI+OpfdSc61q9t3VT9Rec/Pa3nwT4L/pYhTJ+wL0bunNbq0NryJS0IzVDRriX3WfplpOBQxFBMMAaSTpzAE3TVpEsBINwBSUBzFWeDAd1bz9I4rB0E4pXsVkka+L+NURI8oJyN9keZTNs3Sz+IsrHPo42Auuy0/bc5Wz9+0ZBt0iEv6HFN/YYg+CLq8fd8vZfIjizKAXJCUlnu6GvjBeRMN02+k6UQrLdIbjkr+NYtWxb5jWJ5wjx679M7VVtaIJUXNM/1VOdMdRDhLl4N/fvEUsn0wsmljlmCAknISLibBWum2Wga41+cy86unLbm5tkFMmQJuINWMAKDkomXQq6CCL55Ja+anKT3uR+yMxM/+OqDIu8mjd+0GKN6yqBE="}</script>
 
 <script>
 'use strict';
@@ -603,7 +609,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010104';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010106';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -867,7 +873,7 @@ function render(){
   const corpo = ({ oggi:vistaOggi, programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio, agenzia:vistaAgenzia }[S.tab] || vistaOggi)();
   app.innerHTML = `
     <header class="topbar ${S.tab === 'luoghi' ? 'sopra-mappa' : ''}"><div class="wrap">
-      <span class="dot"></span><div class="brand">${esc((D.viaggio && D.viaggio.titolo) || MARCHIO.app.nome)}</div>
+      ${S.tab === 'oggi' ? testataHome() : `<span class="dot"></span><div class="brand">${esc((D.viaggio && D.viaggio.titolo) || MARCHIO.app.nome)}</div>`}
       <span id="pill">${pillHTML()}</span>
       <button class="iconbtn" data-a="impostazioni" aria-label="Impostazioni">${ic('gear')}</button>
     </div></header>
@@ -1082,14 +1088,6 @@ function vistaOggi(){
   const notte = tappaDellaNotte(oggi), hotel = notte && alloggioDiTappa(notte.id);
   const gOggi = giorni.find(g => g.data === oggi), gDomani = giorni.find(g => g.data === domaniISO);
   const totale = giorniTra(v.partenza, v.ritorno) + 1;
-  let testa;
-  if(prima){ const n = giorniTra(oggi, v.partenza);
-    testa = `<div class="eyebrow">${n <= 1 ? 'Ci siamo' : 'Conto alla rovescia'}</div><div class="o-grande">${n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`}</div>
-      <div class="o-sotto">${fmtD(v.partenza, { weekday:'long', day:'numeric', month:'long' })} → ${fmtD(v.ritorno, { day:'numeric', month:'long' })}</div>`; }
-  else if(!dopo){ const n = giorniTra(v.partenza, oggi) + 1;
-    testa = `<div class="eyebrow">Giorno ${n} di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}</div><div class="o-grande">${saluto()}</div>
-      <div class="o-sotto">${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</div>`; }
-  else testa = `<div class="eyebrow">Viaggio concluso</div><div class="o-grande">Bentornati!</div><div class="o-sotto">${totale} giorni di viaggio, ${tappeNotte().length} città.</div>`;
   // prima di partire: il volo d'andata in evidenza
   const andata = vis('voli').filter(x => x.tipo === 'andata').sort(ordineTratte)[0];
   const ora = s => s ? s.slice(11, 16) : '';
@@ -1103,12 +1101,21 @@ function vistaOggi(){
     ['tab', 'cal', 'Programma', `${giorni.length} giorni`, 'programma', 'var(--teal)'],
     ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--teal)']] : [])
   ];
-  return `<div class="o-testa">${AGENZIA.logo ? `<img class="o-logo" src="${esc(AGENZIA.logo)}" alt="">` : ''}${testa}</div>
-    ${!dopo ? orologiHTML() : ''}
+  return `    ${!dopo ? orologiHTML() : ''}
     ${voloAndata}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
     `;
+}
+/* in Home la barra in alto mostra il logo dell'agenzia e un badge: quanti giorni mancano, o a che giorno del viaggio siamo */
+function testataHome(){
+  const v = D.viaggio || {}, oggi = oggiISO(), totale = giorniTra(v.partenza, v.ritorno) + 1, notte = tappaDellaNotte(oggi);
+  let b;
+  if(oggi < v.partenza){ const n = giorniTra(oggi, v.partenza); b = n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`; }
+  else if(oggi <= v.ritorno) b = `Giorno <b>${giorniTra(v.partenza, oggi) + 1}</b> di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}`;
+  else b = 'Bentornati!';
+  return `${AGENZIA.logo ? `<img class="t-logo" src="${esc(AGENZIA.logo)}" alt="${esc(AGENZIA.nome || '')}">` : '<span class="dot"></span>'}
+    <div class="brand"><span class="t-badge">${b}</span></div>`;
 }
 /* ---------- programma: tutti i giorni ---------- */
 function vistaProgramma(){
@@ -1125,7 +1132,7 @@ function vistaProgramma(){
 function schedaAgenzia(){
   const a = AGENZIA; if(!a.nome) return '';
   const tel = n => String(n || '').replace(/[^+\d]/g, '');
-  const wa = n => { let d = String(n || '').replace(/\D/g, ''); if(/^3\d{8,9}$/.test(d)) d = '39' + d; return d ? 'https://wa.me/' + d : ''; };
+  const wa = n => { if(linkOk(n)) return linkOk(n); let d = String(n || '').replace(/\D/g, ''); if(/^3\d{8,9}$/.test(d)) d = '39' + d; return d ? 'https://wa.me/' + d : ''; };
   const c = MARCHIO.consulente || {};
   const social = [['instagram', 'Instagram'], ['facebook', 'Facebook']].filter(([k]) => linkOk(a[k]));
   return `<div class="blocco agenzia">
@@ -1139,8 +1146,9 @@ function schedaAgenzia(){
         </div></div>` : ''}
       ${tel(a.emergenza) ? `<a class="ag-emergenza" href="tel:${esc(tel(a.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio${a.emergenzaOrari ? ' · ' + esc(a.emergenzaOrari) : ''}</b><br>${esc(a.emergenza)}</span></a>` : ''}
       <div class="bottoni">
-        ${tel(a.telefono) ? `<a class="btn ${c.nome ? '' : 'maps'}" href="tel:${esc(tel(a.telefono))}">${ic('telefono')}Agenzia</a>` : ''}
-        ${wa(a.whatsapp) ? `<a class="btn" href="${esc(wa(a.whatsapp))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : a.email ? `<a class="btn" href="mailto:${esc(a.email)}">${ic('invia')}Scrivi</a>` : ''}
+        ${tel(a.telefono) ? `<a class="btn ${c.nome ? '' : 'primary'}" href="tel:${esc(tel(a.telefono))}">${ic('telefono')}Chiama</a>` : ''}
+        ${wa(a.whatsapp) ? `<a class="btn ${c.nome ? '' : 'wa'}" href="${esc(wa(a.whatsapp))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}
+        ${a.email ? `<a class="btn ${tel(a.telefono) && wa(a.whatsapp) ? 'full2' : ''}" href="mailto:${esc(a.email)}">${ic('link')}Scrivi una email</a>` : ''}
         ${linkOk(a.sito) ? `<a class="btn full2" href="${esc(a.sito)}" target="_blank" rel="noopener">${ic('link')}Sito dell'agenzia</a>` : ''}
         ${social.map(([k, t]) => `<a class="btn" href="${esc(a[k])}" target="_blank" rel="noopener">${ic('link')}${t}</a>`).join('')}
       </div>
