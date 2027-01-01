@@ -690,7 +690,23 @@
   .m-barra{display:flex;align-items:center;height:50px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(60,64,67,.3);padding:0 6px 0 16px;gap:10px}
   .m-barra input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:1.02rem;color:var(--ink);height:100%}
   .m-barra input::placeholder{color:#5f6368}
-  .m-lente{color:var(--teal);display:grid;font-size:1.2rem}
+  .m-lente{display:grid;flex:none} .m-lente img{width:28px;height:28px;border-radius:7px;object-fit:cover}
+  .m-barra{padding:0 5px 0 12px!important;gap:8px!important}
+  .m-mic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:none;color:#1f1f1f;font-size:1.25rem}
+  .m-mic.ascolta{color:#fff;background:#d93025;animation:ascolta 1.2s ease-in-out infinite}
+  @keyframes ascolta{50%{box-shadow:0 0 0 7px rgba(217,48,37,.18)}}
+  .m-io{flex:none;width:40px;height:40px;display:grid;place-items:center;background:none;padding:0}
+  .m-barra .m-io .av{width:34px!important;height:34px!important;min-height:0;border-radius:50%!important;padding:0}
+  .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--teal);color:#fff;font-weight:600;font-size:.95rem}
+  .av img{width:100%;height:100%;object-fit:cover;display:block} .av svg{width:60%;height:60%}
+  .av.grande{width:84px;height:84px;font-size:2rem} .av.mini{width:20px;height:20px;font-size:.62rem;box-shadow:0 0 0 1.5px #fff}
+  #mappa-box.cerca .m-io{display:none}
+  .gp-av{position:absolute;right:-7px;top:-6px;z-index:2} .gp.piccolo .gp-av{display:none}
+  .foto-prof{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 18px;text-align:center}
+  .foto-prof b{font-weight:500;font-size:1.2rem} .foto-prof small{color:var(--muted)}
+  .foto-prof label{position:relative;cursor:pointer} .foto-prof input{display:none}
+  .foto-prof .cam{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;box-shadow:0 0 0 3px #fff;font-size:.95rem}
+  .pc-chi{display:flex;align-items:center;gap:7px}
   .m-indietro,.m-x{display:none;width:40px;height:40px;border-radius:50%;place-items:center;color:#5f6368;font-size:1.2rem;background:none}
   .m-indietro svg{transform:rotate(90deg)}
   #mappa-box.cerca .m-indietro,#mappa-box.cerca .m-x{display:grid} #mappa-box.cerca .m-lente{display:none} #mappa-box.cerca .m-barra{padding-left:4px}
@@ -881,7 +897,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"s3WrlwDbnKB8h7t9xM/ESA==","iv":"pvXUggM1uVQU991e","ct":"1mROaePoawPJ5c8qz/JUcgDxV+yTU8WdG2MG1kee6sCW6QdMsM9hcLhI/E3HbIyJry7jtES7zZScJJr4oEnPg+Z7VrjvSEonxoXo79P9w5UUpxXE9cGS4xzVfKEUQBZvJjVpcCwpwmAfmJ5xDBabDMufX8HxBWCDVdZKhkXECbAB1pGDF41dHmvPwmXLgEQu49cBSKVYlZDs/mDfaHnmmAfaSzOCCL36ek+tPnw6uCPwP3T43GcZoAeE7v9hn1/dnDctgBog5v86AkDEO8xOhcHUpw5TKtjupOw1kvgS6cAkQpklJxZLR1pN+NlGo21NZcAGpx/WJ5QDNhYYiM/Zbe9ASfGaddnlfx04nWu8uY8YNO3Jc9y24L64wTF4AxcwqOJgCATCgIr6rdZOaNoE7gjksdWsWbt1vajXA4vl7A5wQwfJjjeb4h0zxCLITljQ7bycnPW1nHp236lrPomAYwW9qK3gq+XvsLUuRbSUwjsXs+2fPQyD94eZfOswjI1Dl3U="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"jhGmi8eXuxLZnSXKxlVk5w==","iv":"aF/E62SP5g4jTeUu","ct":"fuYzWqcafwu4A7HB76OebJQ75bC7/d9N++DCEY5D7o4Eio4xQ9089bIwWsx3Omz4KBHsP7Rd8KaoiXejeRcn1wFHbJaqVicSnaqSYv03hijIX6/jhnFq7Hnu7r3Rk83+WVCD0G8KhkfMgbALS1gUmlb+pQVaSqb2ahBvBkzf1jLbfj4V6ha2GVQ2gTn6HGAsKoGHfHjiA1nvXuxqEPbYVs/lArzKhOx7ea2lmZqxZkD7MJbsaUtgzvvOTSm9yiV+TLQyZeOijIb7zZ2QCDXmrVgSkjrCyZ3PO/F3Qmf49Ozm0B4WVUi9ADQAYqP7eopUg4yRSpSwhW4emfZB8GCTC+v1W3ehrHzoADb+cc590PiL57fcHD7U3+NI2w+nU3K7FTiFi+qgRbIybg/X4x4Nguu/A/bryxbLrqPj9c5l6sN2N8W+CDanUT+Qkb7/VZt/tBR+63efWhSiMx0ZuoEUOIwzt5g11PNM4urd4n93C+sIo/BwG+fW6mxp7nYEE2WgOyQ="}</script>
 
 <script>
 'use strict';
@@ -892,7 +908,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.7.202701011718';
+const VERSIONE = '4.8.202701011723';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -946,6 +962,26 @@ const cambio = () => Number(D.viaggio && D.viaggio.cambio) || 177;
 const inEuro = s => s.valuta === 'JPY' ? Number(s.importo || 0) / cambio() : Number(s.importo || 0);
 const io = () => cfg.io || '';
 const nomeDi = id => { const p = trova('viaggiatori', id); return p ? p.nome : ''; };
+/* foto del profilo del viaggiatore (campo foto: immagine piccola, 160 px, nel record del viaggiatore: passa dal cloud cifrata); senza foto l'iniziale */
+function avatar(id, cls = ''){
+  const p = id && trova('viaggiatori', id), ini = esc(((p && p.nome) || '?').slice(0, 1).toUpperCase());
+  return p && p.foto ? `<span class="av ${cls}"><img src="${esc(p.foto)}" alt=""></span>` : `<span class="av ${cls} vuoto">${p ? ini : ic('persona')}</span>`;
+}
+function fotoProfilo(file){
+  if(!file || !io()) return;
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => {
+    const L = 160, c = document.createElement('canvas'); c.width = c.height = L;
+    const s = Math.min(im.naturalWidth, im.naturalHeight);
+    c.getContext('2d').drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, L, L);
+    URL.revokeObjectURL(url);
+    const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); r.foto = c.toDataURL('image/jpeg', .82);
+    salva('viaggiatori', r); ridisegnaAvatarMappa(); render();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); alert('Non riesco a leggere questa immagine.'); };
+  im.src = url;
+}
+function ridisegnaAvatarMappa(){ const b = document.querySelector('#mappa-su .m-io'); if(b) b.innerHTML = avatar(io()); }
 const tappa = id => trova('tappe', id) || { citta:'', colore:'#888' };
 const tappeNotte = () => vis('tappe').filter(t => !t.solo).sort((a, b) => a.dal.localeCompare(b.dal));
 
@@ -1097,6 +1133,8 @@ function linkInvito(){
 /* =========================== VISTE =========================== */
 /* Icone a linea, stesso tratto delle app O&M. */
 const ICO = {
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  foto:'<path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
   persona:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
   lucchetto:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   mirino:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
@@ -1322,7 +1360,9 @@ function htmlSegno(rec, tipo, compatto, n){
   const col = n ? accento() : tipo === 'alloggi' ? GCOL.hotel : (GCOL[rec.cat] || GCOL.altro);
   const icona = tipo === 'alloggi' ? 'letto' : (CAT[rec.cat] || CAT.altro)[0];
   const dentro = n ? `<b>${n}</b>` : ic(icona);
-  return `<div class="gp ${compatto ? 'piccolo' : ''}" style="--c:${esc(col)}"><span class="gp-g"><svg viewBox="0 0 28 38" aria-hidden="true"><path d="${GOCCIA}"/></svg><span class="gp-i">${dentro}</span></span>${compatto ? '' : `<span class="gp-t">${esc(breve(rec.nome))}</span>`}</div>`;
+  const chi = !n && tipo !== 'alloggi' && rec.da && trova('viaggiatori', rec.da);
+  const av = chi && chi.foto ? `<span class="gp-av">${avatar(rec.da, 'mini')}</span>` : '';
+  return `<div class="gp ${compatto ? 'piccolo' : ''}" style="--c:${esc(col)}"><span class="gp-g">${av}<svg viewBox="0 0 28 38" aria-hidden="true"><path d="${GOCCIA}"/></svg><span class="gp-i">${dentro}</span></span>${compatto ? '' : `<span class="gp-t">${esc(breve(rec.nome))}</span>`}</div>`;
 }
 /* cosa c'è sulla mappa: filtro Tutti, Da vedere (non nel programma), Programma, Hotel, oppure un giorno (con il percorso) */
 function hotelMappa(){
@@ -1362,9 +1402,12 @@ function disegnaSegni(){
 /* ricerca nella barra in alto, come in Google Maps: si tocca, si scrive, i risultati compaiono sotto */
 function barraMappa(){
   const b = document.querySelector('#mappa-su .m-barra'); if(!b || b.dataset.pronta) return; b.dataset.pronta = '1';
-  b.innerHTML = `<button class="m-indietro" data-a="chiudiCerca" aria-label="Chiudi la ricerca">${ic('chev')}</button><span class="m-lente">${ic('cerca')}</span>
-    <input id="mcerca-q" type="text" placeholder="Cerca un luogo" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Cerca un luogo">
-    <button class="m-x" data-a="svuotaCerca" aria-label="Cancella">${ic('x')}</button>`;
+  // come la barra di Google Maps: logo (quello dell'agenzia), "Cerca qui", microfono e il tondo con la foto di chi usa il telefono
+  b.innerHTML = `<button class="m-indietro" data-a="chiudiCerca" aria-label="Chiudi la ricerca">${ic('chev')}</button><span class="m-lente"><img src="icona-180.png?v=3" alt=""></span>
+    <input id="mcerca-q" type="text" placeholder="Cerca qui" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Cerca qui">
+    <button class="m-x" data-a="svuotaCerca" aria-label="Cancella">${ic('x')}</button>
+    <button class="m-mic" data-a="dettaCerca" aria-label="Cerca con la voce">${ic('mic')}</button>
+    ${io() || AGENZIA.nome ? `<button class="m-io" data-a="impostazioni" aria-label="Il tuo profilo">${avatar(io())}</button>` : ''}`;
   document.getElementById('mcerca-q').addEventListener('focus', apriCercaMappa);
   document.getElementById('m-posizione').innerHTML = ic('mirino');
 }
@@ -1398,7 +1441,7 @@ function chipsMappa(){
     + (oggi && !gm ? `<button data-a="mappaGiorno" data-id="${oggi.id}">Oggi</button>` : '')
     + c.map(([k, n, i]) => `<button class="${S.filtro === k ? 'on' : ''}" data-a="filtroMappa" data-v="${S.filtro === k ? 'tutti' : k}">${ic(i)}${n}</button>`).join('');
 }
-function aggiornaMappa(){
+function aggiornaMappa(){ ridisegnaAvatarMappa();
   const box = document.getElementById('mappa-box');
   if(!box) return;
   const mostra = !!(cfg.codice && D && S.tab === 'luoghi');
@@ -2354,7 +2397,7 @@ function foglioScheda(){
   return `<div class="pc-testa"><span class="au-ic" style="background:${col}">${ic(c[0])}</span>
       <div class="pc-t"><h2>${esc(r.nome)}</h2><p>${esc(sotto)}</p></div>
       <button class="iconbtn" data-a="chiudi" aria-label="Chiudi">${ic('x')}</button></div>
-    <p class="pc-chi">${hotel ? (r.stato === 'prenotato' ? 'Hotel prenotato' : 'Hotel scelto') : chiAggiunse(r).replace(/^aggiunto/, 'Salvato').replace(/^proposto/, 'Proposto')}</p>
+    <p class="pc-chi">${!hotel && r.da && trova('viaggiatori', r.da) ? avatar(r.da, 'mini') : ''}${hotel ? (r.stato === 'prenotato' ? 'Hotel prenotato' : 'Hotel scelto') : chiAggiunse(r).replace(/^aggiunto/, 'Salvato').replace(/^proposto/, 'Proposto')}</p>
     <div id="pc-google" data-k="${k}" data-id="${id}">${GKEY ? infoGoogleHTML(INFO_G.get(k + ':' + id), 'su') : ''}</div>
     <div class="pc-azioni">
       <a class="pc-b pieno" href="${esc(navLuogo(r))}" target="_blank" rel="noopener">${ic('naviga')}Indicazioni</a>
@@ -2525,7 +2568,10 @@ function foglioGiorno(){
 function foglioImpostazioni(){
   // nelle app delle agenzie: solo condividere il viaggio, uscire e la versione (il resto era dell'app di famiglia)
   if(AGENZIA.nome) return `${testaFoglio('Impostazioni')}
-    <div class="blocco io-sono"><span class="cs-ini">${esc((nomeDi(io()) || '?').slice(0, 1).toUpperCase())}</span><div><b>${esc(nomeDi(io()) || '—')}</b><small>Questo telefono è tuo: le tue modifiche portano il tuo nome.</small></div></div>
+    ${io() ? `<div class="foto-prof"><label aria-label="Cambia la foto del profilo">${avatar(io(), 'grande')}<span class="cam">${ic('foto')}</span><input type="file" accept="image/*" data-foto="1"></label>
+      <div><b>${esc(nomeDi(io()) || '—')}</b><br><small>${trova('viaggiatori', io()).foto ? 'Tocca la foto per cambiarla' : 'Tocca per mettere una tua foto: la vedranno i compagni di viaggio'}</small></div>
+      ${trova('viaggiatori', io()).foto ? `<button class="btn ghost" data-a="togliFoto">Togli la foto</button>` : ''}</div>` : ''}
+    <p class="nota-pie">Questo telefono è tuo: le tue modifiche portano il tuo nome.</p>
     <p class="nota-pie">Per aggiungere un compagno di viaggio o cambiare telefono chiedi a ${esc(AGENZIA.nome)}.</p>
     <button class="btn danger full" style="margin-top:22px" data-a="esci">Esci da questo telefono</button>
     <p class="nota-pie">Toglie il viaggio da questo telefono. Per riaprirlo serve di nuovo il link o il QR dell'agenzia.</p>
@@ -2706,6 +2752,18 @@ const A = {
       catch(e){ alert('Il file non è una copia di questa app.'); } }); };
     inp.click();
   },
+  togliFoto(){ const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); delete r.foto; salva('viaggiatori', r); ridisegnaAvatarMappa(); render(); },
+  dettaCerca(){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition, inp = document.getElementById('mcerca-q'), mic = document.querySelector('.m-mic');
+    // senza riconoscimento vocale nel browser si apre la tastiera, che ha il suo microfono per dettare
+    if(!SR){ inp.focus(); return; }
+    if(S.ascolto){ try{ S.ascolto.stop(); }catch(e){} return; }
+    const r = new SR(); r.lang = 'it-IT'; r.interimResults = true; r.maxAlternatives = 1; S.ascolto = r;
+    apriCercaMappa(); mic.classList.add('ascolta'); inp.placeholder = 'Ti ascolto…';
+    r.onresult = ev => { const testo = [...ev.results].map(x => x[0].transcript).join(''); inp.value = testo; cercaDigitata(inp); };
+    r.onend = r.onerror = () => { S.ascolto = null; mic.classList.remove('ascolta'); inp.placeholder = 'Cerca qui'; };
+    try{ r.start(); }catch(e){ S.ascolto = null; mic.classList.remove('ascolta'); inp.focus(); }
+  },
   esci(){
     if(!confirm('Cancellare i dati del viaggio da questo telefono? Restano nel cloud e negli altri telefoni.')) return;
     [CFG_KEY, DATI_KEY, SEME_KEY].forEach(k => localStorage.removeItem(k));
@@ -2796,6 +2854,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const el = e.target;
+  if(el.dataset.foto){ fotoProfilo(el.files && el.files[0]); el.value = ''; return; }
   if(!(el.dataset.ed || el.dataset.cfg)) return;
   clearTimeout(attesaCampo);
   salvaCampo(el);
