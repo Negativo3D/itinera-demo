@@ -625,6 +625,62 @@
     10%{opacity:.95}100%{opacity:.85;transform:translate(calc(var(--x) + var(--g)),1000px) rotate(540deg) scale(var(--s))}}
   @keyframes a-titolo{to{opacity:1;transform:none}}
   @keyframes a-via{to{opacity:0;visibility:hidden}}
+
+  /* ---------- programma a giorni ---------- */
+  .pg-giorni{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:2px 16px 6px;scroll-behavior:smooth}
+  .pg-giorni::-webkit-scrollbar{display:none}
+  .pg-g{flex:none;width:52px;padding:8px 0 7px;border-radius:16px;background:var(--surface);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+  .pg-g i{font-style:normal;font-size:.74rem;text-transform:capitalize} .pg-g b{font-size:1.2rem;font-weight:500;color:var(--ink)}
+  .pg-g .pg-punto{width:6px;height:6px;border-radius:50%;background:var(--c);margin-top:3px}
+  .pg-g.oggi b{color:var(--teal)}
+  .pg-g.on{background:var(--teal);color:#fff} .pg-g.on b{color:#fff} .pg-g.on .pg-punto{background:#fff}
+  .pg-testa{margin:14px 2px 10px} .pg-testa h2{margin:0;font-family:var(--disp);font-weight:500;font-size:1.45rem}
+  .pg-testa p{margin:3px 0 0;color:var(--muted);text-transform:none}
+  .pg-hotel{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:6px 12px 6px 9px;border-radius:999px;background:color-mix(in srgb,#2e9e5b 12%,#fff);color:#1f6e40;font-size:.9rem;max-width:100%}
+  .pg-hotel span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .pg-hotel svg{flex:none}
+  .pg-mini{display:block;width:100%;position:relative;padding:0;border-radius:var(--r);overflow:hidden;margin-bottom:6px;
+    background:color-mix(in srgb,var(--teal) 6%,#eef3f6);background-image:radial-gradient(color-mix(in srgb,var(--teal) 14%,transparent) 1px,transparent 1.5px);background-size:16px 16px}
+  .pg-mini>svg{display:block;width:100%;height:150px}
+  .pg-mini-vai{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#fff;color:var(--ink);font-size:.82rem;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+  .pg-lista{display:flex;flex-direction:column}
+  .pg-t{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+  .pg-t-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 2px;background:none;text-align:left;color:var(--ink)}
+  .pg-n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:600;font-size:.95rem}
+  .pg-n svg{font-size:1.05rem}
+  .pg-n.vuoto{background:var(--surface);color:var(--teal)}
+  .pg-t-t{min-width:0;display:flex;flex-direction:column} .pg-t-t b{font-weight:500;line-height:1.25}
+  .pg-t-t small{color:var(--muted);font-size:.84rem;margin-top:2px}
+  .pg-vai{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--teal);font-size:1.15rem}
+  .pg-azioni{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .pg-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:var(--surface);margin-bottom:12px}
+  .pg-in>svg{color:var(--teal)} .pg-in span{flex:1;min-width:0} .pg-in b{font-weight:500}
+  /* fogli: aggiungi al giorno, cerca, metti nel programma */
+  .chips.quando{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;overflow:visible}
+  .ora-l{display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);height:38px}
+  .ora-l.on{border-color:var(--teal);color:var(--ink)} .ora-l input{border:0;background:none;font:inherit;color:inherit;width:6.2em;padding:0}
+  .cerca-in{display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 14px;height:50px;border-radius:999px;background:var(--surface);color:var(--muted)}
+  .cerca-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1.02rem;color:var(--ink);outline:none}
+  .sa-lista{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .sa-riga>svg:last-child{color:var(--teal);flex:none}
+  .au-ic.g-ic{background:#fff;color:#d93025;box-shadow:inset 0 0 0 1px var(--line)}
+  .nota-nuova{display:flex;gap:8px;margin-top:6px} .nota-nuova input{flex:1;min-width:0;font-size:1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .q-giorni{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:6px -4px 0;padding:2px 4px 6px}
+  .q-giorni button{flex:none;min-width:64px;padding:8px 6px;border-radius:14px;background:var(--surface);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;border:2px solid transparent}
+  .q-giorni button i{font-style:normal;font-size:.74rem;text-transform:capitalize} .q-giorni button b{font-size:1.15rem;font-weight:500;color:var(--ink)}
+  .q-giorni button small{font-size:.7rem;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .q-giorni button.qui{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+  .q-giorni button.on{background:var(--teal);color:#fff;border-color:var(--teal)} .q-giorni button.on b{color:#fff}
+  /* mappa: barra di ricerca e filtri sopra la mappa */
+  #mappa-filtri{display:flex;flex-direction:column;gap:8px}
+  .m-cerca{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:999px;background:#fff;color:var(--muted);font-size:1rem;box-shadow:0 2px 10px rgba(19,33,51,.18);text-align:left}
+  .m-cerca svg{color:var(--teal);font-size:1.2rem}
+  #mappa-filtri .chips{margin:0;padding:0 0 2px}
+  #mappa-filtri .chips button{background:#fff;box-shadow:0 2px 8px rgba(19,33,51,.16)}
+  #mappa-filtri .chips button.on{background:var(--teal);color:#fff}
+  #mappa-filtri .chips button.giorno{display:inline-flex;align-items:center;gap:6px}
+  .segno-in.num{padding:5px 12px 5px 5px} .segno-in.num.compatto{padding:5px}
+  .segno-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700}
+  .segno.luogo .segno-in.num{border-color:var(--c)}
   #alba.attesa{animation:none}
   #alba.attesa *{animation-play-state:paused !important}
   @media (prefers-reduced-motion:reduce){ #alba{display:none} }
@@ -732,15 +788,15 @@
 <div id="app"></div>
 <div id="mappa-box" hidden>
   <div id="mappa"></div>
-  <div id="mappa-filtri" class="chips"></div>
+  <div id="mappa-filtri"></div>
   <div id="mappa-aiuto" hidden><span id="mappa-aiuto-t">Tocca sulla mappa il punto del nuovo luogo</span><button data-a="annullaPunto">Annulla</button></div>
   <button id="mappa-piu" data-a="nuovoPunto" aria-label="Aggiungi un luogo"></button>
 </div>
 
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
-<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
+<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"X1CI3bxVws7P3k66ZVlSEg==","iv":"sGmgf4KYsWVIKK0N","ct":"saKhgQ1jkTNkEt3VUmJ4SEIvwIYHNItpby3iK1zEgqfPHM75S1q7UpKZVd9QP+fsbgIjiE0asfKWDhoLR4iSQpRl/KbWVz7e+7QlAUS8hTJXVCQYDck6qgwkHXrZyTyyP9wcC6pGSFYkRbG83QePaE0V+pUpc6LbSY2IiFFHE9w/QzBZMNxN3QR8eTpZrLqzECwN2LbpbllQ1Kt9VNzlynz9Kopi7PS1QYiSEEVFlHDvuz47NWAqEFjcWzdeWV2Bm3GDaYMSJeWSVb/WrlGMPuXiuCtn4CmP0CVKIo0SU4BtYUW40MuKEDYN7B9aEGU3EBmpLmoR05DdXM3pOQcnnwJWs/+gaXNAEtIUVd/kHxQMp/FXnIg9Nj0ZaVZowzwAoaw7fLFkCVA76m1GRuEqv7iINrUnXJ3Y512rbwVF6PRI9Az8uinUaa8/E0KTOWQ6UUzT/EGur7fyjllAOhRqSWK337o+DcC3rmGOrMDB3LwFeG9YfzThKHDY89mmYxJxc78="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"/bDH2Aa0pabSJK00rZu5Fg==","iv":"0EMBJ+ry5+Ji5KZU","ct":"FzJPIAG+Q5sb3vASkl33XkEsnfF1123IEhZvcQD7b1oRCbEAamC3qDh7qXjr5bOjNHWhjcH7axWngcw+c2jGK/mOhiGO0pXOUYRq3FsK5N5FvTqzVN8V3WzdKUfrZt3noVzYvJtFIma8RcKYwfiJsTtBn7GdMkZVr15iXfizLCgrpX5pF8ptprdtvdGyuH7WZIdW3LyU73cfB3jX8ww2MbFZHOLsxLKcUyME4CY2+z5oV7Gg7mB2IqnOKBwLqQYjXOnCb3uXcw7QRCjMFfHy0dB9EDV2zBLUEoBkZ4M2Hq+5jJLX/HrRIZFe/ih0lfE4o6c1nH3jSue4oOoYxr2OCU91MY+zDkAY4hHrSxlzxS/stvoviqxcfVqmdbMvGr0kJqoIIBMHRbg/FgxZHIDkv4+jEqYu4Upu2bl9f0qoijPPpDBTbsIxfJOd/LWKD5g3tezS0kHGDNcbQdSWMTtzy4Ifz1YQvFkl8vedF3gBJo89VxV/WiFUCqfFKui67d4k0cQ="}</script>
 
 <script>
 'use strict';
@@ -751,7 +807,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.10.202701011039';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '4.0.202701011123';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -776,7 +832,7 @@ let cfg = leggiJSON(CFG_KEY) || {};
 // nelle app delle agenzie il cloud è già impostato dal generatore: il viaggio si allinea da solo con lo Studio dell'agenzia
 if(MARCHIO.cloud && MARCHIO.cloud.url && !cfg.url){ cfg.url = MARCHIO.cloud.url; cfg.key = MARCHIO.cloud.key; cfg.tabella = MARCHIO.cloud.tabella; }
 let D = leggiJSON(DATI_KEY);
-let S = { animProssimo:true, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
+let S = { animProssimo:true, giornoSel:null, filtro:'tutti', giornoMappa:null, vola:null, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
   sync:{ stato:'', ora:null, errore:'' }, erroreBlocco:'', attesa:false, esitoImp:'' };
 function salvaCfg(){ scriviJSON(CFG_KEY, cfg); }
 // campi che i dati di un viaggio più vecchio non hanno (paese, fuso, coordinate delle città…): si aggiungono solo in memoria
@@ -956,6 +1012,9 @@ function linkInvito(){
 const ICO = {
   persona:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
   lucchetto:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cerca:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
+  naviga:'<path d="M12 3 4.5 20l7.5-4 7.5 4z"/>',
+  calpiu:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M12 13v5M9.5 15.5h5"/>',
   servizi:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/>',
   sole:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   pioggia:'<path d="M7 15a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 15.8"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>',
@@ -1041,97 +1100,174 @@ function render(){
     <nav class="tabbar"><div class="wrap">${schede().map(([k, i, n, c]) =>
       `<button class="${S.tab === k ? 'on' : ''} ${c || ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}${c ? '' : `<span>${n}</span>`}</button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
+  const striscia = document.getElementById('pg-giorni'), on = striscia && striscia.querySelector('.on');
+  if(on) striscia.scrollLeft = on.offsetLeft - (striscia.clientWidth - on.offsetWidth) / 2;
   aggiornaMappa();
 }
-/* ---------- mappa (Leaflet + OpenStreetMap/CARTO) ---------- */
-/* centri della mappa: dalle tappe del viaggio (lat, lon, zoom) e da viaggio.centro per la vista d'insieme */
+/* ---------- mappa: Google Maps (con la chiave dell'agenzia in MARCHIO.google) o, senza chiave o senza rete, Leaflet ----------
+   Un solo modo di disegnare (MOT: segno, linea, vola, adatta) per i due motori. La mappa vive in #mappa-box, fuori da #app,
+   e si crea una volta sola per apertura dell'app (con Google ogni creazione è un caricamento della quota). */
+const GKEY = ((MARCHIO.google || {}).chiave || '').trim();
 let CENTRI = { tutte:[[41.9, 12.5], 4] };
 function aggiornaCentri(){
   const c = { tutte: (D && D.viaggio && D.viaggio.centro) || CENTRI.tutte };
   for(const t of vis('tappe')) if(isFinite(t.lat) && isFinite(t.lon) && t.lat !== '' && t.lat != null) c[t.id] = [[+t.lat, +t.lon], +t.zoom || 12];
   CENTRI = c;
 }
-let MAPPA = null, STRATO = null, ULTIMA_CITTA = null;
-function creaMappa(){
-  if(!window.L) return false;
-  aggiornaCentri();
-  MAPPA = L.map('mappa', { zoomControl:false, attributionControl:true, tap:true }).setView(CENTRI.tutte[0], CENTRI.tutte[1]);
-  // Sfondo chiaro Esri (gratuito, senza chiave): base grigio chiaro + nomi in inglese, senza svincoli né cartelli.
-  // Se non risponde passa alla mappa stradale Esri, poi a OpenStreetMap.
-  const ESRI = n => `https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
-  const base = L.tileLayer(ESRI('Canvas/World_Light_Gray_Base'), { maxZoom:19, maxNativeZoom:16, attribution:'&copy; Esri, OpenStreetMap' }).addTo(MAPPA);
-  const nomi = L.tileLayer(ESRI('Canvas/World_Light_Gray_Reference'), { maxZoom:19, maxNativeZoom:16, pane:'overlayPane' }).addTo(MAPPA);
-  let errori = 0;
-  const ripiego = () => {
-    if(++errori < 4 || !MAPPA.hasLayer(base)) return;
-    MAPPA.removeLayer(base); MAPPA.removeLayer(nomi);
-    const strade = L.tileLayer(ESRI('World_Street_Map'), { maxZoom:19, maxNativeZoom:18, attribution:'&copy; Esri, OpenStreetMap' }).addTo(MAPPA);
-    let e2 = 0, ok = 0;
-    strade.on('tileload', () => ok++);
-    strade.on('tileerror', () => { if(++e2 < 4 || ok > 0 || !MAPPA.hasLayer(strade)) return;
-      MAPPA.removeLayer(strade);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(MAPPA); });
-  };
-  base.on('tileerror', ripiego); nomi.on('tileerror', ripiego);
-  L.control.zoom({ position:'bottomleft' }).addTo(MAPPA);
-  STRATO = L.layerGroup().addTo(MAPPA);
-  MAPPA.on('zoomend', disegnaSegni);
-  MAPPA.on('click', e => {
-    if(!S.puntoNuovo) return;
-    S.puntoNuovo = false;
-    const lat = +e.latlng.lat.toFixed(6), lon = +e.latlng.lng.toFixed(6);
-    if(S.sposta){
-      const r = trova('luoghi', S.sposta); S.sposta = null;
-      if(r){ salva('luoghi', { ...r, lat, lon, tappa: tappaVicina(lat, lon) }); S.sheet = { tipo:'dett', k:'luoghi', id:r.id }; }
-    }else S.sheet = { k:'luoghi', base:{ lat, lon, tappa:tappaVicina(lat, lon), cat:CAT[S.cat] ? S.cat : 'vedere' } };
-    render();
+let MAPPA = null, MOT = null, MOTORE = '', AVVIATA = false, ULTIMA_VISTA = null;
+let GOOGLE_PRONTO = null;
+function caricaGoogle(){
+  if(window.google && google.maps && google.maps.importLibrary) return Promise.resolve();
+  if(GOOGLE_PRONTO) return GOOGLE_PRONTO;
+  GOOGLE_PRONTO = new Promise((ok, no) => {
+    const t = setTimeout(() => { GOOGLE_PRONTO = null; no(new Error('Google Maps non risponde')); }, 9000);
+    window.__gmPronto = () => { clearTimeout(t); ok(); };
+    const s = document.createElement('script');
+    s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(GKEY) + '&v=weekly&language=it&loading=async&callback=__gmPronto';
+    s.async = true; s.onerror = () => { clearTimeout(t); GOOGLE_PRONTO = null; no(new Error('Google Maps non raggiungibile')); };
+    document.head.appendChild(s);
   });
-  return true;
+  return GOOGLE_PRONTO;
 }
+// chiave rifiutata da Google (sito non autorizzato, API non attiva, fatturazione): si torna alla mappa di riserva
+window.gm_authFailure = () => { console.warn('Google Maps: chiave rifiutata'); if(MOTORE === 'google') usaRiserva(); };
+function usaRiserva(){
+  const vecchia = document.getElementById('mappa'), nuova = document.createElement('div');
+  nuova.id = 'mappa'; vecchia.replaceWith(nuova);
+  MAPPA = null; MOT = null; MOTORE = ''; ULTIMA_VISTA = null;
+  const via = () => { if(!window.L){ setTimeout(via, 300); return; } MOT = LF; MOTORE = 'leaflet'; LF.crea(); aggiornaMappa(); };
+  via();
+}
+function avviaMappa(){
+  if(AVVIATA) return; AVVIATA = true; aggiornaCentri();
+  if(GKEY && navigator.onLine) caricaGoogle().then(() => { MOT = GG; MOTORE = 'google'; GG.crea(); aggiornaMappa(); }).catch(usaRiserva);
+  else usaRiserva();
+}
+function tocco(lat, lon){
+  if(!S.puntoNuovo) return;
+  S.puntoNuovo = false; lat = +lat.toFixed(6); lon = +lon.toFixed(6);
+  if(S.sposta){
+    const r = trova('luoghi', S.sposta); S.sposta = null;
+    if(r){ salva('luoghi', { ...r, lat, lon, tappa:tappaVicina(lat, lon) }); S.sheet = { tipo:'dett', k:'luoghi', id:r.id }; }
+  }else S.sheet = { k:'luoghi', base:{ lat, lon, tappa:tappaVicina(lat, lon), cat:'vedere' } };
+  render();
+}
+/* Leaflet: sfondo chiaro Esri (gratuito, senza chiave), ripiego sulla mappa stradale Esri e poi OpenStreetMap */
+let STRATO = null;
+const LF = {
+  crea(){
+    const [c, z] = CENTRI.tutte;
+    MAPPA = L.map('mappa', { zoomControl:false, attributionControl:true, tap:true }).setView(c, z);
+    const ESRI = n => `https://server.arcgisonline.com/ArcGIS/rest/services/${n}/MapServer/tile/{z}/{y}/{x}`;
+    const base = L.tileLayer(ESRI('Canvas/World_Light_Gray_Base'), { maxZoom:19, maxNativeZoom:16, attribution:'&copy; Esri, OpenStreetMap' }).addTo(MAPPA);
+    const nomi = L.tileLayer(ESRI('Canvas/World_Light_Gray_Reference'), { maxZoom:19, maxNativeZoom:16, pane:'overlayPane' }).addTo(MAPPA);
+    let errori = 0;
+    const ripiego = () => {
+      if(++errori < 4 || !MAPPA.hasLayer(base)) return;
+      MAPPA.removeLayer(base); MAPPA.removeLayer(nomi);
+      const strade = L.tileLayer(ESRI('World_Street_Map'), { maxZoom:19, maxNativeZoom:18, attribution:'&copy; Esri, OpenStreetMap' }).addTo(MAPPA);
+      let e2 = 0, ok = 0;
+      strade.on('tileload', () => ok++);
+      strade.on('tileerror', () => { if(++e2 < 4 || ok > 0 || !MAPPA.hasLayer(strade)) return;
+        MAPPA.removeLayer(strade); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom:19, attribution:'&copy; OpenStreetMap' }).addTo(MAPPA); });
+    };
+    base.on('tileerror', ripiego); nomi.on('tileerror', ripiego);
+    STRATO = L.layerGroup().addTo(MAPPA);
+    MAPPA.on('zoomend', disegnaSegni);
+    MAPPA.on('click', e => tocco(e.latlng.lat, e.latlng.lng));
+  },
+  zoom: () => MAPPA.getZoom(),
+  pulisci: () => STRATO.clearLayers(),
+  segno(lat, lon, html, cls, z, fn){ const m = L.marker([lat, lon], { icon:L.divIcon({ className:'segno' + cls, html, iconSize:[0, 0], iconAnchor:[0, 0] }), riseOnHover:true, zIndexOffset:z }); m.on('click', fn); STRATO.addLayer(m); },
+  linea(p){ STRATO.addLayer(L.polyline(p, { color:accento(), weight:4, dashArray:'2 9', lineCap:'round', opacity:.9 })); },
+  vola(lat, lon, z){ MAPPA.flyTo([lat, lon], z || MAPPA.getZoom(), { duration:.7 }); },
+  adatta(p){ MAPPA.flyToBounds(L.latLngBounds(p), { paddingTopLeft:[40, 150], paddingBottomRight:[40, 190], duration:.8, maxZoom:16 }); },
+  ridim: () => MAPPA.invalidateSize()
+};
+/* Google Maps: segnaposto in HTML (gli stessi badge di Leaflet) con un OverlayView */
+let SegnoG = null, GSEGNI = [], GLINEA = null, gZoomT = null;
+const GG = {
+  crea(){
+    const g = google.maps, [c, z] = CENTRI.tutte;
+    MAPPA = new g.Map(document.getElementById('mappa'), { center:{ lat:c[0], lng:c[1] }, zoom:z, disableDefaultUI:true, clickableIcons:true,
+      gestureHandling:'greedy', keyboardShortcuts:false, backgroundColor:'#e9eef3' });
+    SegnoG = class extends g.OverlayView {
+      constructor(pos, html, cls, z, fn){ super(); this.pos = pos; const d = this.div = document.createElement('div');
+        d.className = cls; d.innerHTML = html; d.style.cssText = 'position:absolute;z-index:' + (100 + z);
+        d.addEventListener('click', e => { e.stopPropagation(); fn(); }); g.OverlayView.preventMapHitsAndGesturesFrom(d); }
+      onAdd(){ this.getPanes().overlayMouseTarget.appendChild(this.div); }
+      draw(){ const p = this.getProjection().fromLatLngToDivPixel(this.pos); if(p){ this.div.style.left = p.x + 'px'; this.div.style.top = p.y + 'px'; } }
+      onRemove(){ this.div.remove(); }
+    };
+    MAPPA.addListener('zoom_changed', () => { clearTimeout(gZoomT); gZoomT = setTimeout(disegnaSegni, 120); });
+    MAPPA.addListener('click', e => { if(e.placeId){ e.stop(); if(!S.puntoNuovo){ poiGoogle(e.placeId); return; } } tocco(e.latLng.lat(), e.latLng.lng()); });
+  },
+  zoom: () => MAPPA.getZoom() || 12,
+  pulisci(){ GSEGNI.forEach(s => s.setMap(null)); GSEGNI = []; if(GLINEA){ GLINEA.setMap(null); GLINEA = null; } },
+  segno(lat, lon, html, cls, z, fn){ const s = new SegnoG(new google.maps.LatLng(lat, lon), html, 'segno' + cls, z, fn); s.setMap(MAPPA); GSEGNI.push(s); },
+  linea(p){ GLINEA = new google.maps.Polyline({ map:MAPPA, path:p.map(([a, b]) => ({ lat:a, lng:b })), strokeOpacity:0, clickable:false,
+    icons:[{ icon:{ path:'M 0,-1 0,1', strokeOpacity:.95, strokeColor:accento(), strokeWeight:4, scale:2 }, offset:'0', repeat:'13px' }] }); },
+  vola(lat, lon, z){ MAPPA.panTo({ lat, lng:lon }); if(z) MAPPA.setZoom(z); },
+  adatta(p){ const b = new google.maps.LatLngBounds(); p.forEach(([a, c]) => b.extend({ lat:a, lng:c }));
+    MAPPA.fitBounds(b, { top:150, bottom:190, left:40, right:40 });
+    google.maps.event.addListenerOnce(MAPPA, 'idle', () => { if(MAPPA.getZoom() > 16) MAPPA.setZoom(16); }); },
+  ridim(){}
+};
 function tappaVicina(lat, lon){
   let best = (vis('tappe')[0] || {}).id || '', d = 1e9;
   for(const [k, [[a, b]]] of Object.entries(CENTRI)){ if(k === 'tutte') continue; const x = (a - lat) ** 2 + (b - lon) ** 2; if(x < d){ d = x; best = k; } }
   return best;
 }
 const breve = n => n.length > 20 ? n.slice(0, 18).trim() + '…' : n;
-function segno(rec, tipo, compatto){
-  const t = tappa(rec.tappa);
-  let col = t.colore || '#0f8f9a', icona = 'letto', extra = '';
-  if(tipo === 'alloggi'){
-    if(rec.stato === 'prenotato'){ col = '#2e9e5b'; extra = '<i>prenotato</i>'; }
-    else if(rec.stato === 'scelto'){ col = '#2f77d6'; extra = '<i>scelto</i>'; }
-  }else{ const c = CAT[rec.cat] || CAT.altro; icona = c[0]; col = getComputedStyle(document.documentElement).getPropertyValue(c[2].slice(4, -1)).trim() || col; }
-  const m = L.marker([rec.lat, rec.lon], { icon:L.divIcon({ className:'segno' + (tipo === 'luoghi' ? ' luogo' : ''),
-    html:compatto ? `<div class="segno-in compatto" style="--c:${esc(col)}">${ic(icona)}</div>`
-      : `<div class="segno-in" style="--c:${esc(col)}">${ic(icona)}<span>${esc(breve(rec.nome))}</span>${extra}</div>`, iconSize:[0, 0], iconAnchor:[0, 0] }),
-    riseOnHover:true, zIndexOffset:tipo === 'alloggi' ? 500 : 0 });
-  m.on('click', () => { S.sheet = { tipo:'dett', k:tipo, id:rec.id }; render(); });
-  return m;
-}
 const conPos = r => r.lat !== '' && r.lat != null && isFinite(r.lat) && isFinite(r.lon);
-/* da lontano un badge per città; a metà zoom segnaposto compatti; da vicino badge con il nome */
+function htmlSegno(rec, tipo, compatto, n){
+  let col = tappa(rec.tappa).colore || '#0f8f9a', icona = 'letto', extra = '';
+  if(tipo === 'alloggi'){ col = rec.stato === 'prenotato' ? '#2e9e5b' : '#2f77d6'; extra = rec.stato === 'prenotato' ? '<i>prenotato</i>' : ''; }
+  else{ const c = CAT[rec.cat] || CAT.altro; icona = c[0]; col = n ? accento() : (getComputedStyle(document.documentElement).getPropertyValue(c[2].slice(4, -1)).trim() || col); }
+  const dentro = n ? `<b class="segno-n">${n}</b>` : ic(icona);
+  return compatto ? `<div class="segno-in compatto ${n ? 'num' : ''}" style="--c:${esc(col)}">${dentro}</div>`
+    : `<div class="segno-in ${n ? 'num' : ''}" style="--c:${esc(col)}">${dentro}<span>${esc(breve(rec.nome))}</span>${extra}</div>`;
+}
+/* cosa c'è sulla mappa: filtro Tutti, Da vedere (non nel programma), Programma, Hotel, oppure un giorno (con il percorso) */
+function hotelMappa(){
+  if(S.filtro === 'giorno'){ const g = trova('giorni', S.giornoMappa), n = g && tappaDellaNotte(g.data), h = n && alloggioDiTappa(n.id); return h && conPos(h) ? [h] : []; }
+  return S.filtro === 'tutti' || S.filtro === 'hotel' ? hotelScelti().filter(conPos) : [];
+}
+function luoghiMappa(){
+  if(S.filtro === 'hotel') return [];
+  if(S.filtro === 'giorno'){ const g = trova('giorni', S.giornoMappa); return g ? tappeDelGiorno(g).filter(x => x.n).map(x => ({ ...x.l, _n:x.n })) : []; }
+  const V = vociConLuogo(), L = vis('luoghi').filter(conPos);
+  return S.filtro === 'davedere' ? L.filter(l => !inProgramma(l, V)) : S.filtro === 'programma' ? L.filter(l => inProgramma(l, V)) : L;
+}
 function disegnaSegni(){
-  const hotel = vediHotelSuMappa() ? hotelScelti().filter(conPos) : [], luoghi = vis('luoghi').filter(l => conPos(l) && vediLuoghiSuMappa(l));
-  if(!STRATO) return { hotel, luoghi };
-  STRATO.clearLayers();
-  const z = MAPPA.getZoom();
-  if(z < 10){
+  const hotel = hotelMappa(), luoghi = luoghiMappa();
+  if(!MOT) return { hotel, luoghi };
+  MOT.pulisci();
+  const z = MOT.zoom(), apri = (k, id) => () => { S.sheet = { tipo:'dett', k, id }; render(); };
+  if(S.filtro !== 'giorno' && z < 10){
     for(const t of tappeNotte()){
       const h = hotel.filter(r => r.tappa === t.id), l = luoghi.filter(r => r.tappa === t.id);
       if(!h.length && !l.length) continue;
-      const tutti = [...h, ...l], lat = tutti.reduce((a, r) => a + r.lat, 0) / tutti.length, lon = tutti.reduce((a, r) => a + r.lon, 0) / tutti.length;
+      const tutti = [...h, ...l], lat = tutti.reduce((a, r) => a + +r.lat, 0) / tutti.length, lon = tutti.reduce((a, r) => a + +r.lon, 0) / tutti.length;
       const testo = [h.length && h.length + ' hotel', l.length && l.length + (l.length === 1 ? ' luogo' : ' luoghi')].filter(Boolean).join(' · ');
-      const m = L.marker([lat, lon], { icon:L.divIcon({ className:'segno', iconSize:[0, 0], iconAnchor:[0, 0],
-        html:`<div class="segno-in" style="--c:${esc(t.colore)}">${ic('pin')}<span>${esc(t.citta)}</span><i>${testo}</i></div>` }) });
-      m.on('click', () => { S.citta = t.id; render(); });
-      STRATO.addLayer(m);
+      MOT.segno(lat, lon, `<div class="segno-in" style="--c:${esc(t.colore)}">${ic('pin')}<span>${esc(t.citta)}</span><i>${testo}</i></div>`, '', 0,
+        () => { const [c, zz] = CENTRI[t.id] || CENTRI.tutte; MOT.vola(c[0], c[1], Math.max(zz, 12)); });
     }
   }else{
-    const compatto = z < 14;
-    hotel.forEach(h => STRATO.addLayer(segno(h, 'alloggi', compatto)));
-    luoghi.forEach(l => STRATO.addLayer(segno(l, 'luoghi', compatto)));
+    const compatto = z < 14 && S.filtro !== 'giorno';
+    if(S.filtro === 'giorno' && luoghi.length > 1) MOT.linea(luoghi.map(l => [+l.lat, +l.lon]));
+    hotel.forEach(h => MOT.segno(+h.lat, +h.lon, htmlSegno(h, 'alloggi', compatto), '', 500, apri('alloggi', h.id)));
+    luoghi.forEach(l => MOT.segno(+l.lat, +l.lon, htmlSegno(l, 'luoghi', compatto && !l._n, l._n), ' luogo', l._n ? 600 : 0, apri('luoghi', l.id)));
   }
   return { hotel, luoghi };
+}
+function chipsMappa(){
+  const oggi = vis('giorni').find(g => g.data === oggiISO());
+  const gm = S.filtro === 'giorno' && trova('giorni', S.giornoMappa);
+  const c = [['tutti', 'Tutti'], ['davedere', 'Da vedere'], ['programma', 'Programma'], ['hotel', 'Hotel']];
+  return (gm ? `<button class="on giorno" data-a="filtroMappa" data-v="tutti" aria-label="Togli il filtro del giorno">${esc(giornoEtichetta(gm).split(' · ')[0])} · ${esc(tappa(gm.tappa).citta)} ${ic('x')}</button>` : '')
+    + (oggi && !gm ? `<button data-a="mappaGiorno" data-id="${oggi.id}">Oggi</button>` : '')
+    + c.map(([k, n]) => `<button class="${S.filtro === k ? 'on' : ''}" data-a="filtroMappa" data-v="${k}">${n}</button>`).join('');
 }
 function aggiornaMappa(){
   const box = document.getElementById('mappa-box');
@@ -1139,24 +1275,26 @@ function aggiornaMappa(){
   const mostra = !!(cfg.codice && D && S.tab === 'luoghi');
   box.hidden = !mostra;
   if(!mostra) return;
-  if(!MAPPA && !creaMappa()){ setTimeout(aggiornaMappa, 300); return; }
-  MAPPA.invalidateSize();
-  // filtri per città
-  const citta = ['tutte', ...tappeNotte().map(t => t.id)];
-  document.getElementById('mappa-filtri').innerHTML = citta.map(c =>
-    `<button class="${S.citta === c ? 'on' : ''}" data-a="citta" data-v="${c}">${c === 'tutte' ? esc(D.viaggio.filtroTutto || 'Tutto il viaggio') : esc(tappa(c).citta)}</button>`).join('');
+  document.getElementById('mappa-filtri').innerHTML = `<button class="m-cerca" data-a="cercaLuogo">${ic('cerca')}<span>Cerca un luogo da aggiungere</span></button><div class="chips">${chipsMappa()}</div>`;
   document.getElementById('mappa-piu').innerHTML = ic('piu');
   document.getElementById('mappa-aiuto').hidden = !S.puntoNuovo;
   document.getElementById('mappa-aiuto-t').textContent = S.sposta ? 'Tocca sulla mappa la nuova posizione' : 'Tocca sulla mappa il punto del nuovo luogo';
   document.getElementById('mappa-piu').hidden = !!S.puntoNuovo;
-  const { hotel, luoghi } = disegnaSegni();
+  if(!MOT){ avviaMappa(); return; }
+  MOT.ridim();
   aggiornaCentri();
-  if(ULTIMA_CITTA !== S.citta){
-    ULTIMA_CITTA = S.citta;
-    const punti = [...hotel, ...luoghi].filter(r => S.citta === 'tutte' || r.tappa === S.citta).map(r => [r.lat, r.lon]);
-    if(S.citta !== 'tutte' && punti.length > 1) MAPPA.flyToBounds(L.latLngBounds(punti).pad(.25), { duration:.8, maxZoom:16 });
-    else{ const [c, z] = CENTRI[S.citta] || CENTRI.tutte; MAPPA.flyTo(c, z, { duration:.8 }); }
-  }
+  const { hotel, luoghi } = disegnaSegni();
+  const vista = S.filtro + '|' + (S.giornoMappa || '') + '|' + S.citta;
+  if(S.vola){ MOT.vola(S.vola[0], S.vola[1], Math.max(MOT.zoom(), 15)); S.vola = null; ULTIMA_VISTA = vista; return; }
+  if(ULTIMA_VISTA === vista) return;
+  ULTIMA_VISTA = vista;
+  let pt = [...hotel, ...luoghi];
+  if(S.citta !== 'tutte' && S.filtro === 'tutti') pt = pt.filter(r => r.tappa === S.citta);
+  pt = pt.map(r => [+r.lat, +r.lon]);
+  if(S.filtro === 'tutti' && S.citta === 'tutte'){ const [c, z] = CENTRI.tutte; MOT.vola(c[0], c[1], z); }
+  else if(pt.length > 1) MOT.adatta(pt);
+  else if(pt.length === 1) MOT.vola(pt[0][0], pt[0][1], 15);
+  else{ const [c, z] = CENTRI[S.citta] || CENTRI.tutte; MOT.vola(c[0], c[1], z); }
 }
 
 /* ---------- chi sei: nelle app delle agenzie ogni telefono è di un viaggiatore ----------
@@ -1433,16 +1571,223 @@ function testataHome(){
     <div class="brand t-centro"><span class="t-badge">${b}</span></div>`;
 }
 /* ---------- programma: tutti i giorni ---------- */
-function vistaProgramma(){
-  const oggi = oggiISO();
-  const giorni = vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
-  // giorni raggruppati per città, nell'ordine del viaggio
-  const gruppi = [];
-  for(const g of giorni){ const ult = gruppi[gruppi.length - 1]; if(ult && ult.tappa === g.tappa) ult.giorni.push(g); else gruppi.push({ tappa:g.tappa, giorni:[g] }); }
-  return `<p class="sottotitolo" style="margin-top:16px">${giorni.length} giorni · tocca un giorno per orari e mappa.</p>
-    ${gruppi.map(gr => sezione(`<span class="pallino" style="--c:${esc(tappa(gr.tappa).colore)}"></span>${esc(tappa(gr.tappa).citta || 'Altro')}`) + gr.giorni.map(g => rigaGiorno(g, giorni.indexOf(g), oggi)).join('')).join('')}
-    <div style="margin-top:14px">${piu('nuovoGiorno', '', 'Aggiungi un giorno')}</div>`;
+/* ---------- programma: giorni, tappe del giorno e minimappa ----------
+   Un luogo entra nel programma con due campi: giorno (id del giorno) e ora ('09:30' oppure mattina/pomeriggio/sera).
+   Le attività scritte nei giorni (voci, es. i treni dei trasferimenti) restano nel giorno e si mescolano ai luoghi per orario.
+   Tutto è condiviso con il gruppo e con lo Studio; chi aggiunge qualcosa resta scritto (da). */
+const MOMENTI = [['mattina', 'Mattina', '09:00'], ['pomeriggio', 'Pomeriggio', '14:00'], ['sera', 'Sera', '19:00']];
+const minutiDi = o => { if(!o) return null; const m = MOMENTI.find(x => x[0] === o); if(m) o = m[2]; const r = /^(\d{1,2})[:.](\d{2})/.exec(String(o)); return r ? +r[1] * 60 + +r[2] : null; };
+const etichettaOra = o => o ? ((MOMENTI.find(x => x[0] === o) || [])[1] || String(o)) : '';
+const giorniOrdinati = () => vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
+const giornoEtichetta = g => { const i = giorniOrdinati().indexOf(g); return `Giorno ${i + 1} · ${fmtD(g.data, { weekday:'short', day:'numeric', month:'short' })}`; };
+function vociConLuogo(){ const s = new Map(); for(const g of vis('giorni')) for(const v of g.voci || []) if(v.l) s.set(v.l, g.id); return s; }
+const inProgramma = (l, V) => !!(l.giorno && trova('giorni', l.giorno)) || (V || vociConLuogo()).has(l.id);
+function tappeDelGiorno(g){
+  const voci = (g.voci || []).map((v, i) => ({ tipo:'voce', v, i, l: v.l ? trova('luoghi', v.l) : null, ora:v.ora }));
+  const gia = new Set(voci.map(x => x.l && x.l.id).filter(Boolean));
+  const luoghi = vis('luoghi').filter(l => l.giorno === g.id && !gia.has(l.id)).map(l => ({ tipo:'luogo', l, ora:l.ora }));
+  // per orario; una voce senza orario resta subito dopo la precedente; i luoghi senza orario vanno in fondo, nell'ordine in cui sono stati aggiunti
+  let ult = -1; voci.forEach(x => { const m = minutiDi(x.ora); x.k = m != null ? (ult = m) : ult + .001 * (x.i + 1); });
+  luoghi.sort((a, b) => String(a.l.agg || '').localeCompare(String(b.l.agg || ''))).forEach((x, i) => { const m = minutiDi(x.ora); x.k = m != null ? m + .5 : 100000 + i; });
+  const tutte = [...voci, ...luoghi].sort((a, b) => a.k - b.k);
+  let n = 0; tutte.forEach(x => { if(x.l && conPos(x.l)) x.n = ++n; });
+  return tutte;
 }
+function giornoScelto(){
+  const G = giorniOrdinati(); if(!G.length) return null;
+  const g = S.giornoSel && G.find(x => x.id === S.giornoSel); if(g) return g;
+  const o = oggiISO();
+  return G.find(x => x.data === o) || G[0];
+}
+const navLuogo = l => conPos(l) ? `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}` : maps(l.q || (l.nome + ' ' + tappa(l.tappa).citta));
+const accento = () => getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#0f8f9a';
+/* minimappa del giorno: i punti numerati nel loro ordine e l'hotel, disegnati in SVG (niente Google: leggera, va senza rete e non consuma caricamenti) */
+function miniMappa(g, T, h){
+  const P = T.filter(x => x.n).map(x => ({ lat:+x.l.lat, lon:+x.l.lon, n:x.n }));
+  const H = h && conPos(h) ? { lat:+h.lat, lon:+h.lon } : null;
+  if(!P.length) return '';
+  const tutti = H ? [...P, H] : P, W = 340, A = 150, m = 26;
+  let [a0, a1] = [Math.min(...tutti.map(p => p.lat)), Math.max(...tutti.map(p => p.lat))], [o0, o1] = [Math.min(...tutti.map(p => p.lon)), Math.max(...tutti.map(p => p.lon))];
+  const k = Math.cos((a0 + a1) / 2 * Math.PI / 180);
+  let dx = (o1 - o0) * k, dy = a1 - a0; const min = .004; if(dx < min){ o0 -= (min - dx) / k / 2; o1 += (min - dx) / k / 2; dx = min; } if(dy < min){ a0 -= (min - dy) / 2; a1 += (min - dy) / 2; dy = min; }
+  const s = Math.min((W - 2 * m) / dx, (A - 2 * m) / dy), ox = (W - dx * s) / 2, oy = (A - dy * s) / 2;
+  const xy = p => [ox + (p.lon - o0) * k * s, oy + (a1 - p.lat) * s];
+  const linea = P.map(p => xy(p).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<button class="pg-mini" data-a="mappaGiorno" data-id="${g.id}" aria-label="Vedi il percorso del giorno sulla mappa">
+    <svg viewBox="0 0 ${W} ${A}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <polyline points="${linea}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${H ? (() => { const [x, y] = xy(H); return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="12" fill="#2e9e5b" stroke="#fff" stroke-width="2.5"/><svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO.letto}</svg></g>`; })() : ''}
+      ${P.map(p => { const [x, y] = xy(p); return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="12" fill="var(--teal)" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" style="stroke:none">${p.n}</text></g>`; }).join('')}
+    </svg><span class="pg-mini-vai">${ic('mappa')}Apri la mappa</span></button>`;
+}
+function vistaProgramma(){
+  const G = giorniOrdinati(), g = giornoScelto();
+  if(!g) return `<div class="vuoto" style="margin-top:24px">Il programma non è ancora pronto: l'agenzia lo sta preparando.</div>`;
+  const oggi = oggiISO(), i = G.indexOf(g), t = tappa(g.tappa), notte = tappaDellaNotte(g.data), h = notte && alloggioDiTappa(notte.id);
+  const T = tappeDelGiorno(g);
+  return `<div class="pg-giorni" id="pg-giorni">${G.map(x => { const d = new Date(x.data + 'T12:00:00');
+      return `<button class="pg-g ${x.id === g.id ? 'on' : ''} ${x.data === oggi ? 'oggi' : ''}" data-a="giornoSel" data-id="${x.id}" style="--c:${esc(tappa(x.tappa).colore)}"><i>${d.toLocaleDateString('it-IT', { weekday:'short' })}</i><b>${d.getDate()}</b><span class="pg-punto"></span></button>`; }).join('')}</div>
+    <div class="pg-testa"><h2>Giorno ${i + 1} · ${esc(t.citta || '')}</h2>
+      <p>${fmtD(g.data, { weekday:'long', day:'numeric', month:'long' })}${g.titolo && !/^giorno\s*\d/i.test(g.titolo) && g.titolo !== t.citta ? ' · ' + esc(g.titolo) : ''}</p>
+      ${h ? `<button class="pg-hotel" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('letto')}<span>${esc(h.nome)}</span></button>` : ''}</div>
+    ${miniMappa(g, T, h)}
+    <div class="pg-lista">${T.map(x => rigaTappa(g, x)).join('') || `<div class="vuoto">Giornata libera: aggiungi un luogo o una nota.</div>`}</div>
+    <div class="pg-azioni"><button class="btn primary" data-a="aggiungiGiorno" data-id="${g.id}">${ic('piu')}Aggiungi al giorno</button>
+      <button class="btn" data-a="mappaGiorno" data-id="${g.id}">${ic('mappa')}Vedi sulla mappa</button></div>
+    <div class="etichetta" style="margin:22px 2px 6px">Note per tutti</div>
+    <textarea class="nota" placeholder="Scrivi qui una nota per i compagni di viaggio…" data-ed="giorni|${g.id}|note">${esc(g.note || '')}</textarea>
+    <button class="agg" style="margin:10px 0 8px" data-a="modGiorno" data-id="${g.id}">${ic('edit')}Modifica il giorno</button>`;
+}
+const chiAggiunse = r => !r || !r.da ? 'proposto dall\'agenzia' : r.da === io() ? 'aggiunto da te' : nomeDi(r.da) ? 'aggiunto da ' + esc(nomeDi(r.da)) : '';
+function rigaTappa(g, x){
+  const ora = etichettaOra(x.ora);
+  if(x.l){
+    const l = x.l, c = CAT[l.cat] || CAT.altro;
+    const titolo = x.tipo === 'voce' ? x.v.t : l.nome;
+    const sotto = [ora, x.tipo === 'voce' ? (x.v.t !== l.nome ? esc(l.nome) : '') : chiAggiunse(l)].filter(Boolean).join(' · ');
+    return `<div class="pg-t"><button class="pg-t-main" data-a="dett" data-k="luoghi" data-id="${l.id}"><span class="pg-n" style="--c:${c[2]}">${x.n || ic(c[0])}</span>
+      <span class="pg-t-t"><b>${esc(titolo)}</b>${sotto ? `<small>${sotto}</small>` : ''}</span></button>
+      <a class="pg-vai" href="${esc(navLuogo(l))}" target="_blank" rel="noopener" aria-label="Portami lì">${ic('naviga')}</a></div>`;
+  }
+  const treno = /treno|shinkansen|\bjr\b|stazione/i.test(x.v.t);
+  return `<div class="pg-t nota"><button class="pg-t-main" data-a="modGiorno" data-id="${g.id}"><span class="pg-n vuoto">${ic(treno ? 'treno' : 'info')}</span>
+    <span class="pg-t-t"><b>${esc(x.v.t)}</b>${ora || x.v.da ? `<small>${[ora, x.v.da ? chiAggiunse({ da:x.v.da }) : ''].filter(Boolean).join(' · ')}</small>` : ''}</span></button></div>`;
+}
+/* foglio "Aggiungi al giorno": quando, cerca (vostri luoghi e Google), oppure una nota */
+function quandoChips(){
+  const q = S.sheet.quando || '';
+  return `<div class="chips quando">${MOMENTI.map(([k, n]) => `<button class="${q === k ? 'on' : ''}" data-a="quando" data-v="${k}">${n}</button>`).join('')}
+    <label class="ora-l ${/^\d/.test(q) ? 'on' : ''}"><input type="time" id="ora-in" value="${/^\d/.test(q) ? esc(q) : ''}" aria-label="Orario"></label></div>`;
+}
+function listaLiberi(){
+  const sh = S.sheet, q = (sh.q || '').trim().toLowerCase(), g = sh.g && trova('giorni', sh.g), V = vociConLuogo();
+  const L = vis('luoghi').filter(l => (!q || l.nome.toLowerCase().includes(q)) && (sh.g ? !inProgramma(l, V) : true))
+    .sort((a, b) => (g ? (a.tappa === g.tappa ? 0 : 1) - (b.tappa === g.tappa ? 0 : 1) : 0) || a.nome.localeCompare(b.nome)).slice(0, 40);
+  if(!L.length) return q ? '' : `<p class="nota-pie">${sh.g ? 'Tutti i vostri luoghi sono già nel programma.' : 'Ancora nessun luogo.'}</p>`;
+  return `<div class="etichetta" style="margin-top:14px">${sh.g ? 'Dai vostri luoghi' : 'I vostri luoghi'}</div><div class="sa-lista">${L.map(l => { const c = CAT[l.cat] || CAT.altro;
+    return `<button class="sa-riga" data-a="${sh.g ? 'metti' : 'vediLuogo'}" data-k="luoghi" data-id="${l.id}"><span class="au-ic" style="background:${c[2]}">${ic(c[0])}</span>
+      <span class="sa-t"><b>${esc(l.nome)}</b><small>${esc(tappa(l.tappa).citta)} · ${c[1]}</small></span>${sh.g ? ic('piu') : ic('chev-r')}</button>`; }).join('')}</div>`;
+}
+function foglioAggiungi(){
+  const g = trova('giorni', S.sheet.g); if(!g) return testaFoglio('Giorno eliminato');
+  return `${testaFoglio('Aggiungi al giorno')}
+    <p class="sottotitolo" style="margin-top:-6px">${esc(giornoEtichetta(g))} · ${esc(tappa(g.tappa).citta)}</p>
+    <div class="etichetta">Quando (facoltativo)</div>${quandoChips()}
+    <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca un luogo (es. Fushimi Inari)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
+    <div id="cerca-google"></div><div id="cerca-liberi">${listaLiberi()}</div>
+    <div class="etichetta" style="margin-top:16px">Oppure una nota o un'attività</div>
+    <div class="nota-nuova"><input id="nota-t" placeholder="es. Cena da Sushi Dai" autocomplete="off"><button class="btn primary" data-a="notaGiorno">Aggiungi</button></div>`;
+}
+function foglioCerca(){
+  return `${testaFoglio('Aggiungi un luogo')}
+    <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca per nome (es. Kinkaku-ji)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
+    <div id="cerca-google"></div><div id="cerca-liberi">${(S.sheet.q || '').trim() ? listaLiberi() : ''}</div>
+    <button class="btn full" style="margin-top:16px" data-a="nuovoPunto">${ic('pin')}Oppure tocca un punto sulla mappa</button>
+    ${GKEY ? '' : `<p class="nota-pie">La ricerca per nome arriva con Google Maps.</p>`}`;
+}
+/* foglio "Metti nel programma" di un luogo: giorno e quando */
+function foglioQuando(){
+  const r = trova('luoghi', S.sheet.id); if(!r) return testaFoglio('Luogo eliminato');
+  const G = giorniOrdinati();
+  return `${testaFoglio('Metti nel programma')}
+    <p class="sottotitolo" style="margin-top:-6px">${esc(r.nome)}</p>
+    <div class="etichetta">Giorno</div>
+    <div class="q-giorni">${G.map(g => { const d = new Date(g.data + 'T12:00:00');
+      return `<button class="${S.sheet.g === g.id ? 'on' : ''} ${g.tappa === r.tappa ? 'qui' : ''}" data-a="quandoG" data-id="${g.id}" style="--c:${esc(tappa(g.tappa).colore)}"><i>${d.toLocaleDateString('it-IT', { weekday:'short' })}</i><b>${d.getDate()}</b><small>${esc(tappa(g.tappa).citta)}</small></button>`; }).join('')}</div>
+    <div class="etichetta" style="margin-top:14px">Quando (facoltativo)</div>${quandoChips()}
+    <button class="btn primary full" style="margin-top:18px" data-a="confermaQuando" ${S.sheet.g ? '' : 'disabled'}>${ic('cal')}Aggiungi al programma</button>`;
+}
+/* un punto d'interesse toccato sulla mappa di Google */
+function foglioPoi(){
+  const p = S.sheet.p;
+  return `${testaFoglio(esc(p.nome))}
+    <p class="sottotitolo" style="margin-top:-6px">${esc(p.indirizzo || (CAT[p.cat] || CAT.altro)[1])}</p>
+    <button class="btn primary full" data-a="poiAggiungi">${ic('piu')}Aggiungi ai nostri luoghi</button>
+    <button class="btn full" style="margin-top:10px" data-a="poiProgramma">${ic('cal')}Metti nel programma</button>
+    <div style="margin-top:10px">${ext(p.pid ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.nome) + '&query_place_id=' + encodeURIComponent(p.pid) : maps(p.nome), 'full', ic('mappa') + 'Apri in Google Maps')}</div>`;
+}
+/* luogo nuovo (da Google o da un tocco sulla mappa): se si stava aggiungendo a un giorno entra nel programma */
+function aggiungiLuogo(base, poi){
+  // lo stesso posto già tra i vostri luoghi (stesso id di Google, oppure stesso nome a meno di mezzo chilometro): si riusa, niente doppioni
+  const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  const vicino = l => conPos(l) && Math.abs(l.lat - base.lat) < .005 && Math.abs(l.lon - base.lon) < .006;
+  const gia = vis('luoghi').find(l => (base.pid && l.pid === base.pid) || (norm(l.nome) === norm(base.nome) && vicino(l)));
+  const rec = gia ? { ...gia } : { id:uid('l'), ...base, tappa:tappaVicina(base.lat, base.lon) };
+  const sh = S.sheet;
+  if(sh && sh.tipo === 'aggiungi'){ rec.giorno = sh.g; if(sh.quando) rec.ora = sh.quando; else delete rec.ora; salva('luoghi', rec); S.giornoSel = sh.g; S.sheet = null; render(); return; }
+  if(!gia) salva('luoghi', rec);
+  S.vola = [rec.lat, rec.lon];
+  S.sheet = poi ? { tipo:'quando', id:rec.id, g:primoGiornoDi(rec), quando:'' } : { tipo:'dett', k:'luoghi', id:rec.id };
+  render();
+}
+const primoGiornoDi = r => { const G = giorniOrdinati(); return ((S.tab === 'programma' && giornoScelto()) || G.find(g => g.tappa === r.tappa) || {}).id || ''; };
+function catDaTipi(t){
+  t = (t || []).join(' ');
+  if(/restaurant|food|meal|ramen|sushi|bar\b/.test(t)) return 'mangiare';
+  if(/cafe|bakery|dessert|confection|ice_cream/.test(t)) return 'caffe';
+  if(/park|garden|natural_feature|zoo|beach|hiking|national_park/.test(t)) return 'natura';
+  if(/store|shopping|market|mall/.test(t)) return 'shopping';
+  if(/tourist|museum|worship|shrine|temple|church|gallery|landmark|castle|historical|point_of_interest/.test(t)) return 'vedere';
+  return 'altro';
+}
+/* ricerca per nome con Google (Places API New): solo i dati della fascia Essentials (posizione, tipi, indirizzo) */
+let GSESS = null, SUGG = [], gTimer = null;
+function cercaDigitata(){
+  const el = document.getElementById('cerca-q'); if(!el || !S.sheet) return;
+  S.sheet.q = el.value;
+  const box = document.getElementById('cerca-liberi'); if(box) box.innerHTML = (S.sheet.tipo === 'cerca' && !el.value.trim()) ? '' : listaLiberi();
+  clearTimeout(gTimer); gTimer = setTimeout(() => suggerimentiGoogle(el.value.trim()), 280);
+}
+function centroRicerca(){
+  if(MOTORE === 'google' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return [c.lat(), c.lng()]; }
+  const g = S.sheet && S.sheet.g && trova('giorni', S.sheet.g), t = g ? trova('tappe', g.tappa) : null;
+  if(t && isFinite(t.lat) && t.lat !== '') return [+t.lat, +t.lon];
+  const c = (D.viaggio || {}).centro; return c ? c[0] : null;
+}
+async function librerieGoogle(){
+  if(!GKEY || !navigator.onLine) return null;
+  try{ await caricaGoogle(); return await google.maps.importLibrary('places'); }catch(e){ return null; }
+}
+async function suggerimentiGoogle(q){
+  const box = document.getElementById('cerca-google'); if(!box) return;
+  if(!GKEY || q.length < 2){ box.innerHTML = ''; return; }
+  box.innerHTML = `<p class="nota-pie">Cerco su Google Maps…</p>`;
+  const lib = await librerieGoogle();
+  if(!lib){ box.innerHTML = `<p class="nota-pie">${navigator.onLine ? 'La ricerca di Google non risponde adesso.' : 'Senza rete la ricerca di Google non funziona: cerca tra i vostri luoghi.'}</p>`; return; }
+  try{
+    GSESS = GSESS || new lib.AutocompleteSessionToken();
+    const opz = { input:q, sessionToken:GSESS, language:'it' }, c = centroRicerca();
+    if(c) opz.locationBias = { center:{ lat:c[0], lng:c[1] }, radius:30000 };
+    const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(opz);
+    const el = document.getElementById('cerca-q'); if(!el || el.value.trim() !== q) return;
+    SUGG = (suggestions || []).map(s => s.placePrediction).filter(Boolean).slice(0, 6);
+    const t = x => x ? String(x) : '';
+    box.innerHTML = SUGG.length ? `<div class="etichetta" style="margin-top:14px">Da Google Maps</div><div class="sa-lista">${SUGG.map((p, i) =>
+      `<button class="sa-riga" data-a="daGoogle" data-i="${i}"><span class="au-ic g-ic">${ic('pin')}</span><span class="sa-t"><b>${esc(t(p.mainText) || t(p.text))}</b><small>${esc(t(p.secondaryText))}</small></span>${ic('piu')}</button>`).join('')}</div>`
+      : `<p class="nota-pie">Nessun risultato su Google Maps.</p>`;
+  }catch(e){ box.innerHTML = `<p class="nota-pie">Ricerca non riuscita: riprova tra un attimo.</p>`; }
+}
+async function daGoogle(i){
+  const p = SUGG[i]; if(!p) return;
+  const nome = String(p.mainText || p.text), place = p.toPlace();
+  try{ await place.fetchFields({ fields:['location', 'types', 'formattedAddress'] }); }
+  catch(e){ alert('Non riesco a leggere il luogo da Google: riprova.'); return; }
+  GSESS = null;
+  aggiungiLuogo({ nome, lat:+place.location.lat().toFixed(6), lon:+place.location.lng().toFixed(6), cat:catDaTipi(place.types),
+    q:nome + (place.formattedAddress ? ', ' + place.formattedAddress : ''), indirizzo:place.formattedAddress || '', pid:place.id || '' });
+}
+async function poiGoogle(pid){
+  const gia = vis('luoghi').find(l => l.pid === pid);
+  if(gia){ S.sheet = { tipo:'dett', k:'luoghi', id:gia.id }; render(); return; }
+  try{
+    const { Place } = await google.maps.importLibrary('places');
+    const p = new Place({ id:pid }); await p.fetchFields({ fields:['displayName', 'location', 'types', 'formattedAddress'] });
+    S.sheet = { tipo:'poi', p:{ nome:p.displayName || 'Luogo', lat:+p.location.lat().toFixed(6), lon:+p.location.lng().toFixed(6), cat:catDaTipi(p.types), indirizzo:p.formattedAddress || '', pid,
+      q:(p.displayName || '') + (p.formattedAddress ? ', ' + p.formattedAddress : '') } };
+    render();
+  }catch(e){}
+}
+
 /* la tua agenzia: sempre a portata di tocco, durante e dopo il viaggio */
 function schedaAgenzia(){
   const a = AGENZIA; if(!a.nome) return '';
@@ -1470,43 +1815,35 @@ function schedaAgenzia(){
       ${a.indirizzo || a.orari ? `<p class="ag-dove">${esc([a.indirizzo, a.orari].filter(Boolean).join(' · '))}</p>` : ''}
     </div>`;
 }
-function rigaGiorno(g, i, oggi){
-  const t = tappa(g.tappa), dd = new Date(g.data + 'T12:00:00');
-  return `<button class="riga ${g.data === oggi ? 'oggi' : ''}" style="--c:${esc(t.colore)}" data-a="apriGiorno" data-id="${g.id}">
-    <div class="ic data"><b>${dd.getDate()}</b><i>${dd.toLocaleDateString('it-IT', { weekday:'short' })}</i></div>
-    <div class="testo"><div class="nome">${esc(g.titolo)}</div><div class="info">${esc(t.citta)}</div></div>
-    <span class="vai">${ic('chev-r')}</span></button>`;
-}
-
-/* ---------- luoghi ---------- */
-/* filtro per tipo: tutti, hotel (solo scelti o prenotati) o una categoria di CAT */
-const vediHotelSuMappa = () => S.cat === 'tutti' || S.cat === 'hotel';
-const vediLuoghiSuMappa = l => S.cat === 'tutti' || S.cat === l.cat;
+/* ---------- pannello dei luoghi sotto la mappa: segue il filtro della mappa ---------- */
 function vistaLuoghi(){
-  const inCitta = r => S.citta === 'tutte' || r.tappa === S.citta;
+  const V = vociConLuogo(), gm = S.filtro === 'giorno' && trova('giorni', S.giornoMappa);
   const ordine = (a, b) => (tappa(a.tappa).dal || '').localeCompare(tappa(b.tappa).dal || '') || a.nome.localeCompare(b.nome);
-  const H = vediHotelSuMappa() ? hotelScelti().filter(inCitta).sort(ordine) : [];
-  const L = vis('luoghi').filter(l => inCitta(l) && vediLuoghiSuMappa(l)).sort(ordine);
-  const tipi = [['tutti', 'Tutti'], ['hotel', 'Hotel'], ...Object.entries(CAT).map(([k, v]) => [k, v[1]])];
-  const n = H.length + L.length;
-  return `<div class="cassetto ${S.cassetto ? 'aperto' : ''}">
-    <button class="maniglia" data-a="cassetto" aria-label="${S.cassetto ? 'Chiudi' : 'Apri'} l'elenco"></button>
-    <div class="c-testa">
-      <div class="c-titolo"><button class="t" data-a="cassetto">I nostri luoghi <small>${n}</small></button>${piu('nuovoPunto', '', 'Aggiungi')}</div>
-      <div class="chips" style="margin:2px -2px 4px">${tipi.map(([k, t]) => `<button class="${S.cat === k ? 'on' : ''}" data-a="tipo" data-v="${k}">${t}</button>`).join('')}</div>
-    </div>
-    <div class="c-lista">
-    ${H.map(h => `<button class="riga" style="--c:${h.stato === 'prenotato' ? 'var(--c-green)' : 'var(--c-blue)'}" data-a="vediLuogo" data-k="alloggi" data-id="${h.id}">
+  const H = S.filtro === 'tutti' || S.filtro === 'hotel' ? hotelScelti().slice().sort(ordine) : [];
+  let righe = '', n = 0, titolo = { tutti:'I nostri luoghi', davedere:'Da vedere', programma:'Nel programma', hotel:'Hotel' }[S.filtro] || 'I nostri luoghi';
+  if(gm){
+    titolo = giornoEtichetta(gm).split(' · ')[0] + ' · ' + tappa(gm.tappa).citta;
+    const T = tappeDelGiorno(gm); n = T.length;
+    righe = T.map(x => rigaTappa(gm, x)).join('');
+  }else{
+    const L = S.filtro === 'hotel' ? [] : vis('luoghi').filter(l => S.filtro === 'tutti' || (S.filtro === 'davedere' ? !inProgramma(l, V) : inProgramma(l, V))).sort(ordine);
+    n = H.length + L.length;
+    righe = H.map(h => `<button class="riga" style="--c:${h.stato === 'prenotato' ? 'var(--c-green)' : 'var(--c-blue)'}" data-a="vediLuogo" data-k="alloggi" data-id="${h.id}">
         <div class="ic">${ic('letto')}</div>
         <div class="testo"><div class="nome">${esc(h.nome)}</div><div class="info">${esc(tappa(h.tappa).citta || '')} · Hotel ${h.stato === 'prenotato' ? 'prenotato' : 'scelto'}</div></div>
-        <span class="vai">${ic('chev-r')}</span></button>`).join('')}
-    ${L.map(l => { const c = CAT[l.cat] || CAT.altro, chi = quantiCuori(l);
-      return `<button class="riga" style="--c:${c[2]}" data-a="vediLuogo" data-k="luoghi" data-id="${l.id}">
-        <div class="ic">${ic(c[0])}</div>
-        <div class="testo"><div class="nome">${esc(l.nome)}</div><div class="info">${esc(tappa(l.tappa).citta || '')} · ${c[1]}${conPos(l) ? '' : ' · senza posizione'}</div></div>
-        ${chi.length ? `<span class="vai" style="color:var(--c-red)">${ic('cuore')}</span>` : `<span class="vai">${ic('chev-r')}</span>`}</button>`; }).join('')}
-    ${n ? '' : `<div class="vuoto">Nessun luogo qui. Tocca + e poi il punto sulla mappa.</div>`}
-    </div></div>`;
+        <span class="vai">${ic('chev-r')}</span></button>`).join('')
+      + L.map(l => { const c = CAT[l.cat] || CAT.altro, g = l.giorno && trova('giorni', l.giorno);
+        return `<button class="riga" style="--c:${c[2]}" data-a="vediLuogo" data-k="luoghi" data-id="${l.id}">
+          <div class="ic">${ic(c[0])}</div>
+          <div class="testo"><div class="nome">${esc(l.nome)}</div><div class="info">${esc(tappa(l.tappa).citta || '')} · ${g ? esc(giornoEtichetta(g).split(' · ')[0]) : c[1]}${conPos(l) ? '' : ' · senza posizione'}</div></div>
+          <span class="vai">${ic('chev-r')}</span></button>`; }).join('');
+  }
+  const vuoto = gm ? 'Niente in programma per questo giorno.' : S.filtro === 'davedere' ? 'Cerca un luogo e aggiungilo: comparirà qui.' : 'Nessun luogo qui.';
+  return `<div class="cassetto ${S.cassetto ? 'aperto' : ''}">
+    <button class="maniglia" data-a="cassetto" aria-label="${S.cassetto ? 'Chiudi' : 'Apri'} l'elenco"></button>
+    <div class="c-testa"><div class="c-titolo"><button class="t" data-a="cassetto">${esc(titolo)} <small>${n}</small></button>
+      ${gm ? `<button class="agg" data-a="aggiungiGiorno" data-id="${gm.id}">${ic('piu')}Aggiungi</button>` : `<button class="agg" data-a="cercaLuogo">${ic('piu')}Aggiungi</button>`}</div></div>
+    <div class="c-lista">${righe || `<div class="vuoto">${vuoto}</div>`}</div></div>`;
 }
 
 /* ---------- voli e hotel ---------- */
@@ -1816,6 +2153,10 @@ function vistaFoglio(){
   else if(sh.tipo === 'emergenze') dentro = foglioEmergenze();
   else if(sh.tipo === 'farnesina') dentro = foglioFarnesina();
   else if(sh.tipo === 'agenzia-c') dentro = foglioAg();
+  else if(sh.tipo === 'aggiungi') dentro = foglioAggiungi();
+  else if(sh.tipo === 'cerca') dentro = foglioCerca();
+  else if(sh.tipo === 'quando') dentro = foglioQuando();
+  else if(sh.tipo === 'poi') dentro = foglioPoi();
   else if(sh.tipo === 'dett') dentro = foglioDettaglio();
   else if(sh.tipo === 'chiSei') dentro = `${testaFoglio('Chi sei?')}<p class="sottotitolo" style="margin-top:-6px">Serve solo a far vedere agli altri i tuoi preferiti. Lo chiedo una volta.</p>` +
     vis('viaggiatori').map(p => `<button class="btn full" style="margin-bottom:10px;font-size:1.1rem" data-a="sonoIo" data-id="${p.id}">${esc(p.nome)}</button>`).join('') +
@@ -1880,6 +2221,10 @@ function foglioDettaglio(){
     return `${testaFoglio(esc(r.nome))}
       <p class="sottotitolo" style="margin-top:-6px">${esc(tappa(r.tappa).citta)} · ${c[1]}</p>
       ${chiHaFatto(r)}
+      ${(() => { const g = r.giorno && trova('giorni', r.giorno), gv = !g && vociConLuogo().get(r.id), gg = g || (gv && trova('giorni', gv));
+        if(gg) return `<div class="pg-in">${ic('cal')}<span><b>${esc(giornoEtichetta(gg))}</b>${g && r.ora ? ' · ' + esc(etichettaOra(r.ora)) : ''}</span>${g ? `<button class="agg" data-a="mettiIn" data-id="${id}">Cambia</button><button class="agg" data-a="togliDa" data-id="${id}">Togli</button>` : ''}</div>`;
+        return `<button class="btn primary full" style="margin-bottom:12px" data-a="mettiIn" data-id="${id}">${ic('calpiu')}Metti nel programma</button>`; })()}
+      ${r.indirizzo ? `<p class="nota-pie" style="margin:0 2px 10px">${esc(r.indirizzo)}</p>` : ''}
       ${azioniMaps(r, r.nome && !/^Nuovo/.test(r.nome) ? r.nome + ' ' + tappa(r.tappa).citta : r.q)}
       ${r.note ? `<div class="blocco" style="margin-top:12px"><p>${esc(r.note)}</p></div>` : ''}
       <div class="bottoni">
@@ -1988,7 +2333,7 @@ function foglioImpostazioni(){
 const A = {
   tab(d){ S.tab = d.v; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   sezViaggio(d){ S.viaggioSez = d.v; render(); window.scrollTo(0, 0); },
-  mappaCitta(d){ S.tab = 'luoghi'; S.citta = d.v && trova('tappe', d.v) ? d.v : 'tutte'; S.cat = 'tutti'; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  mappaCitta(d){ S.tab = 'luoghi'; S.citta = d.v && trova('tappe', d.v) ? d.v : 'tutte'; S.filtro = 'tutti'; S.giornoMappa = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   agenzia(){ S.tab = 'agenzia'; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   sync(){ syncOra(true); },
   async sblocca(){
@@ -1999,6 +2344,26 @@ const A = {
     catch(e){ S.attesa = false; S.erroreBlocco = 'Codice non corretto.'; render(); }
   },
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
+  giornoSel(d){ S.giornoSel = d.id; render(); },
+  mappaGiorno(d){ S.tab = 'luoghi'; S.filtro = 'giorno'; S.giornoMappa = d.id; S.cassetto = false; S.sheet = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  filtroMappa(d){ S.filtro = d.v; if(d.v !== 'giorno') S.giornoMappa = null; S.citta = 'tutte'; render(); },
+  aggiungiGiorno(d){ S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'' }; SUGG = []; render(); },
+  cercaLuogo(){ S.sheet = { tipo:'cerca', q:'' }; SUGG = []; render(); setTimeout(() => { const el = document.getElementById('cerca-q'); if(el) el.focus(); }, 60); },
+  quando(d){ S.sheet.quando = S.sheet.quando === d.v ? '' : d.v; aggiornaQuando(); },
+  metti(d){ const sh = S.sheet, r = { ...trova('luoghi', d.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
+    salva('luoghi', r); S.giornoSel = sh.g; S.sheet = null; render(); },
+  notaGiorno(){ const t = (document.getElementById('nota-t') || {}).value || ''; if(!t.trim()) return;
+    const g = JSON.parse(JSON.stringify(trova('giorni', S.sheet.g))), v = { ora:S.sheet.quando || '', t:t.trim() }; if(io()) v.da = io();
+    g.voci = [...(g.voci || []), v]; salva('giorni', g); S.giornoSel = g.id; S.sheet = null; render(); },
+  daGoogle(d){ daGoogle(+d.i); },
+  mettiIn(d){ const r = trova('luoghi', d.id); S.sheet = { tipo:'quando', id:d.id, g:r.giorno || primoGiornoDi(r), quando:r.giorno ? r.ora || '' : '' }; render(); },
+  quandoG(d){ S.sheet.g = d.id; render(); },
+  confermaQuando(){ const sh = S.sheet, r = { ...trova('luoghi', sh.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
+    salva('luoghi', r); S.giornoSel = sh.g; S.sheet = { tipo:'dett', k:'luoghi', id:sh.id }; render(); },
+  togliDa(d){ const r = { ...trova('luoghi', d.id) }; delete r.giorno; delete r.ora; r.giorno = ''; salva('luoghi', r); render(); },
+  poiAggiungi(){ aggiungiLuogo(S.sheet.p); },
+  poiProgramma(){ aggiungiLuogo(S.sheet.p, true); },
+
   cambio(){ S.sheet = { tipo:'cambio' }; render(); },
   scelgoIo(d){
     const p = trova('viaggiatori', d.id); if(!p || (p.dispositivo && p.dispositivo !== DISPOSITIVO)) return;
@@ -2039,7 +2404,7 @@ const A = {
   installaApp(){ installaApp(); }, installaDopo(){ installaDopo(); }, copiaLinkInstalla(){ copiaLinkInstalla(); },
   vediLuogo(d){
     const k = d.k || 'luoghi', r = trova(k, d.id);
-    if(r && conPos(r) && MAPPA){ MAPPA.flyTo([r.lat, r.lon], Math.max(MAPPA.getZoom(), 15), { duration:.6 }); window.scrollTo({ top:0, behavior:'smooth' }); }
+    if(r && conPos(r) && MOT){ MOT.vola(+r.lat, +r.lon, Math.max(MOT.zoom(), 15)); window.scrollTo({ top:0, behavior:'smooth' }); }
     S.cassetto = false; S.sheet = { tipo:'dett', k, id:d.id }; render();
   },
   pref(d){
@@ -2052,7 +2417,7 @@ const A = {
   statoH(d){ const r = { ...trova('alloggi', d.id) }; r.stato = d.v; salva('alloggi', r); render(); },
   nuovo(d){
     const base = d.k === 'spese' ? { valuta: oggiISO() >= D.viaggio.partenza ? 'JPY' : 'EUR', data: oggiISO(), chi: io(), cat: (vis('budget')[1] || {}).id }
-      : d.k === 'luoghi' ? { tappa: S.citta !== 'tutte' ? S.citta : '', cat: CAT[S.cat] ? S.cat : 'vedere' } : {};
+      : d.k === 'luoghi' ? { tappa: S.citta !== 'tutte' ? S.citta : '', cat:'vedere' } : {};
     S.sheet = { k:d.k, base }; render();
   },
   mod(d){ S.sheet = { k:d.k, id:d.id }; render(); },
@@ -2178,8 +2543,17 @@ document.addEventListener('click', e => {
   salvaCampoAttivo();
   const f = A[b.dataset.a]; if(f){ e.preventDefault(); f(b.dataset, e); }
 });
+function aggiornaQuando(){
+  const q = (S.sheet && S.sheet.quando) || '';
+  document.querySelectorAll('.chips.quando button').forEach(b => b.classList.toggle('on', b.dataset.v === q));
+  const l = document.querySelector('.ora-l'), i = document.getElementById('ora-in');
+  if(l) l.classList.toggle('on', /^\d/.test(q)); if(i && !/^\d/.test(q)) i.value = '';
+}
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'nota-t'){ e.preventDefault(); A.notaGiorno(); } if(e.key === 'Enter' && e.target.id === 'cerca-q') e.preventDefault(); });
 document.addEventListener('input', e => {
   const el = e.target;
+  if(el.id === 'cerca-q'){ cercaDigitata(); return; }
+  if(el.id === 'ora-in' && S.sheet){ S.sheet.quando = el.value; aggiornaQuando(); return; }
   if(el.dataset.bz && S.sheet && S.sheet.bozza){
     const p = el.dataset.bz.split('.'); let o = S.sheet.bozza;
     while(p.length > 1) o = o[p.shift()];
