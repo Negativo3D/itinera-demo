@@ -415,6 +415,13 @@
   .cc-riga input{width:64px;font-size:1rem;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .cc-riga span{font-size:.9rem;color:var(--muted)}
   #cv-ris{font-size:1rem}
+  .emergenze{display:grid;gap:8px;margin-bottom:10px}
+  .emergenze .btn{justify-content:flex-start;color:var(--c-red);border-color:color-mix(in srgb,var(--c-red) 40%,transparent)}
+  .emergenze .btn span{flex:1;text-align:left;color:var(--ink)} .emergenze .btn b{font-weight:700}
+  .app-utili{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .app-u{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:var(--surface);text-decoration:none;color:var(--ink);text-align:center}
+  .au-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:1.05rem;margin-bottom:2px}
+  .app-u b{font-weight:500;font-size:.92rem;line-height:1.2} .app-u small{font-size:.74rem;color:var(--muted);line-height:1.2}
   .conv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .conv label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
   .conv input{font-size:1.5rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
@@ -634,7 +641,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"VXOlh6gtvejDSMUNUi5w5g==","iv":"jiHa3eNGVkMZeCEP","ct":"6o/NqQ9ssGOneQj0ObTcFAoPhexspznFwR2N0RsoT/1KOsO3v5dkwRZtWVyaRSST3SzpJxUZMx5YZq9XWXuGyGhNl3isnPuHWy69PIHFth9t5vedOBd0SzGnAHLJ87FHe3a4Qma0LAzLaWQULLV6vC6+zs823KYasRx64BmLDqWJh6WcfuCHlJ9qiwHzFVWFF4mDzSXC0tfgLSDLJLUXTAWXGdNC4Me6RKQTgkX23cOcVr/mPVOI49dj6PPaCp2z8EAMmUS5QSTvcOPJ0VlmJ5elLK2Fp3jzsPJd6t+r7Xnmw/RWSNFynF9/m7tahn7afEZ2g6Af+QFozfEGoi+yPW+DhuhjRqF/2L25NeXGqOwzk5179FhfixKkPx3WlM5p4YJNKsseOboJ/MtCqjz9RKLVzyTH/FR+k8VhhC5eHpO8eWBl2/iSpaOmSn+7LbViFHIXrRcJMyy6OOlFBZF8bbFbsIRTauIoNTLG4+MiV8/mYCS2jcj+t0BHnJpC17/UQN0="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"bRmiXH/VW3iUJE8TXds9xA==","iv":"A4D5+mKg632oar2L","ct":"queaBOQU/J3rB6LqA64lLdV8RPc1TyLi55TExdVtxpOAe5TwtkiIcQ7ABZ4JMCs9m8majHSqlCOHorwHXcyfgfeS3MZ1eZOCInBUDhv9EcG/bwm1AiNE1AUc7LRER0KI6IoqwhLKDH1Pqu7tSKg5Zmx9xyGY3XK4g/PUZfPhBVevAyiFAaXOlYo4ryDJW48qWRX59frIThh+pWaS5dY7O82ISJ2/kdSrcoR3TxNblCo0Bs9M/U/xplBMRmKPvbTRmFIi4A79lFFdhgrUyEeMiTcwEf5TSThNRW2cKadv/lMUhJOwT8T1sY1aD/8rzlUCpA/ONw9aOMp+4QilCY2MTLlwygFS9eFnWTSQokIcfR0yXSuucD+9DkLmKRMM+WrBqolZyBsbYmjVwnTnTXQrzawMumIzGkcoRGgdVrGPVJyWXaINiiP9pGMS/G1kYp4SVQ8/fGh5biqOGJbt/JZJjlLooHsQphSeNkq8OanJN3p8dcp/DujTnsRvmSekRObMSJ0="}</script>
 
 <script>
 'use strict';
@@ -645,7 +652,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010139';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010141';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -838,6 +845,7 @@ function linkInvito(){
 /* =========================== VISTE =========================== */
 /* Icone a linea, stesso tratto delle app O&M. */
 const ICO = {
+  servizi:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/>',
   sole:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   pioggia:'<path d="M7 15a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 15.8"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>',
   neve:'<path d="M7 14a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 8 3.5 3.5 0 0 1 18 14.8"/><path d="M9 18h.01M13 18h.01M17 18h.01M11 21h.01M15 21h.01"/>',
@@ -881,9 +889,9 @@ const ic = (n, cls) => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''}>
 
 // Home al centro della pillola, come pulsante tondo; l'Agenzia ha la sua scheda quando c'è
 const TABS = [
-  ['programma','cal','Programma'], ['luoghi','pin','Mappa'], ['oggi','casa','Home','centro'], ['viaggio','aereo','Viaggio'], ['agenzia','telefono','Agenzia']
+  ['programma','cal','Programma'], ['luoghi','pin','Mappa'], ['oggi','casa','Home','centro'], ['viaggio','aereo','Viaggio'], ['agenzia','servizi','Servizi']
 ];
-const schede = () => TABS.filter(x => x[0] !== 'agenzia' || AGENZIA.nome);
+const schede = () => TABS;
 const sezione = (titolo, azione) => `<div class="sec">${titolo}${azione || ''}</div>`;
 const piu = (a, k, t) => `<button class="agg" data-a="${a}"${k ? ` data-k="${k}"` : ''}>${ic('piu')}${t}</button>`;
 const ext = (url, cls, contenuto) => `<a class="btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener">${contenuto}</a>`;
@@ -1251,7 +1259,7 @@ document.addEventListener('input', e => {
 function testataHome(){
   const v = D.viaggio || {}, oggi = oggiISO(), totale = giorniTra(v.partenza, v.ritorno) + 1, notte = tappaDellaNotte(oggi);
   let b;
-  const NOMI = { programma:'Programma', luoghi:'Mappa', viaggio:'Voli e hotel', agenzia:'La tua agenzia' };
+  const NOMI = { programma:'Programma', luoghi:'Mappa', viaggio:'Voli e hotel', agenzia:'Servizi' };
   if(NOMI[S.tab]) b = NOMI[S.tab];
   else if(oggi < v.partenza){ const n = giorniTra(oggi, v.partenza); b = n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`; }
   else if(oggi <= v.ritorno) b = `Giorno <b>${giorniTra(v.partenza, oggi) + 1}</b> di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}`;
@@ -1289,7 +1297,7 @@ function schedaAgenzia(){
       ${tel(a.emergenza) ? `<a class="ag-emergenza" href="tel:${esc(tel(a.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio${a.emergenzaOrari ? ' · ' + esc(a.emergenzaOrari) : ''}</b><br>${esc(a.emergenza)}</span></a>` : ''}
       <div class="bottoni">
         ${tel(a.telefono) ? `<a class="btn ${c.nome ? '' : 'primary'}" href="tel:${esc(tel(a.telefono))}">${ic('telefono')}Chiama</a>` : ''}
-        ${wa(a.whatsapp) ? `<a class="btn ${c.nome ? '' : 'wa'}" href="${esc(wa(a.whatsapp))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}
+        ${wa(a.whatsapp || (/^\s*(\+39\s*)?3\d/.test(a.telefono || '') ? a.telefono : '')) ? `<a class="btn ${c.nome ? '' : 'wa'}" href="${esc(wa(a.whatsapp || a.telefono))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}
         ${a.email ? `<a class="btn ${tel(a.telefono) && wa(a.whatsapp) ? 'full2' : ''}" href="mailto:${esc(a.email)}">${ic('link')}Scrivi una email</a>` : ''}
         ${linkOk(a.sito) ? `<a class="btn full2" href="${esc(a.sito)}" target="_blank" rel="noopener">${ic('link')}Sito dell'agenzia</a>` : ''}
         ${social.map(([k, t]) => `<a class="btn" href="${esc(a[k])}" target="_blank" rel="noopener">${ic('link')}${t}</a>`).join('')}
@@ -1395,8 +1403,28 @@ function vistaViaggio(){
   return `<div class="segmenti">${[['voli', 'aereo', 'Voli'], ['hotel', 'letto', 'Hotel'], ['info', 'info', 'Info']].map(([k, i, n]) =>
       `<button class="${sez === k ? 'on' : ''}" data-a="sezViaggio" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div>${corpo}`;
 }
+/* Servizi: la tua agenzia (chiama, WhatsApp) e le scorciatoie alle app utili in viaggio, scelte in base al paese */
+const APP_UTILI = [
+  { n:'Uber', s:'Taxi e auto', u:'https://m.uber.com/ul/', c:'#000', l:'U' },
+  { n:'Google Maps', s:'Strade e mezzi', u:'https://www.google.com/maps', c:'#1a73e8', l:'M' },
+  { n:'Traduttore', s:'Google Traduttore', u:'https://translate.google.com', c:'#4285f4', l:'文' },
+  { n:'GO Taxi', s:'I taxi in Giappone', u:'https://go.goinc.jp/', c:'#111', l:'GO', paesi:/giappon/i },
+  { n:'Japan Travel', s:'Treni e metro', u:'https://japantravel.navitime.com/', c:'#00a0e9', l:'JT', paesi:/giappon/i },
+  { n:'Strade', s:'Condizioni delle strade', u:'https://umferdin.is/en', c:'#0063a7', l:'IS', paesi:/island/i },
+  { n:'Meteo Islanda', s:'Vedur.is', u:'https://en.vedur.is/', c:'#2d8bc9', l:'☁', paesi:/island/i },
+  { n:'Bolt', s:'Taxi e auto', u:'https://bolt.eu/', c:'#34d186', l:'B', paesi:/portogallo|spagna|grecia|polonia|repubblica ceca|ungheria|estonia|lettonia|lituania|croazia|sudafrica|kenya|tanzania|nigeria|messico/i }
+];
+const EMERGENZE = [[/giappon/i, [['Polizia', '110'], ['Ambulanza e pompieri', '119']]], [/stati uniti|usa|canad/i, [['Emergenze', '911']]], [/regno unito/i, [['Emergenze', '999']]],
+  [/australi/i, [['Emergenze', '000']]], [/thailand/i, [['Polizia turistica', '1155'], ['Ambulanza', '1669']]], [/./, [['Emergenze', '112']]]];
 function vistaAgenzia(){
-  return `<p class="sottotitolo" style="margin-top:16px">Siamo con te per tutto il viaggio.</p>${schedaAgenzia()}`;
+  const paese = (D.viaggio || {}).paese || '';
+  const app = APP_UTILI.filter(a => !a.paesi || a.paesi.test(paese));
+  const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1];
+  return `${AGENZIA.nome ? `<div class="v-titolo" style="margin-top:16px">${ic('telefono')}La tua agenzia</div>${schedaAgenzia()}` : ''}
+    <div class="v-titolo">${ic('link')}App utili</div>
+    <div class="app-utili">${app.map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener"><span class="au-ic" style="background:${a.c}">${esc(a.l)}</span><b>${esc(a.n)}</b><small>${esc(a.s)}</small></a>`).join('')}</div>
+    ${em.length ? `<div class="v-titolo">${ic('allerta')}Emergenze${paese ? ' in ' + esc(paese) : ''}</div>
+      <div class="emergenze">${em.map(([n, num]) => `<a class="btn" href="tel:${num}">${ic('telefono')}<span>${esc(n)}</span><b>${num}</b></a>`).join('')}</div>` : ''}`;
 }
 /* durata dei voli: dagli orari locali di partenza e arrivo e dal fuso dei due aeroporti (codice IATA tra parentesi) */
 const FUSO_IATA = (() => { const z = {
