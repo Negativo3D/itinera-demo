@@ -153,13 +153,12 @@
   .tappe span{font-size:.78rem;color:var(--muted);white-space:nowrap}
 
   /* righe grandi (elenco) */
-  #nuova{position:fixed;left:0;right:0;top:calc(84px + env(safe-area-inset-top));z-index:60;display:flex;justify-content:center;pointer-events:none;animation:appare .25s ease}
-  #nuova button{pointer-events:auto;display:inline-flex;flex-direction:column;align-items:center;gap:5px;padding:9px 8px 8px;border-radius:24px;background:var(--ink);color:#fff;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-  body:has(#mappa-box:not([hidden])) #nuova{top:calc(128px + env(safe-area-inset-top))}
+  #nuova{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;justify-content:center;pointer-events:none;animation:appare .25s ease}
+  #nuova button{pointer-events:auto;display:inline-flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px 14px;border-radius:30px;background:var(--ink);color:#fff;font-size:1.02rem;box-shadow:0 10px 34px rgba(0,0,0,.35)}
   /* sulla Mappa niente intestazione: in cima c'è la barra di ricerca (col logo dell'agenzia e il tondo del profilo, che apre le impostazioni) */
   .topbar.sopra-mappa{display:none!important}
   #mappa-su{top:calc(10px + env(safe-area-inset-top))!important}
-  #nuova button svg{font-size:1.25rem} #nuova button b{background:var(--teal);color:#fff;font-weight:600;border-radius:999px;padding:5px 12px}
+  #nuova button svg{font-size:2.2rem} #nuova button b{background:var(--teal);color:#fff;font-weight:600;border-radius:999px;padding:9px 20px}
   .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
   .vv-testa{display:flex;align-items:center;gap:14px;padding:14px 16px 10px}
   .vv-testa .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
@@ -919,7 +918,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"vUpXPuIHuwypCxrHMGBApg==","iv":"zhO1qt+cvgiEu9zm","ct":"rGSnxEnCPGxZ30gjyEa9s/56F370BczzWlPJT7MxKvrqW3YjcVadGPVpN2FKtqs859+WKnerjswaj07G+145BGrFJMygof84QbNtIrHWaa3RbSXezAr+E5KrE/bAS4L9+kguVZ3KvAchmAV3g541GzBvYXKSEgceAQQ/3C61PqkVZYA0L8b5u1gt5HeS11BfiIl31M01GXjf+I83SciGi0jBoB7dLa4+A2UMgrokkCR2eZWfhgyrfy7a1fsESTFShmnkOXkCcabxNgZbHmEl+ZFDpRqobZAdOLyKsk3RAVU8609ga5bW6gxUOCf9xobgpkm4ayzo7blHRIVk5iy6L7Hqa5ShQD/Mf3ilo9fWo3eUCIVXRIJsgedHtmGbsbThO3PcuhjW8QscVEw0KAiF6nOzzytNDe1IrUzjV90KcMgqzNVtqv3muJpyjbuNnHml7WPpOh5MNWhckdLqZrhzySabPViEe2vqyFkHJVPg5xdwB+vqgZUMQz6JxXkW51f8KZ0="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"wapnDoanqINRGt72vAUApw==","iv":"vNgXXufL/p0PqwZe","ct":"anJLfeBnUxul9KWQ78Mmto9FYRF3a1kQ1MdEQBqlXXf0VhWgNkccNtCNfgKMHS/kWDi8QBLqq6TLzLnykyUQu2/5rC7N3U5/zdXwhVGcYzFXeIRrpuhIipC1i5QJNGfHVbHpn1D+LVtrlDAgi8iLvxft5pI8ot7sL8ST8DYabAOtW/TG0/eOq5b2lOtAHpkE4K+RX0atd/7yvh6AOSguzjapG/so0aRhbEPul98YK4m5SfMyHj/4E/KOVJNycgkc5Mj652td0hpXsWcya5pHiISl4+OE9aQAMWgR1G9Dr0vQEoLfBu/gtlwoQ5gGsXPhIBU6+lz7JMIin4uExbwdC7ujuFPI7m59YXnJVMT0lsE15P8/bMgpv38RPjrScb3S78BALPjlKdsTo42ch3MGtZlJo32nMBqHMwyxfbeuQwvjorPrfiGo40BtqUjcGa5NB/MHjFAINCimpD4Fcj8yAfrvsJOmJqBXglxMks0iubqt30WsnIGwjl7E8PhW+X1E8zo="}</script>
 
 <script>
 'use strict';
@@ -930,7 +929,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.14.202701011741';
+const VERSIONE = '4.15.202701011745';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
