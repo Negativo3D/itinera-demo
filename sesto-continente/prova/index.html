@@ -918,7 +918,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"wapnDoanqINRGt72vAUApw==","iv":"vNgXXufL/p0PqwZe","ct":"anJLfeBnUxul9KWQ78Mmto9FYRF3a1kQ1MdEQBqlXXf0VhWgNkccNtCNfgKMHS/kWDi8QBLqq6TLzLnykyUQu2/5rC7N3U5/zdXwhVGcYzFXeIRrpuhIipC1i5QJNGfHVbHpn1D+LVtrlDAgi8iLvxft5pI8ot7sL8ST8DYabAOtW/TG0/eOq5b2lOtAHpkE4K+RX0atd/7yvh6AOSguzjapG/so0aRhbEPul98YK4m5SfMyHj/4E/KOVJNycgkc5Mj652td0hpXsWcya5pHiISl4+OE9aQAMWgR1G9Dr0vQEoLfBu/gtlwoQ5gGsXPhIBU6+lz7JMIin4uExbwdC7ujuFPI7m59YXnJVMT0lsE15P8/bMgpv38RPjrScb3S78BALPjlKdsTo42ch3MGtZlJo32nMBqHMwyxfbeuQwvjorPrfiGo40BtqUjcGa5NB/MHjFAINCimpD4Fcj8yAfrvsJOmJqBXglxMks0iubqt30WsnIGwjl7E8PhW+X1E8zo="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Yntq43FSc1sy25IFHbfLHQ==","iv":"w9JoIqGy937Gwf3r","ct":"qd92B6tCBPIgxgTc1Ct84cGKNE00aphNVcuc/eddH/JueCWTQZLSO+scH7uUoQPA9yIVWKl4l5404M/3U/0LE9fyAI6AFSRonAVOf+5EuiciAFbqTR0WzZ7znTURX1GtaxZ/BuKdST17JPMp2U/6Z5SWOhuP/3dogzE8V8a32tCIkkXVnsoQ95CgRCUXoAg27PKlBXGb6cK/IP/Zmi+Qx1/6mnJXHxvzdb+z97YTGzJMRwOAVy3vJL+pRM561D8Vw+7CIvLH1vL9Tj8D6ot2t6wU/K+U1dmqLC+knJTVW8+BtnuiqGmgDXQbA9sDeNcXLWk/H2PA9kenm+Q2KFGeaLxdsE5te8rqLtHMdmhjk8rDc6aPY3OmM8QYNRfCEPwhyb4Sf5DxEFs1h68sXZsOk0m5+/808kUKEuwAkJZJA0hbl0Z4k1EwqpidLHbcUjPYnzDkm+GpxNIyYG90M1/BpA/BXpMksE0vQgBakcbuuU6NeDboJABIuDgBrRLfdqRlv3Y="}</script>
 
 <script>
 'use strict';
@@ -929,7 +929,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.15.202701011745';
+const VERSIONE = '4.16.202701011747';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2138,7 +2138,6 @@ function vistaViaggio(){
         ${tr.map((v, i) => cartaTratta(v, i + 1, tipo === 'interno' ? 1 : tr.length)).join('')}</div>`;
     }
     corpo = corpo || '<div class="vuoto">Nessun volo inserito.</div>';
-    corpo += `<div class="v-agg">${piu('nuovo', 'voli', 'Aggiungi un volo')}</div>`;
   }else if(sez === 'hotel'){
     const oggi = oggiISO();
     corpo = tappeNotte().map(t => {
@@ -2157,7 +2156,6 @@ function vistaViaggio(){
   }else{
     corpo = vis('info').map(x => `<button class="riga" style="--c:var(--teal)" data-a="dett" data-k="info" data-id="${x.id}">
       <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('') || '<div class="vuoto">Nessuna informazione.</div>';
-    corpo += `<div class="v-agg">${piu('nuovo', 'info', 'Aggiungi')}</div>`;
   }
   return `<div class="segmenti">${[['voli', 'aereo', 'Voli'], ['hotel', 'letto', 'Hotel'], ['info', 'info', 'Info']].map(([k, i, n]) =>
       `<button class="${sez === k ? 'on' : ''}" data-a="sezViaggio" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div>${corpo}`;
@@ -2567,7 +2565,9 @@ function compagniaDi(v){
 function foglioDettaglio(){
   const { k, id } = S.sheet, r = trova(k, id);
   if(!r) return testaFoglio('Elemento eliminato');
-  const modifica = `<button class="btn full" style="margin-top:12px" data-a="mod" data-k="${k}" data-id="${id}">${ic('edit')}Modifica</button>`;
+  // voli, hotel e informazioni li cura l'agenzia: nelle app delle agenzie i viaggiatori non li aggiungono né li modificano
+  const soloAgenzia = AGENZIA.nome && ['voli', 'alloggi', 'info'].includes(k);
+  const modifica = soloAgenzia ? '' : `<button class="btn full" style="margin-top:12px" data-a="mod" data-k="${k}" data-id="${id}">${ic('edit')}Modifica</button>`;
   if(k === 'luoghi'){
     const c = CAT[r.cat] || CAT.altro, u = linkOk(r.link), chi = quantiCuori(r);
     return `${testaFoglio(esc(r.nome))}
