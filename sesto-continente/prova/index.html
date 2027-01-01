@@ -388,6 +388,35 @@
   .ag-emergenza{border-radius:16px}
   #nuova button{border-radius:999px}
   .segno-in{font-weight:500}
+  /* Home: tutto in una schermata */
+  .home .o-testa{padding:16px 18px;margin:10px 0 0;border-radius:22px}
+  .home .o-grande{font-size:1.85rem}
+  .home .o-sotto{margin-top:2px}
+  .home .orologi{margin-top:10px;gap:8px}
+  .home .quadrante{padding:8px 8px 8px;border-radius:18px}
+  .home .q-ora{font-size:clamp(1.8rem,9vw,2.2rem)}
+  .home .q-giorno{display:none}
+  .home .carta-o{margin-top:10px}
+  .home .co-testa{padding:12px 14px}
+  .home .co-ic{width:42px;height:42px;font-size:1.25rem}
+  .home .co-nome{font-size:1.12rem}
+  .home .co-azioni{padding:0 14px 12px}
+  .home .co-azioni .btn{min-height:44px;padding:8px 12px}
+  .home .linea{padding:0 14px 4px}
+  .home .linea li{padding:8px 0}
+  .home .co-altro{padding:10px 14px}
+  .home .co-libero{padding:0 14px 10px}
+  .home .l-cosa{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .home .co-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media (max-height:720px){
+    .home .o-testa{padding:12px 16px} .home .o-grande{font-size:1.55rem} .home .o-logo{max-height:32px}
+    .home .q-ora{font-size:1.7rem} .home .q-nome{font-size:.8rem}
+    .home .co-testa{padding:10px 12px} .home .co-ic{width:38px;height:38px}
+    .home .quadrante{display:flex;align-items:center;justify-content:space-between;padding:6px 12px}
+    .home .q-nome{margin:0} .home .q-schermo{padding:0} .home .q-ora{font-size:1.5rem}
+    .home .co-altro{display:none} .home .co-testa .eyebrow{display:none}
+    .home .co-azioni .btn{min-height:42px}
+  }
   .riga .mini{border-radius:50%;border:0;background:#fff}
 
   /* colori dell'agenzia in primo piano */
@@ -563,7 +592,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"4QoKo+tik38lV47YVD7luw==","iv":"O5JZhq3OBMrjlUjv","ct":"wV5s3aHp7lvT17laZxCqOsCYjUAziptuJTFEg6OYd36CffnNitPVbZJbzmInNPj6bfsCFqHYYrOWi+KLvXb2eWRm94d70uYgc4djBL4Sbw580YGcDWgdfEHZeGSBUbf2xzso0Cyfi4kQoUZ53UfDNOcVFzT+1ANj4w4KyK9F7dhrA1h1D/1Pi8c4TWDtvL4Zl860pF82A2KSVFtjVz3f7+iWj+wYn9zjZXmqIwlOqXEXJtx7tPZh0g9XKhQAcOFIK0J+KQFF4YNfSOit+TsdDgiwEXCi5gj4PcX/AFXTXZSGVLqRmad2WQrAUPQJ65jbBE9gq+3WiMogYeQZeLQt87wg8D0XAAlY3WQpWw15G7qOjuUL9YKhKOXDrmpErnrA7q1DGyJbnL9oAfhIbnCkHpjr3bS+X0K46y0VB53I7F7VNCTzROSvhJLfkzixIvOf1STbuwY4hMm5SY0Cb73pNdPmvW1UPVqaxtYKvNMKtrKRL5V8rkoYykepkPot8zSboQg="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"boFHYGgI+pZVfGF3IpZA3w==","iv":"lMWcrJfuQkYazoUS","ct":"L16nbtfCzy6Xog8LfvjPtUp3SWHww2MjolzrFE5huyNVinIQr1JFwfP9e9We2Tjbutpao2z3BqxYt7KIB0hGl+R1/sY6uBFYTmzDbJp9/K3pddu1dgHxna5FWOWHruCq5loBvAzoFMUXKiquKEDk4JZhpGE9jihbkPYhgMESEm4jX+0Dpan/qugA8yyYMz2uK1hW883LPUrNsIVrCELWDPN0SUBsOkS8L7Qkva5qBqvvHgH7r5yPfyxwFpt42QzTY1952gw3NgwGUV+b1elPOYm3sDBLw/xqWEb01/zWMGoCh7dN4Khv9nzh1T9xlXusD3VbwFhabXzwfu3zBNoN4nLe/dZj6uorztA0YZgSyRfU39/1jsnKNlRfsPHtzW0bsuFPOt0tDw2QpmUMPPN6FtlEHuRygl5JxfZezurBcAyydvaCX1sUqf5iCaXmESJX8qDjvR7JWaiXlMWkVdgZT3LKOh0W1nAoNMNjtD5lqCTrzqHjU2ZPdbGZEkOCZdt9yt4="}</script>
 
 <script>
 'use strict';
@@ -574,7 +603,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010059';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010104';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -842,7 +871,7 @@ function render(){
       <span id="pill">${pillHTML()}</span>
       <button class="iconbtn" data-a="impostazioni" aria-label="Impostazioni">${ic('gear')}</button>
     </div></header>
-    <main class="wrap ${S.anim ? 'anim' : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''}">${corpo}</main>
+    <main class="wrap ${S.anim ? 'anim' : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''} ${S.tab === 'oggi' ? 'home' : ''}">${corpo}</main>
     <nav class="tabbar"><div class="wrap">${schede().map(([k, i, n, c]) =>
       `<button class="${S.tab === k ? 'on' : ''} ${c || ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}${c ? '' : `<span>${n}</span>`}</button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
@@ -1040,8 +1069,9 @@ function schedaGiornoOggi(g, titolo, conOra){
   const prossima = conOra ? voci.findIndex(x => minuti(x.ora) != null && minuti(x.ora) >= adesso - 20) : -1;
   return `<div class="carta-o" style="--c:${esc(t.colore)}"><button class="co-testa" data-a="apriGiorno" data-id="${g.id}"><span class="co-ic">${ic('cal')}</span>
       <div style="flex:1;min-width:0"><div class="eyebrow">${titolo}</div><div class="co-nome">${esc(g.titolo || 'Giornata libera')}</div><div class="co-info">${esc(t.citta)}</div></div><span class="vai">${ic('chev-r')}</span></button>
-    ${voci.length ? `<ol class="linea">${voci.slice(0, 6).map((x, i) => `<li class="${i === prossima ? 'ora-adesso' : i < prossima ? 'passata' : ''}"><span class="l-ora">${esc(x.ora || '')}</span><span class="l-cosa">${esc(x.t)}</span></li>`).join('')}</ol>
-      ${voci.length > 6 ? `<button class="co-altro" data-a="apriGiorno" data-id="${g.id}">Altri ${voci.length - 6} passaggi</button>` : ''}`
+    ${voci.length ? (() => { const i = prossima >= 0 ? prossima : (conOra && minuti(voci[voci.length - 1].ora) != null && minuti(voci[voci.length - 1].ora) < adesso ? voci.length - 1 : 0), x = voci[i];
+      return `<ol class="linea"><li class="ora-adesso"><span class="l-ora">${esc(x.ora || '')}</span><span class="l-cosa">${esc(x.t)}</span></li></ol>
+      ${voci.length > 1 ? `<button class="co-altro" data-a="apriGiorno" data-id="${g.id}">Tutto il programma di oggi · ${voci.length} passaggi</button>` : ''}`; })()
       : `<p class="co-libero">Giornata libera: scegli cosa vedere sulla mappa.</p><div class="co-azioni"><button class="btn primary" data-a="mappaCitta" data-v="${esc(g.tappa)}">${ic('pin')}Luoghi a ${esc(t.citta)}</button></div>`}</div>`;
 }
 function vistaOggi(){
@@ -1065,7 +1095,7 @@ function vistaOggi(){
   const ora = s => s ? s.slice(11, 16) : '';
   const voloAndata = prima && andata ? `<button class="carta-o" style="--c:var(--teal)" data-a="dett" data-k="voli" data-id="${andata.id}"><div class="co-testa"><span class="co-ic">${ic('aereo')}</span>
       <div style="flex:1;min-width:0"><div class="eyebrow">Volo d'andata · ${fmtD(andata.data, { day:'numeric', month:'short' })}</div><div class="co-nome">${esc(corto(andata.origine))} → ${esc(corto(andata.destinazione))}</div>
-      <div class="co-info">${esc([andata.numero, ora(andata.partenza) && 'parte alle ' + ora(andata.partenza)].filter(Boolean).join(' · '))}</div></div><span class="vai">${ic('chev-r')}</span></div></button>` : '';
+      <div class="co-info">${esc([andata.numero, ora(andata.partenza) && 'parte alle ' + ora(andata.partenza), durataVolo(andata)].filter(Boolean).join(' · '))}</div></div><span class="vai">${ic('chev-r')}</span></div></button>` : '';
   const tel = n => String(n || '').replace(/[^+\d]/g, '');
   const rapide = [
     ['mappaCitta', 'pin', 'Mappa', notte ? notte.citta : 'Luoghi', notte ? notte.id : 'tutte', 'var(--teal)'],
@@ -1078,12 +1108,7 @@ function vistaOggi(){
     ${voloAndata}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
-    ${!prima && !dopo && gDomani ? schedaGiornoOggi(gDomani, 'Domani', false) : ''}
-    <div class="rapide">${rapide.map(([a, i, n, s, val, c]) => `<button class="rapida" style="--c:${c}" data-a="${a}" data-v="${esc(val)}"><span class="r-ic">${ic(i)}</span><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join('')}</div>
-    ${AGENZIA.nome && tel(AGENZIA.emergenza) ? `<a class="assistenza" href="tel:${esc(tel(AGENZIA.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio</b><small>${esc(AGENZIA.emergenza)}${AGENZIA.emergenzaOrari ? ' · ' + esc(AGENZIA.emergenzaOrari) : ''}</small></span></a>` : ''}
-    <div class="tappe" style="margin-top:22px">${tappeNotte().map(t => { const n = giorniTra(t.dal, t.al);
-      return `<div style="--n:${n};--c:${esc(t.colore)}"><b>${esc(t.citta)}</b><span>${n} ${n === 1 ? 'notte' : 'notti'}</span></div>`; }).join('')}</div>
-    <p class="nota-pie" style="text-align:center;margin-top:22px">Versione ${VERSIONE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
+    `;
 }
 /* ---------- programma: tutti i giorni ---------- */
 function vistaProgramma(){
@@ -1185,6 +1210,30 @@ function vistaViaggio(){
 function vistaAgenzia(){
   return `<div class="titolo">La tua agenzia</div><p class="sottotitolo">Siamo con te per tutto il viaggio.</p>${schedaAgenzia()}`;
 }
+/* durata dei voli: dagli orari locali di partenza e arrivo e dal fuso dei due aeroporti (codice IATA tra parentesi) */
+const FUSO_IATA = (() => { const z = {
+  'Europe/Rome':'MXP LIN BGY FCO CIA VCE TSF BLQ PSA FLR NAP CTA PMO BRI TRN GOA VRN CAG OLB BDS AHO SUF TRS PEG',
+  'Asia/Tokyo':'NRT HND KIX ITM NGO FUK CTS OKA', 'Asia/Hong_Kong':'HKG', 'Atlantic/Reykjavik':'KEF', 'Asia/Dubai':'DXB', 'Asia/Qatar':'DOH',
+  'Asia/Dubai ':'AUH', 'Europe/Istanbul':'IST SAW', 'Europe/Berlin':'FRA MUC BER DUS HAM', 'Europe/Paris':'CDG ORY NCE', 'Europe/Amsterdam':'AMS',
+  'Europe/London':'LHR LGW STN MAN', 'Europe/Madrid':'MAD BCN PMI', 'Europe/Zurich':'ZRH GVA', 'Europe/Vienna':'VIE', 'Europe/Helsinki':'HEL',
+  'Europe/Lisbon':'LIS OPO', 'Europe/Athens':'ATH', 'Europe/Brussels':'BRU', 'Europe/Copenhagen':'CPH', 'Europe/Oslo':'OSL', 'Europe/Stockholm':'ARN',
+  'America/New_York':'JFK EWR LGA BOS MIA', 'America/Chicago':'ORD', 'America/Los_Angeles':'LAX SFO', 'America/Cancun':'CUN', 'America/Sao_Paulo':'GRU',
+  'Asia/Bangkok':'BKK', 'Asia/Singapore':'SIN', 'Asia/Seoul':'ICN', 'Asia/Shanghai':'PEK PVG', 'Asia/Taipei':'TPE', 'Asia/Kolkata':'DEL BOM',
+  'Indian/Maldives':'MLE', 'Indian/Mauritius':'MRU', 'Africa/Cairo':'CAI', 'Africa/Johannesburg':'JNB', 'Australia/Sydney':'SYD', 'Asia/Jakarta':'CGK', 'Asia/Makassar':'DPS'
+}; const m = {}; for(const [tz, l] of Object.entries(z)) for(const c of l.split(' ')) m[c] = tz.trim(); return m; })();
+const fusoDi = s => FUSO_IATA[(String(s || '').match(/\(([A-Z]{3})\)/) || [])[1]];
+function istante(locale, tz){
+  const t = Date.parse(locale + ':00Z'); if(isNaN(t)) return NaN;
+  const p = {}; for(const x of new Intl.DateTimeFormat('en-US', { timeZone:tz, hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).formatToParts(t)) p[x.type] = x.value;
+  return t - (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - t);
+}
+function durataTra(part, fusoP, arr, fusoA){
+  if(!part || !arr || !fusoP || !fusoA) return '';
+  const m = Math.round((istante(arr.slice(0, 16), fusoA) - istante(part.slice(0, 16), fusoP)) / 6e4);
+  if(!(m > 0) || m > 72 * 60) return '';
+  return Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : '');
+}
+const durataVolo = v => v.durata || durataTra(v.partenza, fusoDi(v.origine), v.arrivo, fusoDi(v.destinazione));
 /* andata e ritorno sono viaggi con più tratte: ogni tratta è un volo a sé (campo tratta: 1, 2, …) */
 const ordineTratte = (a, b) => (+a.tratta || 1) - (+b.tratta || 1) || (a.partenza || a.data || '').localeCompare(b.partenza || b.data || '');
 const corto = s => String(s || '').replace(/\s*\([A-Z]{3}\)\s*$/, '');
@@ -1193,18 +1242,18 @@ function gruppiVoli(voli){
   for(const [tipo, nome, col] of [['andata', 'Andata', 'var(--c-blue)'], ['ritorno', 'Ritorno', 'var(--c-purple)']]){
     const tr = voli.filter(v => v.tipo === tipo).sort(ordineTratte);
     if(!tr.length) continue;
-    const primo = tr[0], ultimo = tr[tr.length - 1], scali = tr.slice(1).map(v => corto(v.origine));
+    const primo = tr[0], ultimo = tr[tr.length - 1], scali = tr.slice(1).map(v => corto(v.origine)), totale = durataTra(primo.partenza, fusoDi(primo.origine), ultimo.arrivo, fusoDi(ultimo.destinazione));
     html.push(`<div class="viaggio-volo ${tipo}" style="--c:${col}">
       <div class="vv-testa"><div class="ic">${ic('aereo')}</div>
         <div class="testo"><div class="nome">${nome} · ${fmtD(primo.data, { day:'numeric', month:'long' })}</div>
-          <div class="info">${esc(corto(primo.origine))} → ${esc(corto(ultimo.destinazione))}${scali.length ? ' · scalo a ' + esc(scali.join(', ')) : ''}</div></div></div>
+          <div class="info">${esc(corto(primo.origine))} → ${esc(corto(ultimo.destinazione))}${scali.length ? ' · scalo a ' + esc(scali.join(', ')) : ''}${totale ? ' · ' + totale + ' in tutto' : ''}</div></div></div>
       ${tr.map((v, i) => rigaTratta(v, i + 1)).join('')}</div>`);
   }
   return html.join('') + voli.filter(v => v.tipo !== 'andata' && v.tipo !== 'ritorno').map(rigaVolo).join('');
 }
 function rigaTratta(v, n){
   const ora = s => s ? s.slice(11, 16) : '';
-  const quando = [v.numero, ora(v.partenza) && 'parte ' + ora(v.partenza), ora(v.arrivo) && 'arriva ' + ora(v.arrivo)].filter(Boolean).join(' · ');
+  const quando = [v.numero, ora(v.partenza) && 'parte ' + ora(v.partenza), ora(v.arrivo) && 'arriva ' + ora(v.arrivo), durataVolo(v)].filter(Boolean).join(' · ');
   return `<button class="tratta" data-a="dett" data-k="voli" data-id="${v.id}">
     <span class="n">${n}</span>
     <span class="testo"><span class="nome">${esc(corto(v.origine))} → ${esc(corto(v.destinazione))}</span><span class="info">${esc(quando || fmtD(v.data, { day:'numeric', month:'long' }))}</span></span>
@@ -1215,7 +1264,7 @@ function rigaVolo(v){
   return `<button class="riga" style="--c:var(--c-blue)" data-a="dett" data-k="voli" data-id="${v.id}">
     <div class="ic">${ic('aereo')}</div>
     <div class="testo"><div class="nome">Volo · ${fmtD(v.data, { day:'numeric', month:'long' })}</div>
-      <div class="info">${esc(v.origine)} → ${esc(v.destinazione)}${ora(v.partenza) ? ' · ' + ora(v.partenza) : ''}</div>
+      <div class="info">${esc(v.origine)} → ${esc(v.destinazione)}${ora(v.partenza) ? ' · ' + ora(v.partenza) : ''}${durataVolo(v) ? ' · ' + durataVolo(v) : ''}</div>
       </div>
     <span class="vai">${ic('chev-r')}</span></button>`;
 }
@@ -1369,7 +1418,7 @@ function foglioDettaglio(){
     const righe = [['Compagnia', [r.compagnia, r.numero].filter(Boolean).join(' ')], ['Terminal', r.terminal], ['Prenotazione', r.prenotazione], ['Bagaglio', r.bagaglio], ['Note', r.note]].filter(x => x[1]);
     const tot = vis('voli').filter(v => v.tipo === r.tipo).length;
     return `${testaFoglio((r.tipo === 'ritorno' ? 'Ritorno' : r.tipo === 'andata' ? 'Andata' : 'Volo') + (tot > 1 && r.tipo !== 'interno' ? ' · tratta ' + (r.tratta || 1) + ' di ' + tot : ''))}
-      <p class="sottotitolo" style="margin-top:-6px">${fmtD(r.data, { weekday:'long', day:'numeric', month:'long', year:'numeric' })}</p>
+      <p class="sottotitolo" style="margin-top:-6px">${fmtD(r.data, { weekday:'long', day:'numeric', month:'long', year:'numeric' })}${durataVolo(r) ? ' · durata ' + durataVolo(r) : ''}</p>
       <div class="blocco" style="display:flex;gap:12px">
         <div style="flex:1"><div class="etichetta">Partenza</div><p><b>${esc(r.origine)}</b></p><div class="titolo num" style="margin:4px 0 0;font-size:1.5rem">${ora(r.partenza)}</div></div>
         <div style="flex:1;text-align:right"><div class="etichetta">Arrivo</div><p><b>${esc(r.destinazione)}</b></p><div class="titolo num" style="margin:4px 0 0;font-size:1.5rem">${ora(r.arrivo)}${r.arrivo && r.partenza && r.arrivo.slice(0, 10) > r.partenza.slice(0, 10) ? '<sup style="font-size:.55em;color:var(--muted)"> +1</sup>' : ''}</div></div></div>
@@ -1431,7 +1480,7 @@ function foglioImpostazioni(){
     <div class="sec">Altro</div>
     <div class="due"><button class="btn" data-a="esporta">${ic('giu')}Salva copia</button><button class="btn" data-a="importa">${ic('su')}Carica copia</button></div>
     <button class="btn danger full" style="margin-top:12px" data-a="esci">Esci da questo telefono</button>
-    <p class="nota-pie">Versione ${VERSIONE}</p>`;
+    <p class="nota-pie">Versione ${VERSIONE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
 }
 
 
