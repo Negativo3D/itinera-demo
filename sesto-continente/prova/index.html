@@ -482,7 +482,7 @@
 
 
   /* animazione d'apertura: il tramonto dell'icona prende vita (circa 3,3 s, si salta con un tocco) */
-  #alba{position:fixed;inset:0;z-index:100;background:#070a24;cursor:pointer;animation:a-via .6s ease 3.2s forwards}
+  #alba{position:fixed;inset:0;z-index:100;background:#070a24;cursor:pointer;animation:a-via .6s ease 3.6s forwards}
   #alba svg{width:100%;height:100%;display:block;stroke:none}
   #alba svg.a-ramo-svg{position:absolute;top:calc(env(safe-area-inset-top) - 6px);left:0;width:62vw;max-width:340px;height:auto;overflow:visible}
   #alba .a-tramonto{opacity:0;animation:a-appare 1.8s ease-in-out .1s forwards}
@@ -523,30 +523,38 @@
 <body>
 <!-- Animazione d'apertura: il tramonto dell'icona prende vita. Si salta con un tocco. -->
 <div id="alba" aria-hidden="true">
-<!-- scena "orbita": l'aereo del logo gira intorno al globo e si posa al suo posto -->
+<!-- scena "orbita": compaiono globo e nome, poi l'aereo gira intorno al globo tracciando le scie e si posa al suo posto nel logo -->
   <style>
     #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%)}
     #alba .a-titolo{display:none}
     .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 8vw}
-    .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.9);animation:dc-logo .6s cubic-bezier(.2,.8,.2,1) .05s forwards}
-    .dc-logo>img{display:block;width:100%;height:auto}
+    .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
+    .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
+    .dc-scia{-webkit-mask-image:conic-gradient(from 110deg at 21.67% 60.64%,#000 var(--dc-a),transparent 0);mask-image:conic-gradient(from 110deg at 21.67% 60.64%,#000 var(--dc-a),transparent 0);
+      animation:dc-traccia 2.2s cubic-bezier(.4,.1,.35,1) 0.6000000000000001s forwards}
+    .dc-senza-prop .dc-scia{-webkit-mask-image:none;mask-image:none;opacity:0;animation:dc-appare .6s ease 2.45s forwards}
+    @keyframes dc-traccia{to{--dc-a:310deg}}
+    @keyframes dc-appare{to{opacity:1}}
     .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43))}
-    .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;offset-path:path("M 520 322 A 324 106 0 1 1 -128 322 A 324 106 0 1 1 520 322 A 324 106 0 1 1 -128 322 C -30.799999999999983 67.60000000000002, 92.39999999999998 137, 487.5 98");offset-rotate:auto;offset-distance:0%;opacity:0;
-      animation:dc-orbita 2.2s cubic-bezier(.4,.1,.35,1) .2s forwards}
-    .dc-volo img{display:block;width:100%;height:100%;transform:scale(.42);animation:dc-cresce 2.2s ease-in .2s forwards}
-    .dc-testo{text-align:center;color:#1f1f1f;opacity:0;transform:translateY(10px);animation:dc-testo .7s ease 2s forwards;font-family:var(--disp)}
+    .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;offset-path:path("M 370 470 C 320 540, 120 520, 70 380 C 20 240, 110 60, 280 45 C 360 38, 420 98, 488 98");offset-rotate:auto;offset-distance:0%;opacity:0;
+      animation:dc-orbita 2.2s cubic-bezier(.4,.1,.35,1) 0.55s forwards}
+    .dc-volo img{display:block;width:100%;height:100%;transform:scale(.45);animation:dc-cresce 2.2s ease-in 0.55s forwards}
+    .dc-testo{text-align:center;color:#1f1f1f;opacity:0;transform:translateY(10px);animation:dc-testo .6s ease 2.55s forwards;font-family:var(--disp)}
     .dc-testo b{display:block;font-size:1.9rem;font-weight:500;letter-spacing:-.01em}
     .dc-testo span{display:block;margin-top:4px;color:#5f6368;font-size:1rem}
     @keyframes dc-logo{to{opacity:1;transform:none}}
-    @keyframes dc-orbita{0%{offset-distance:0%;opacity:0}6%{opacity:1}100%{offset-distance:100%;opacity:1}}
-    @keyframes dc-cresce{0%,65%{transform:scale(.42)}100%{transform:scale(1)}}
+    @keyframes dc-orbita{0%{offset-distance:0%;opacity:0}5%{opacity:1}100%{offset-distance:100%;opacity:1}}
+    @keyframes dc-cresce{0%,55%{transform:scale(.45)}100%{transform:scale(1)}}
     @keyframes dc-testo{to{opacity:1;transform:none}}
   </style>
   <div class="dc">
-    <div class="dc-logo"><img src="decollo-logo.png" alt=""><div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
+    <div class="dc-logo"><img src="decollo-logo.png" alt=""><img class="dc-scia" src="decollo-scia.png" alt=""><div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
     <div class="dc-testo"><b>Prova</b><span>Il tuo viaggio</span></div>
   </div>
-  <script>(() => { const l = document.querySelector('.dc-logo'); if(l) l.style.setProperty('--k', l.getBoundingClientRect().width / 900 / .9); })();</script>
+  <script>(() => {
+    try{ CSS.registerProperty({ name:'--dc-a', syntax:'<angle>', inherits:false, initialValue:'0deg' }); }catch(e){ if(!(window.CSS && CSS.registerProperty)) document.getElementById('alba').classList.add('dc-senza-prop'); }
+    const l = document.querySelector('.dc-logo'); if(l) l.style.setProperty('--k', l.getBoundingClientRect().width / 900 / .92);
+  })();</script>
   <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Prova</b><span>Il tuo viaggio</span></div>
 </div>
 <div id="app"></div>
@@ -560,7 +568,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"BLUh5c3X/+UVUc7jRAImZg==","iv":"Hov7MTcSenMzBKWI","ct":"2vIj+eyPkOIzFNtA8njsVzAamksAPavfs4dJVp/3hjccDKPPJvVujewyJhMGR2LaCVemEd5ed1H1z1tK9UZkdtIlKdrESbGydCZ217P6E4s/zLrSw1nfU9IxlkJ1neUw8o3pdIhjY3JuE/zTauJM/v241mTAxetqR2Hp2QAuWnrppwUL061DhSEIH9oXi1K/n7VEbpafARWvX1a4ScMhM8F6YmGdxlXGP4mIxng6h9/UngbmmqixptIx1w0EjdWMNv7pudkaCkVPC+dyZPEtZFvvVPvylSBM66vzXaKXp097LZAYcxmhvIhv2vJ0Z5aaJsLTp59Kq52HI6n0un+RPIoQ1JF7xd0a7+ZNAvL5bJSESqpF4RrNQwWBjq/mwufvT1UVaN8WyGY5gpNqiSoo2ICIhssteRyMYrMMVFZWPZal1Cs6vN6P3iL5Sepk+4JCdjyrzVnVN9Beidbw1WiT/ge0Qvch6Z/Gywqoz0YeLehLvuGzqpc1OIMdFqNhD6e0XUE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"j/4AvEHX+PmR0kU7Odyg3A==","iv":"DM4W803hCLW1DtB+","ct":"XtR+6VjYpYPA+vybE+LmmfC0lPiw6/+pVycjkEgkzX5KTai6XFH5RuseqVUnPkVcxaKuq0ZEhOlwLFEBoarIvoW4chTD9m9TpVuGpZqJ2k62+S8iUpEsT7+1pQSySmh8vbgnQUJnmiRq/Z9nL1T0fZRFMbK6/WewVk7WvJa0+QPjlOk8BppkndzQGWKDKb4nYSIHms0mwf4iZcUW/N471uYwmOxE0SWYY/hKyEN/ZBG9eH332kks19xxIcCJw4E5Y8GZ3+HmlvqwSXxO3d+GrxuT0Pc1/4gIMWRKdbtTvd201SjyFwVmFWjf8ZP/Jt8dTtJunRFDmW8xMsRndkhtuZ/+qHJmc/l0735lzkJwoWOqyYA27qNGi/NQeYmUBXSyIOXK/8twKtAF8nrejiQsueZZpB337BCHjzVyEWzF4tW4St3l1fvc9NlykgYnNsTZw8eEUPrTCWYOooYpoNXbLRLGuE8NuMfWK9WPXfko+pqhI6vB1pvcsUG2xOsm6BjLbZs="}</script>
 
 <script>
 'use strict';
@@ -571,7 +579,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010116';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010119';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1675,14 +1683,14 @@ setInterval(() => { if(document.visibilityState === 'visible' && cfg.codice && D
 
 (async function avvio(){
   const alba = document.getElementById('alba');
-  if(alba){ const via = () => alba.remove(); alba.addEventListener('click', via); setTimeout(via, 3900); }
+  if(alba){ const via = () => alba.remove(); alba.addEventListener('click', via); setTimeout(via, 4300); }
   leggiInvito();
   if(cfg.codice){
     try{ await applicaSeme(cfg.codice); }
     catch(e){ if(!D){ S.erroreBlocco = 'Il codice salvato non apre i dati: inseriscilo di nuovo.'; cfg.codice = ''; salvaCfg(); } }
   }
   render();
-  if(cfg.codice && D){ syncOra(); setTimeout(() => mostraInstalla(), alba ? 4000 : 600); }
+  if(cfg.codice && D){ syncOra(); setTimeout(() => mostraInstalla(), alba ? 4400 : 600); }
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   setTimeout(controllaVersione, 2500);
   setInterval(controllaVersione, 10 * 60 * 1000);
