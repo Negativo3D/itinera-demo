@@ -418,6 +418,7 @@
   .emergenze{display:grid;gap:8px;margin-bottom:10px}
   .emergenze .btn{justify-content:flex-start;color:var(--c-red);border-color:color-mix(in srgb,var(--c-red) 40%,transparent)}
   .emergenze .btn span{flex:1;text-align:left;color:var(--ink)} .emergenze .btn b{font-weight:700}
+  body.tastiera .tabbar{display:none}
   .app-piu{border:1.5px dashed color-mix(in srgb,var(--teal) 45%,transparent);background:transparent}
   .app-piu .au-ic{background:var(--teal-soft);color:var(--teal);font-size:1.3rem}
   .scelta-app{display:grid;gap:6px}
@@ -651,7 +652,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"29IWi9Fc7odifGN/T5LGFQ==","iv":"OVOdPhB1PB1J5AZB","ct":"WMW9CtoQNvvnmxJeJ4Ykv2aPsvRmtb7ax1HFgLN/InsOV1ZUNzFCW2+p9a+BN1Vv0RkpJy2lpDmHCJxDsVjo2vtfHXx3oIAzgMpy7BznhrOUJ1VcJ46nlaWYYigU/hvlJeJFfUTADwqyWE3kRzYC1bujFw92FXGjmjIBPlPc5nB4Zdxo3WlCdZRqP9kz1Y2p3Ynfg5aQvKEPe6ngEScynM4YTCMIy9w0Hwdp/ZWlpBeVbp1QMm5PDWIbsL+mwroKUoYvbQbP/XnKG6ZFYGMwGKVlTn67PRh1zyd4rpqIH6MTzNL8xrvUMs3ViFJow8OptluW/c8db9ZOtg6RwbkyF0baD3NM5JUESdmFZ+539zR8QHujni+yuUvKrRhGGBN1YavXf3D/EohbS6dB0P2kcFd87uQ/byqOmVM9FaVDZZgJ2kLCqt45S9JuLNiGYg3Jsvpe0le0Ao7TFTOlO2XiU41vD3Bpiz+o/TgHbEIUw+gev/a+mSZDKwfA9CKGgXp2ZsU="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"TjXCONr4cM2ek7ruIUC30Q==","iv":"gPrYfK5zkyul7Vmd","ct":"GC8Cj3Xpk5bwP9IXER6enS1cn2ElwdaJajZMXzbHIevS//aEVHqZ+i2ErUmK6LKI+SGWbxdQNydeh8g6/ekgM7rLz3q8cbXqTYgd1Obmyq9qUwEs81eYnaNTytMPxCINFzICRDzK1oqNwTte0omMiR+SO8vHOYl/iCZ3nYs6+AZf/kKtnBgD3SQ2VUKic06naxjA7YZBmMwI4Tv3Rt9dDRZfjpJqxx+3QBe9sj7fvMQJlIWhjKLmBgWn17NaZ5hbmZiKhHw6O+FnAaqOlod7HiOksSA82+GjeF7d0V0yGbbWtHQ3TBuPA00yUUglKuZYwVttYO8V1puDXDdgmt9f7HvBAWrrJHYO4u0nptQCs+LTMiLcXpHqExz8w2Iqgh1BqC0YmkcpUs29BVRSPFAaDG6hh+08V7Gt7cEKGYkHV4GSo87Xim0d/s5HLPkoFMXUtAkXVJdWK5Q9gen6vQCqOjDwPSj0DwokB3ylyWB+TxpRsBJUNxxd/LJ8aUgWVDLJVjI="}</script>
 
 <script>
 'use strict';
@@ -662,7 +663,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010143';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010144';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1174,7 +1175,23 @@ try{ S.cvInv = localStorage.getItem(CAMBIO_KEY + '-ordine') === 'valuta'; }catch
 document.addEventListener('focusin', e => {
   if(e.target.id !== 'cv-eur' && e.target.id !== 'cv-val') return;
   const el = e.target; el.select(); setTimeout(() => { try{ el.setSelectionRange(0, el.value.length); }catch(x){ el.select(); } }, 0);
+  document.body.classList.add('tastiera'); setTimeout(tieniInVista, 350);
 });
+document.addEventListener('focusout', e => {
+  if(e.target.id !== 'cv-eur' && e.target.id !== 'cv-val') return;
+  setTimeout(() => { const a = document.activeElement; if(a && (a.id === 'cv-eur' || a.id === 'cv-val')) return;
+    document.body.classList.remove('tastiera'); document.body.style.paddingBottom = ''; window.scrollTo({ top:0, behavior:'smooth' }); }, 80);
+});
+// con la tastiera aperta il convertitore sale sopra la tastiera, così si vede cosa si scrive
+function tieniInVista(){
+  const a = document.activeElement; if(!a || (a.id !== 'cv-eur' && a.id !== 'cv-val')) return;
+  const vv = window.visualViewport, alto = vv ? vv.height : innerHeight, tast = Math.max(0, innerHeight - alto);
+  document.body.style.paddingBottom = (tast + 40) + 'px';
+  const carta = a.closest('.carta-o, .tessera') || a, r = carta.getBoundingClientRect();
+  const dove = (vv ? vv.offsetTop : 0) + alto - 12;
+  if(r.bottom > dove) window.scrollBy({ top:r.bottom - dove, behavior:'smooth' });
+}
+if(window.visualViewport) visualViewport.addEventListener('resize', () => { if(document.body.classList.contains('tastiera')) tieniInVista(); });
 const METEO = { 0:['Sereno','sole'], 1:['Poco nuvoloso','sole'], 2:['Parz. nuvoloso','nuvola'], 3:['Nuvoloso','nuvola'], 45:['Nebbia','nuvola'], 48:['Nebbia','nuvola'],
   51:['Pioviggine','pioggia'], 53:['Pioviggine','pioggia'], 55:['Pioviggine','pioggia'], 61:['Pioggia','pioggia'], 63:['Pioggia','pioggia'], 65:['Pioggia forte','pioggia'],
   66:['Pioggia gelata','pioggia'], 67:['Pioggia gelata','pioggia'], 71:['Neve','neve'], 73:['Neve','neve'], 75:['Neve forte','neve'], 77:['Neve','neve'],
@@ -1774,7 +1791,7 @@ const A = {
     if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
     const o = appScelte(); o.mie.push({ n, u }); salvaApp(o); render();
   },
-  cvInverti(){ S.cvInv = !S.cvInv; try{ localStorage.setItem(CAMBIO_KEY + '-ordine', S.cvInv ? 'valuta' : 'euro'); }catch(e){} render(); requestAnimationFrame(() => document.querySelector('.cc-conv input')?.focus()); },
+  cvInverti(){ S.cvInv = !S.cvInv; try{ localStorage.setItem(CAMBIO_KEY + '-ordine', S.cvInv ? 'valuta' : 'euro'); }catch(e){} render(); },
   cvRapido(d){ const e = document.getElementById('cv-val'); if(e){ e.value = d.v; e.dispatchEvent(new Event('input', { bubbles:true })); } },
   sonoIo(d){
     cfg.io = d.id; salvaCfg();
