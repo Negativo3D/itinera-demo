@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://t0.gstatic.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
@@ -61,7 +63,7 @@
   .topbar .wrap{display:flex;align-items:center;gap:12px;height:58px}
   .topbar .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
   /* nella scheda Map la barra in alto galleggia sopra la mappa, che arriva fino in cima */
-  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:color-mix(in srgb,var(--bar) 92%,transparent);box-shadow:0 2px 12px rgba(24,40,56,.18)}
+  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:var(--bar);box-shadow:0 2px 12px rgba(24,40,56,.18)}
   .dot{width:36px;height:36px;border-radius:10px;flex:none;background:#2a2263 url(icona-180.png) center/cover;box-shadow:0 1px 3px rgba(19,33,51,.18)}
   .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stato-sync{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:none}
@@ -328,7 +330,7 @@
   .topbar{background:var(--bg);color:var(--ink);box-shadow:none}
   .topbar .wrap{height:64px}
   .topbar .iconbtn,.iconbtn{background:transparent;border:0;color:var(--muted);border-radius:50%;width:48px;height:48px}
-  .topbar.sopra-mappa{background:color-mix(in srgb,#fff 94%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .topbar.sopra-mappa{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .dot{border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
   .brand{font-weight:500;font-size:1.3rem;letter-spacing:0}
   .titolo{font-weight:400;font-size:1.9rem;letter-spacing:0;margin:18px 0 4px}
@@ -672,7 +674,6 @@
   .q-giorni button.qui{border-color:color-mix(in srgb,var(--c) 45%,transparent)}
   .q-giorni button.on{background:var(--teal);color:#fff;border-color:var(--teal)} .q-giorni button.on b{color:#fff}
   /* mappa: barra di ricerca e filtri sopra la mappa */
-  #mappa-filtri{display:flex;flex-direction:column;gap:8px}
   .m-cerca{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:999px;background:#fff;color:var(--muted);font-size:1rem;box-shadow:0 2px 10px rgba(19,33,51,.18);text-align:left}
   .m-cerca svg{color:var(--teal);font-size:1.2rem}
   #mappa-filtri .chips{margin:0;padding:0 0 2px}
@@ -682,6 +683,43 @@
   .segno-in.num{padding:5px 12px 5px 5px} .segno-in.num.compatto{padding:5px}
   .segno-n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;font-weight:700}
   .segno.luogo .segno-in.num{border-color:var(--c)}
+  /* ---------- mappa in stile Google Maps ---------- */
+  #mappa-box{bottom:0!important;background:#fff}
+  #mappa{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+  #mappa .leaflet-bottom{bottom:0!important}
+  #mappa-su{position:absolute;top:calc(72px + env(safe-area-inset-top));left:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:8px}
+  .m-barra{display:flex;align-items:center;height:50px;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(60,64,67,.3);padding:0 6px 0 16px;gap:10px}
+  .m-barra input{flex:1;min-width:0;border:0;background:none;outline:none;font:inherit;font-size:1.02rem;color:var(--ink);height:100%}
+  .m-barra input::placeholder{color:#5f6368}
+  .m-lente{color:var(--teal);display:grid;font-size:1.2rem}
+  .m-indietro,.m-x{display:none;width:40px;height:40px;border-radius:50%;place-items:center;color:#5f6368;font-size:1.2rem;background:none}
+  .m-indietro svg{transform:rotate(90deg)}
+  #mappa-box.cerca .m-indietro,#mappa-box.cerca .m-x{display:grid} #mappa-box.cerca .m-lente{display:none} #mappa-box.cerca .m-barra{padding-left:4px}
+  #m-risultati{display:none;background:#fff;border-radius:20px;box-shadow:0 2px 10px rgba(60,64,67,.25);padding:6px 14px 16px;max-height:calc(100dvh - 240px);overflow:auto;-webkit-overflow-scrolling:touch}
+  #mappa-box.cerca #m-risultati{display:block} #mappa-box.cerca #mappa-filtri{display:none}
+  #mappa-filtri{position:static;display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;margin:0;padding:0 0 2px;overflow-x:auto;scrollbar-width:none}
+  #mappa-filtri button{flex:none;width:auto}
+  #mappa-filtri button{background:#fff;box-shadow:0 1px 4px rgba(60,64,67,.3);border:0;height:36px;padding:0 14px;border-radius:999px;font-size:.92rem;white-space:nowrap}
+  #mappa-filtri button.on{background:var(--teal);color:#fff}
+  #m-giu{position:absolute;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:500;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+  #m-giu[hidden]{display:none} #m-giu>*{pointer-events:auto}
+  #m-elenco{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px 0 13px;border-radius:999px;background:#fff;color:var(--ink);font-size:.95rem;box-shadow:0 1px 5px rgba(60,64,67,.35)}
+  #m-elenco svg{color:var(--teal);font-size:1.15rem} #m-elenco small{color:#5f6368}
+  #m-posizione{width:50px;height:50px;border-radius:50%;background:#fff;color:#1a73e8;display:grid;place-items:center;font-size:1.35rem;box-shadow:0 1px 5px rgba(60,64,67,.35)}
+  #mappa-aiuto{bottom:calc(98px + env(safe-area-inset-bottom))!important}
+  .gp{position:absolute;left:0;top:0;transform:translate(-14px,-38px);display:flex;align-items:flex-start;gap:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gp-g{position:relative;width:28px;height:38px;flex:none;filter:drop-shadow(0 1px 1.2px rgba(0,0,0,.35))}
+  .gp-g>svg{position:absolute;inset:0;width:28px;height:38px} .gp-g>svg path{fill:var(--c);stroke:color-mix(in srgb,var(--c) 70%,#000);stroke-width:.8}
+  .gp-i{position:absolute;left:0;right:0;top:5px;height:17px;display:grid;place-items:center;color:#fff;font-size:15px}
+  .gp-i svg{width:1em;height:1em;stroke-width:2.3;stroke:#fff;fill:none} .gp-i b{font:700 13px/1 Roboto,Arial,sans-serif}
+  .gp.piccolo{transform:translate(-10px,-27px)} .gp.piccolo .gp-g{width:20px;height:27px} .gp.piccolo .gp-g>svg{width:20px;height:27px}
+  .gp.piccolo .gp-i{top:3px;height:12px;font-size:11px}
+  .gp-t{margin-top:6px;max-width:150px;font:500 12.5px/1.2 Roboto,Arial,sans-serif;color:color-mix(in srgb,var(--c) 78%,#000);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff,1px 1px 0 #fff,-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff;padding:1px 2px}
+  .gc{position:absolute;left:0;top:0;transform:translate(-19px,-19px);display:flex;align-items:center;gap:5px;cursor:pointer}
+  .gc b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font:700 14px/1 Roboto,Arial,sans-serif;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+  .gc .gp-t{margin-top:0;font-size:13.5px;font-weight:600}
+  .io-punto{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.2),0 1px 4px rgba(0,0,0,.35)}
   #alba.attesa{animation:none}
   #alba.attesa *{animation-play-state:paused !important}
   @media (prefers-reduced-motion:reduce){ #alba{display:none} }
@@ -789,15 +827,15 @@
 <div id="app"></div>
 <div id="mappa-box" hidden>
   <div id="mappa"></div>
-  <div id="mappa-filtri"></div>
+  <div id="mappa-su"><div class="m-barra"></div><div id="m-risultati"></div><div id="mappa-filtri" class="chips"></div></div>
   <div id="mappa-aiuto" hidden><span id="mappa-aiuto-t">Tocca sulla mappa il punto del nuovo luogo</span><button data-a="annullaPunto">Annulla</button></div>
-  <button id="mappa-piu" data-a="nuovoPunto" aria-label="Aggiungi un luogo"></button>
+  <div id="m-giu"><button id="m-elenco" data-a="elenco"></button><button id="m-posizione" data-a="posizione" aria-label="La mia posizione"></button></div>
 </div>
 
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--islanda-2027","nome":"Islanda 2027"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"hV1RtftIP26f8d4X6Pn3HQ==","iv":"PTF6ByrT6zh/c1/p","ct":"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"}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"06DL5MakKniKXTWWbliNMQ==","iv":"Iu98ZUeSAYNYEc3F","ct":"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"}</script>
 
 <script>
 'use strict';
@@ -808,7 +846,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.0.202701011353';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '4.1.202701011402';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1013,6 +1051,8 @@ function linkInvito(){
 const ICO = {
   persona:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
   lucchetto:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  mirino:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+  elenco:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
   cerca:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
   naviga:'<path d="M12 3 4.5 20l7.5-4 7.5 4z"/>',
   calpiu:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16M12 13v5M9.5 15.5h5"/>',
@@ -1114,6 +1154,12 @@ function aggiornaCentri(){
   const c = { tutte: (D && D.viaggio && D.viaggio.centro) || CENTRI.tutte };
   for(const t of vis('tappe')) if(isFinite(t.lat) && isFinite(t.lon) && t.lat !== '' && t.lat != null) c[t.id] = [[+t.lat, +t.lon], +t.zoom || 12];
   CENTRI = c;
+}
+let IO_POS = null;
+function miaPosizione(){
+  if(!navigator.geolocation){ alert('Questo telefono non dà la posizione al browser.'); return; }
+  navigator.geolocation.getCurrentPosition(p => { IO_POS = [p.coords.latitude, p.coords.longitude]; disegnaSegni(); if(MOT) MOT.vola(IO_POS[0], IO_POS[1], 15); },
+    () => alert('Non riesco a leggere la posizione: controlla che il browser abbia il permesso di usarla (Impostazioni › Privacy › Localizzazione).'), { enableHighAccuracy:true, timeout:12000, maximumAge:60000 });
 }
 let MAPPA = null, MOT = null, MOTORE = '', AVVIATA = false, ULTIMA_VISTA = null;
 let GOOGLE_PRONTO = null;
@@ -1221,13 +1267,13 @@ function tappaVicina(lat, lon){
 }
 const breve = n => n.length > 20 ? n.slice(0, 18).trim() + '…' : n;
 const conPos = r => r.lat !== '' && r.lat != null && isFinite(r.lat) && isFinite(r.lon);
+/* segnaposto come quelli di Google Maps: goccia colorata con l'icona bianca, nome accanto senza riquadro (solo da vicino) */
+const GOCCIA = 'M14 0C6.3 0 0 6.1 0 13.7c0 9.9 12.1 22.6 13 23.6.5.6 1.4.6 1.9 0C15.9 36.3 28 23.6 28 13.7 28 6.1 21.7 0 14 0z';
 function htmlSegno(rec, tipo, compatto, n){
-  let col = tappa(rec.tappa).colore || '#0f8f9a', icona = 'letto', extra = '';
-  if(tipo === 'alloggi'){ col = rec.stato === 'prenotato' ? '#2e9e5b' : '#2f77d6'; extra = rec.stato === 'prenotato' ? '<i>prenotato</i>' : ''; }
-  else{ const c = CAT[rec.cat] || CAT.altro; icona = c[0]; col = n ? accento() : (getComputedStyle(document.documentElement).getPropertyValue(c[2].slice(4, -1)).trim() || col); }
-  const dentro = n ? `<b class="segno-n">${n}</b>` : ic(icona);
-  return compatto ? `<div class="segno-in compatto ${n ? 'num' : ''}" style="--c:${esc(col)}">${dentro}</div>`
-    : `<div class="segno-in ${n ? 'num' : ''}" style="--c:${esc(col)}">${dentro}<span>${esc(breve(rec.nome))}</span>${extra}</div>`;
+  const col = n ? accento() : tipo === 'alloggi' ? GCOL.hotel : (GCOL[rec.cat] || GCOL.altro);
+  const icona = tipo === 'alloggi' ? 'letto' : (CAT[rec.cat] || CAT.altro)[0];
+  const dentro = n ? `<b>${n}</b>` : ic(icona);
+  return `<div class="gp ${compatto ? 'piccolo' : ''}" style="--c:${esc(col)}"><span class="gp-g"><svg viewBox="0 0 28 38" aria-hidden="true"><path d="${GOCCIA}"/></svg><span class="gp-i">${dentro}</span></span>${compatto ? '' : `<span class="gp-t">${esc(breve(rec.nome))}</span>`}</div>`;
 }
 /* cosa c'è sulla mappa: filtro Tutti, Da vedere (non nel programma), Programma, Hotel, oppure un giorno (con il percorso) */
 function hotelMappa(){
@@ -1251,16 +1297,47 @@ function disegnaSegni(){
       if(!h.length && !l.length) continue;
       const tutti = [...h, ...l], lat = tutti.reduce((a, r) => a + +r.lat, 0) / tutti.length, lon = tutti.reduce((a, r) => a + +r.lon, 0) / tutti.length;
       const testo = [h.length && h.length + ' hotel', l.length && l.length + (l.length === 1 ? ' luogo' : ' luoghi')].filter(Boolean).join(' · ');
-      MOT.segno(lat, lon, `<div class="segno-in" style="--c:${esc(t.colore)}">${ic('pin')}<span>${esc(t.citta)}</span><i>${testo}</i></div>`, '', 0,
+      MOT.segno(lat, lon, `<div class="gc" style="--c:${esc(t.colore)}" aria-label="${esc(t.citta)}: ${testo}"><b>${h.length + l.length}</b><span class="gp-t">${esc(t.citta)}</span></div>`, '', 0,
         () => { const [c, zz] = CENTRI[t.id] || CENTRI.tutte; MOT.vola(c[0], c[1], Math.max(zz, 12)); });
     }
   }else{
-    const compatto = z < 14 && S.filtro !== 'giorno';
+    const compatto = z < 13 && S.filtro !== 'giorno';
     if(S.filtro === 'giorno' && luoghi.length > 1) MOT.linea(luoghi.map(l => [+l.lat, +l.lon]));
     hotel.forEach(h => MOT.segno(+h.lat, +h.lon, htmlSegno(h, 'alloggi', compatto), '', 500, apri('alloggi', h.id)));
     luoghi.forEach(l => MOT.segno(+l.lat, +l.lon, htmlSegno(l, 'luoghi', compatto && !l._n, l._n), ' luogo', l._n ? 600 : 0, apri('luoghi', l.id)));
   }
+  if(IO_POS) MOT.segno(IO_POS[0], IO_POS[1], '<div class="io-punto"></div>', '', 900, () => {});
   return { hotel, luoghi };
+}
+/* ricerca nella barra in alto, come in Google Maps: si tocca, si scrive, i risultati compaiono sotto */
+function barraMappa(){
+  const b = document.querySelector('#mappa-su .m-barra'); if(!b || b.dataset.pronta) return; b.dataset.pronta = '1';
+  b.innerHTML = `<button class="m-indietro" data-a="chiudiCerca" aria-label="Chiudi la ricerca">${ic('chev')}</button><span class="m-lente">${ic('cerca')}</span>
+    <input id="mcerca-q" type="text" placeholder="Cerca un luogo" autocomplete="off" autocorrect="off" enterkeyhint="search" aria-label="Cerca un luogo">
+    <button class="m-x" data-a="svuotaCerca" aria-label="Cancella">${ic('x')}</button>`;
+  document.getElementById('mcerca-q').addEventListener('focus', apriCercaMappa);
+  document.getElementById('m-posizione').innerHTML = ic('mirino');
+}
+function apriCercaMappa(){
+  if(!S.cercaMappa) S.cercaMappa = { q:'' };
+  document.getElementById('mappa-box').classList.add('cerca');
+  disegnaRisultati();
+}
+function disegnaRisultati(){
+  const r = document.getElementById('m-risultati'), sh = S.cercaMappa; if(!r) return;
+  if(!sh){ r.innerHTML = ''; return; }
+  const q = (sh.q || '').trim();
+  r.innerHTML = `<div id="mcerca-google"></div><div id="mcerca-liberi">${q ? listaLiberi('m') : ''}</div>
+    ${q ? '' : `<p class="nota-pie" style="margin:6px 2px 0">${GKEY ? 'Scrivi il nome di un posto: ristorante, tempio, museo, negozio…' : 'Scrivi il nome di uno dei vostri luoghi.'}</p>`}
+    <button class="btn full" style="margin-top:14px" data-a="nuovoPunto">${ic('pin')}Aggiungi toccando un punto sulla mappa</button>`;
+  if(q) suggerimentiGoogle(q, 'm');
+}
+function chiudiCercaMappa(){
+  if(!S.cercaMappa) return;
+  S.cercaMappa = null; SUGG = []; GSESS = null;
+  const b = document.getElementById('mappa-box'); if(b) b.classList.remove('cerca');
+  const i = document.getElementById('mcerca-q'); if(i){ i.value = ''; i.blur(); }
+  const r = document.getElementById('m-risultati'); if(r) r.innerHTML = '';
 }
 function chipsMappa(){
   const oggi = vis('giorni').find(g => g.data === oggiISO());
@@ -1275,12 +1352,14 @@ function aggiornaMappa(){
   if(!box) return;
   const mostra = !!(cfg.codice && D && S.tab === 'luoghi');
   box.hidden = !mostra;
-  if(!mostra) return;
-  document.getElementById('mappa-filtri').innerHTML = `<button class="m-cerca" data-a="cercaLuogo">${ic('cerca')}<span>Cerca un luogo da aggiungere</span></button><div class="chips">${chipsMappa()}</div>`;
-  document.getElementById('mappa-piu').innerHTML = ic('piu');
+  if(!mostra){ chiudiCercaMappa(); return; }
+  barraMappa();
+  document.getElementById('mappa-filtri').innerHTML = chipsMappa();
+  const nEl = (S.filtro === 'giorno' ? luoghiMappa().length : S.filtro === 'hotel' ? hotelScelti().length : luoghiMappa().length + hotelMappa().length);
+  document.getElementById('m-elenco').innerHTML = `${ic('elenco')}Elenco <small>${nEl}</small>`;
   document.getElementById('mappa-aiuto').hidden = !S.puntoNuovo;
   document.getElementById('mappa-aiuto-t').textContent = S.sposta ? 'Tocca sulla mappa la nuova posizione' : 'Tocca sulla mappa il punto del nuovo luogo';
-  document.getElementById('mappa-piu').hidden = !!S.puntoNuovo;
+  document.getElementById('m-giu').hidden = !!S.puntoNuovo;
   if(!MOT){ avviaMappa(); return; }
   MOT.ridim();
   aggiornaCentri();
@@ -1345,6 +1424,8 @@ function alloggioDiTappa(tid){
   return opz.find(h => h.stato === 'prenotato') || opz.find(h => h.stato === 'scelto') || null;
 }
 function tappaDellaNotte(data){ return tappeNotte().find(t => t.dal <= data && data < t.al); }
+/* colori dei segnaposto in stile Google Maps: attrazioni turchese, cibo arancio, natura verde, shopping blu, hotel rosa */
+const GCOL = { vedere:'#12a2b0', mangiare:'#ef7b00', caffe:'#d66a00', natura:'#1e8e3e', shopping:'#3b78e7', altro:'#7e57c2', hotel:'#e0457b' };
 const CAT = { vedere:['torii','Da vedere','var(--c-blue)'], mangiare:['ciotola','Ristorante','var(--c-orange)'],
   caffe:['tazza','Caffè e dolci','var(--c-red)'], natura:['albero','Parchi e natura','var(--c-green)'],
   shopping:['borsa','Shopping','var(--c-purple)'], altro:['stella','Altro','var(--c-amber)'] };
@@ -1611,14 +1692,15 @@ function miniMappa(g, T, h){
   let [a0, a1] = [Math.min(...tutti.map(p => p.lat)), Math.max(...tutti.map(p => p.lat))], [o0, o1] = [Math.min(...tutti.map(p => p.lon)), Math.max(...tutti.map(p => p.lon))];
   const k = Math.cos((a0 + a1) / 2 * Math.PI / 180);
   let dx = (o1 - o0) * k, dy = a1 - a0; const min = .004; if(dx < min){ o0 -= (min - dx) / k / 2; o1 += (min - dx) / k / 2; dx = min; } if(dy < min){ a0 -= (min - dy) / 2; a1 += (min - dy) / 2; dy = min; }
-  const s = Math.min((W - 2 * m) / dx, (A - 2 * m) / dy), ox = (W - dx * s) / 2, oy = (A - dy * s) / 2;
+  // in alto serve più margine: le gocce salgono sopra il punto
+  const su = 40, giu = 12, s = Math.min((W - 2 * m) / dx, (A - su - giu) / dy), ox = (W - dx * s) / 2, oy = su + (A - su - giu - dy * s) / 2;
   const xy = p => [ox + (p.lon - o0) * k * s, oy + (a1 - p.lat) * s];
   const linea = P.map(p => xy(p).map(v => v.toFixed(1)).join(',')).join(' ');
   return `<button class="pg-mini" data-a="mappaGiorno" data-id="${g.id}" aria-label="Vedi il percorso del giorno sulla mappa">
     <svg viewBox="0 0 ${W} ${A}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <polyline points="${linea}" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" stroke-linejoin="round"/>
-      ${H ? (() => { const [x, y] = xy(H); return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="12" fill="#2e9e5b" stroke="#fff" stroke-width="2.5"/><svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICO.letto}</svg></g>`; })() : ''}
-      ${P.map(p => { const [x, y] = xy(p); return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="12" fill="var(--teal)" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" style="stroke:none">${p.n}</text></g>`; }).join('')}
+      ${H ? (() => { const [x, y] = xy(H); return `<g transform="translate(${(x - 12).toFixed(1)},${(y - 32).toFixed(1)}) scale(.857)"><path d="${GOCCIA}" fill="${GCOL.hotel}" stroke="#fff" stroke-width="1.4"/><svg x="6" y="5.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO.letto}</svg></g>`; })() : ''}
+      ${P.map(p => { const [x, y] = xy(p); return `<g transform="translate(${(x - 12).toFixed(1)},${(y - 32).toFixed(1)}) scale(.857)"><path d="${GOCCIA}" fill="var(--teal)" stroke="#fff" stroke-width="1.4"/><text x="14" y="18.5" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" style="stroke:none;font-family:Roboto,Arial,sans-serif">${p.n}</text></g>`; }).join('')}
     </svg><span class="pg-mini-vai">${ic('mappa')}Apri la mappa</span></button>`;
 }
 function vistaProgramma(){
@@ -1660,13 +1742,17 @@ function quandoChips(){
   return `<div class="chips quando">${MOMENTI.map(([k, n]) => `<button class="${q === k ? 'on' : ''}" data-a="quando" data-v="${k}">${n}</button>`).join('')}
     <label class="ora-l ${/^\d/.test(q) ? 'on' : ''}"><input type="time" id="ora-in" value="${/^\d/.test(q) ? esc(q) : ''}" aria-label="Orario"></label></div>`;
 }
-function listaLiberi(){
-  const sh = S.sheet, q = (sh.q || '').trim().toLowerCase(), g = sh.g && trova('giorni', sh.g), V = vociConLuogo();
+/* due posti dove si cerca: il foglio "Aggiungi al giorno" (p = '') e la barra in alto sulla mappa (p = 'm') */
+const ctxCerca = p => p === 'm' ? S.cercaMappa : S.sheet;
+const idC = (p, n) => (p === 'm' ? 'm' : '') + n;
+function listaLiberi(p = ''){
+  const sh = ctxCerca(p); if(!sh) return '';
+  const q = (sh.q || '').trim().toLowerCase(), g = sh.g && trova('giorni', sh.g), V = vociConLuogo();
   const L = vis('luoghi').filter(l => (!q || l.nome.toLowerCase().includes(q)) && (sh.g ? !inProgramma(l, V) : true))
     .sort((a, b) => (g ? (a.tappa === g.tappa ? 0 : 1) - (b.tappa === g.tappa ? 0 : 1) : 0) || a.nome.localeCompare(b.nome)).slice(0, 40);
-  if(!L.length) return q ? '' : `<p class="nota-pie">${sh.g ? 'Tutti i vostri luoghi sono già nel programma.' : 'Ancora nessun luogo.'}</p>`;
+  if(!L.length) return q || p === 'm' ? '' : `<p class="nota-pie">${sh.g ? 'Tutti i vostri luoghi sono già nel programma.' : 'Ancora nessun luogo.'}</p>`;
   return `<div class="etichetta" style="margin-top:14px">${sh.g ? 'Dai vostri luoghi' : 'I vostri luoghi'}</div><div class="sa-lista">${L.map(l => { const c = CAT[l.cat] || CAT.altro;
-    return `<button class="sa-riga" data-a="${sh.g ? 'metti' : 'vediLuogo'}" data-k="luoghi" data-id="${l.id}"><span class="au-ic" style="background:${c[2]}">${ic(c[0])}</span>
+    return `<button class="sa-riga" data-a="${sh.g ? 'metti' : 'vediLuogo'}" data-k="luoghi" data-id="${l.id}"><span class="au-ic" style="background:${GCOL[l.cat] || GCOL.altro}">${ic(c[0])}</span>
       <span class="sa-t"><b>${esc(l.nome)}</b><small>${esc(tappa(l.tappa).citta)} · ${c[1]}</small></span>${sh.g ? ic('piu') : ic('chev-r')}</button>`; }).join('')}</div>`;
 }
 function foglioAggiungi(){
@@ -1674,19 +1760,10 @@ function foglioAggiungi(){
   return `${testaFoglio('Aggiungi al giorno')}
     <p class="sottotitolo" style="margin-top:-6px">${esc(giornoEtichetta(g))} · ${esc(tappa(g.tappa).citta)}</p>
     <div class="etichetta">Quando (facoltativo)</div>${quandoChips()}
-    ${doveChips()}
     <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca un luogo (es. Fushimi Inari)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
     <div id="cerca-google"></div><div id="cerca-liberi">${listaLiberi()}</div>
     <div class="etichetta" style="margin-top:16px">Oppure una nota o un'attività</div>
     <div class="nota-nuova"><input id="nota-t" placeholder="es. Cena da Sushi Dai" autocomplete="off"><button class="btn primary" data-a="notaGiorno">Aggiungi</button></div>`;
-}
-function foglioCerca(){
-  return `${testaFoglio('Aggiungi un luogo')}
-    ${doveChips()}
-    <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca per nome (es. Kinkaku-ji)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
-    <div id="cerca-google"></div><div id="cerca-liberi">${(S.sheet.q || '').trim() ? listaLiberi() : ''}</div>
-    <button class="btn full" style="margin-top:16px" data-a="nuovoPunto">${ic('pin')}Oppure tocca un punto sulla mappa</button>
-    ${GKEY ? '' : `<p class="nota-pie">La ricerca per nome arriva con Google Maps.</p>`}`;
 }
 /* foglio "Metti nel programma" di un luogo: giorno e quando */
 function foglioQuando(){
@@ -1735,64 +1812,60 @@ function catDaTipi(t){
 }
 /* ricerca per nome con Google (Places API New): solo i dati della fascia Essentials (posizione, tipi, indirizzo) */
 let GSESS = null, SUGG = [], gTimer = null;
-function cercaDigitata(){
-  const el = document.getElementById('cerca-q'); if(!el || !S.sheet) return;
-  S.sheet.q = el.value;
-  const box = document.getElementById('cerca-liberi'); if(box) box.innerHTML = (S.sheet.tipo === 'cerca' && !el.value.trim()) ? '' : listaLiberi();
-  clearTimeout(gTimer); gTimer = setTimeout(() => suggerimentiGoogle(el.value.trim()), 280);
+function cercaDigitata(el){
+  const p = el.id === 'mcerca-q' ? 'm' : '', sh = ctxCerca(p); if(!sh) return;
+  sh.q = el.value;
+  const box = document.getElementById(idC(p, 'cerca-liberi')); if(box) box.innerHTML = p === 'm' && !el.value.trim() ? '' : listaLiberi(p);
+  clearTimeout(gTimer); gTimer = setTimeout(() => suggerimentiGoogle(el.value.trim(), p), 280);
 }
-/* dove cercare: la città scelta nella riga "Dove" (S.sheet.dove), oppure la zona visibile della mappa ('qui') */
+/* dove cercare, come fa Google Maps, senza chiedere nulla: la zona visibile se la mappa è vicina; altrimenti tutta l'area del viaggio;
+   per "Aggiungi al giorno" la città di quel giorno. I risultati nelle città del viaggio vengono prima (cittaPrima). */
 const tappaConPos = id => { const t = trova('tappe', id); return t && t.lat !== '' && t.lat != null && isFinite(t.lat) ? t : null; };
-function mappaVicina(){ return MOTORE === 'google' && MAPPA && MAPPA.getCenter && (MAPPA.getZoom() || 0) >= 11; }
-function doveIniziale(g){
-  if(g) return g.tappa;
-  if(mappaVicina()) return 'qui';
-  const oggi = vis('giorni').find(x => x.data === oggiISO()); if(oggi) return oggi.tappa;
-  if(MOTORE === 'google' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return tappaVicina(c.lat(), c.lng()); }
-  return (tappeNotte()[0] || {}).id || '';
+function areaRicerca(p){
+  const sh = ctxCerca(p), g = sh && sh.g && trova('giorni', sh.g), t = g && tappaConPos(g.tappa);
+  if(t) return { center:{ lat:+t.lat, lng:+t.lon }, radius:25000 };
+  if(MOTORE === 'google' && MAPPA && MAPPA.getBounds && (MAPPA.getZoom() || 0) >= 11){ const b = MAPPA.getBounds(); if(b) return b.toJSON(); }
+  const T = vis('tappe').map(x => tappaConPos(x.id)).filter(Boolean);
+  if(!T.length){ const c = (D.viaggio || {}).centro; return c ? { center:{ lat:c[0][0], lng:c[0][1] }, radius:50000 } : null; }
+  const la = T.map(x => +x.lat), lo = T.map(x => +x.lon);
+  return { north:Math.max(...la) + .25, south:Math.min(...la) - .25, east:Math.max(...lo) + .3, west:Math.min(...lo) - .3 };
 }
-function doveChips(){
-  const d = S.sheet.dove, T = tappeNotte().filter(t => tappaConPos(t.id));
-  if(!GKEY || !T.length) return '';
-  return `<div class="etichetta" style="margin-top:12px">Dove</div><div class="chips dove">${mappaVicina() ? `<button class="${d === 'qui' ? 'on' : ''}" data-a="dove" data-v="qui">${ic('pin')}Qui sulla mappa</button>` : ''}${T.map(t => `<button class="${d === t.id ? 'on' : ''}" data-a="dove" data-v="${t.id}">${esc(t.citta)}</button>`).join('')}</div>`;
-}
-function centroRicerca(){
-  const d = S.sheet && S.sheet.dove;
-  if(d === 'qui' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return [c.lat(), c.lng(), 8000]; }
-  const t = tappaConPos(d);
-  if(t) return [+t.lat, +t.lon, 25000];
-  const c = (D.viaggio || {}).centro; return c ? [c[0][0], c[0][1], 50000] : null;
+function cittaPrima(p, lista){
+  const sh = ctxCerca(p), g = sh && sh.g && trova('giorni', sh.g);
+  const citta = (g ? [tappa(g.tappa)] : vis('tappe')).map(x => (x.citta || '').toLowerCase()).filter(Boolean);
+  const punti = x => { const s = String(x.secondaryText || '').toLowerCase(); return citta.some(c => s.includes(c)) ? 0 : 1; };
+  return lista.map((x, i) => [x, i]).sort((a, b) => punti(a[0]) - punti(b[0]) || a[1] - b[1]).map(a => a[0]);
 }
 async function librerieGoogle(){
   if(!GKEY || !navigator.onLine) return null;
   try{ await caricaGoogle(); return await google.maps.importLibrary('places'); }catch(e){ return null; }
 }
-async function suggerimentiGoogle(q){
-  const box = document.getElementById('cerca-google'); if(!box) return;
+async function suggerimentiGoogle(q, p = ''){
+  const box = document.getElementById(idC(p, 'cerca-google')); if(!box) return;
   if(!GKEY || q.length < 2){ box.innerHTML = ''; return; }
   box.innerHTML = `<p class="nota-pie">Cerco su Google Maps…</p>`;
   const lib = await librerieGoogle();
   if(!lib){ box.innerHTML = `<p class="nota-pie">${navigator.onLine ? 'La ricerca di Google non risponde adesso.' : 'Senza rete la ricerca di Google non funziona: cerca tra i vostri luoghi.'}</p>`; return; }
   try{
     GSESS = GSESS || new lib.AutocompleteSessionToken();
-    const opz = { input:q, sessionToken:GSESS, language:'it' }, c = centroRicerca();
-    if(c) opz.locationBias = { center:{ lat:c[0], lng:c[1] }, radius:c[2] };
-    opz.origin = c ? { lat:c[0], lng:c[1] } : undefined; if(!opz.origin) delete opz.origin;
+    const opz = { input:q, sessionToken:GSESS, language:'it' }, area = areaRicerca(p);
+    if(area) opz.locationBias = area;
     const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(opz);
-    const el = document.getElementById('cerca-q'); if(!el || el.value.trim() !== q) return;
-    SUGG = (suggestions || []).map(s => s.placePrediction).filter(Boolean).slice(0, 6);
+    const el = document.getElementById(idC(p, 'cerca-q')); if(!el || el.value.trim() !== q) return;
+    SUGG = cittaPrima(p, (suggestions || []).map(s => s.placePrediction).filter(Boolean)).slice(0, 6);
     const t = x => x ? String(x) : '';
-    box.innerHTML = SUGG.length ? `<div class="etichetta" style="margin-top:14px">Da Google Maps</div><div class="sa-lista">${SUGG.map((p, i) =>
-      `<button class="sa-riga" data-a="daGoogle" data-i="${i}"><span class="au-ic g-ic">${ic('pin')}</span><span class="sa-t"><b>${esc(t(p.mainText) || t(p.text))}</b><small>${esc(t(p.secondaryText))}</small></span>${ic('piu')}</button>`).join('')}</div>`
+    box.innerHTML = SUGG.length ? `<div class="etichetta" style="margin-top:14px">Da Google Maps</div><div class="sa-lista">${SUGG.map((s, i) =>
+      `<button class="sa-riga" data-a="daGoogle" data-i="${i}" data-p="${p}"><span class="au-ic g-ic">${ic('pin')}</span><span class="sa-t"><b>${esc(t(s.mainText) || t(s.text))}</b><small>${esc(t(s.secondaryText))}</small></span>${ic('piu')}</button>`).join('')}</div>`
       : `<p class="nota-pie">Nessun risultato su Google Maps.</p>`;
   }catch(e){ box.innerHTML = `<p class="nota-pie">Ricerca non riuscita: riprova tra un attimo.</p>`; }
 }
-async function daGoogle(i){
+async function daGoogle(i, da){
   const p = SUGG[i]; if(!p) return;
   const nome = String(p.mainText || p.text), place = p.toPlace();
   try{ await place.fetchFields({ fields:['location', 'types', 'formattedAddress'] }); }
   catch(e){ alert('Non riesco a leggere il luogo da Google: riprova.'); return; }
   GSESS = null;
+  if(da === 'm') chiudiCercaMappa();
   aggiungiLuogo({ nome, lat:+place.location.lat().toFixed(6), lon:+place.location.lng().toFixed(6), cat:catDaTipi(place.types),
     q:nome + (place.formattedAddress ? ', ' + place.formattedAddress : ''), indirizzo:place.formattedAddress || '', pid:place.id || '' });
 }
@@ -1836,36 +1909,26 @@ function schedaAgenzia(){
     </div>`;
 }
 /* ---------- pannello dei luoghi sotto la mappa: segue il filtro della mappa ---------- */
-function vistaLuoghi(){
+function vistaLuoghi(){ return ''; }
+/* elenco dei luoghi in un foglio (pulsante "Elenco" sulla mappa): segue il filtro della mappa */
+function foglioElenco(){
   const V = vociConLuogo(), gm = S.filtro === 'giorno' && trova('giorni', S.giornoMappa);
   const ordine = (a, b) => (tappa(a.tappa).dal || '').localeCompare(tappa(b.tappa).dal || '') || a.nome.localeCompare(b.nome);
   const H = S.filtro === 'tutti' || S.filtro === 'hotel' ? hotelScelti().slice().sort(ordine) : [];
-  let righe = '', n = 0, titolo = { tutti:'I nostri luoghi', davedere:'Da vedere', programma:'Nel programma', hotel:'Hotel' }[S.filtro] || 'I nostri luoghi';
-  if(gm){
-    titolo = giornoEtichetta(gm).split(' · ')[0] + ' · ' + tappa(gm.tappa).citta;
-    const T = tappeDelGiorno(gm); n = T.length;
-    righe = T.map(x => rigaTappa(gm, x)).join('');
-  }else{
+  let righe = '', titolo = { tutti:'I nostri luoghi', davedere:'Da vedere', programma:'Nel programma', hotel:'Hotel' }[S.filtro] || 'I nostri luoghi';
+  if(gm){ titolo = giornoEtichetta(gm).split(' · ')[0] + ' · ' + tappa(gm.tappa).citta; righe = tappeDelGiorno(gm).map(x => rigaTappa(gm, x)).join(''); }
+  else{
     const L = S.filtro === 'hotel' ? [] : vis('luoghi').filter(l => S.filtro === 'tutti' || (S.filtro === 'davedere' ? !inProgramma(l, V) : inProgramma(l, V))).sort(ordine);
-    n = H.length + L.length;
-    righe = H.map(h => `<button class="riga" style="--c:${h.stato === 'prenotato' ? 'var(--c-green)' : 'var(--c-blue)'}" data-a="vediLuogo" data-k="alloggi" data-id="${h.id}">
-        <div class="ic">${ic('letto')}</div>
-        <div class="testo"><div class="nome">${esc(h.nome)}</div><div class="info">${esc(tappa(h.tappa).citta || '')} · Hotel ${h.stato === 'prenotato' ? 'prenotato' : 'scelto'}</div></div>
-        <span class="vai">${ic('chev-r')}</span></button>`).join('')
-      + L.map(l => { const c = CAT[l.cat] || CAT.altro, g = l.giorno && trova('giorni', l.giorno);
-        return `<button class="riga" style="--c:${c[2]}" data-a="vediLuogo" data-k="luoghi" data-id="${l.id}">
-          <div class="ic">${ic(c[0])}</div>
-          <div class="testo"><div class="nome">${esc(l.nome)}</div><div class="info">${esc(tappa(l.tappa).citta || '')} · ${g ? esc(giornoEtichetta(g).split(' · ')[0]) : c[1]}${conPos(l) ? '' : ' · senza posizione'}</div></div>
-          <span class="vai">${ic('chev-r')}</span></button>`; }).join('');
+    const riga = (k, r, col, icona, info) => `<button class="sa-riga" data-a="vediLuogo" data-k="${k}" data-id="${r.id}"><span class="au-ic" style="background:${col}">${ic(icona)}</span>
+      <span class="sa-t"><b>${esc(r.nome)}</b><small>${info}</small></span>${ic('chev-r')}</button>`;
+    const tutte = [...H.map(h => riga('alloggi', h, GCOL.hotel, 'letto', esc(tappa(h.tappa).citta || '') + ' · Hotel')),
+      ...L.map(l => { const c = CAT[l.cat] || CAT.altro, g = l.giorno && trova('giorni', l.giorno);
+        return riga('luoghi', l, GCOL[l.cat] || GCOL.altro, c[0], esc(tappa(l.tappa).citta || '') + ' · ' + (g ? esc(giornoEtichetta(g).split(' · ')[0]) : c[1]) + (conPos(l) ? '' : ' · senza posizione')); })];
+    righe = tutte.length ? `<div class="sa-lista">${tutte.join('')}</div>` : '';
   }
-  const vuoto = gm ? 'Niente in programma per questo giorno.' : S.filtro === 'davedere' ? 'Cerca un luogo e aggiungilo: comparirà qui.' : 'Nessun luogo qui.';
-  return `<div class="cassetto ${S.cassetto ? 'aperto' : ''}">
-    <button class="maniglia" data-a="cassetto" aria-label="${S.cassetto ? 'Chiudi' : 'Apri'} l'elenco"></button>
-    <div class="c-testa"><div class="c-titolo"><button class="t" data-a="cassetto">${esc(titolo)} <small>${n}</small></button>
-      ${gm ? `<button class="agg" data-a="aggiungiGiorno" data-id="${gm.id}">${ic('piu')}Aggiungi</button>` : `<button class="agg" data-a="cercaLuogo">${ic('piu')}Aggiungi</button>`}</div></div>
-    <div class="c-lista">${righe || `<div class="vuoto">${vuoto}</div>`}</div></div>`;
+  return `${testaFoglio(esc(titolo))}${righe || `<div class="vuoto">Nessun luogo qui.</div>`}
+    <button class="btn full" style="margin-top:14px" data-a="cercaLuogo">${ic('cerca')}Cerca un luogo da aggiungere</button>`;
 }
-
 /* ---------- voli e hotel ---------- */
 /* Si mostrano solo gli hotel scelti o prenotati (o aggiunti dall'app, senza stato): le alternative restano nei dati come 'proposta' ma non si vedono.
    Lo stato non si cambia dall'app: si aggiorna nel blocco cifrato. */
@@ -1957,7 +2020,7 @@ const APP_UTILI = [
 const APP_KEY = APP_ID + '-app', MAX_APP = 11;   // con SOS e Farnesina fissi in testa   // quattro per riga, tre righe con il tasto + (due sui telefoni piccoli): la pagina Servizi non deve mai scorrere
 // icona di ogni servizio: quella del suo sito (come nei segnalibri del browser); senza rete resta la sigla colorata
 const dominioDi = u => { try{ return new URL(u).hostname.replace(/^(www|m|app)\./, ''); }catch(e){ return ''; } };
-const iconaApp = (u, c, l, cls = 'au-ic') => `<span class="${cls}" style="background:${c}">${esc(l)}${dominioDi(u) ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominioDi(u))}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+const iconaApp = (u, c, l, cls = 'au-ic') => `<span class="${cls}" style="background:${c}">${esc(l)}${dominioDi(u) ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominioDi(u))}&sz=128" alt="" decoding="async" onerror="this.remove()">` : ''}</span>`;
 function appScelte(){
   const paese = (D.viaggio || {}).paese || '', p = leggiJSON(APP_KEY);
   const scelte = p && p.scelte ? p.scelte : APP_UTILI.filter(a => a.base || (a.paesi && a.paesi.test(paese))).map(a => a.id);
@@ -2174,7 +2237,7 @@ function vistaFoglio(){
   else if(sh.tipo === 'farnesina') dentro = foglioFarnesina();
   else if(sh.tipo === 'agenzia-c') dentro = foglioAg();
   else if(sh.tipo === 'aggiungi') dentro = foglioAggiungi();
-  else if(sh.tipo === 'cerca') dentro = foglioCerca();
+  else if(sh.tipo === 'elenco') dentro = foglioElenco();
   else if(sh.tipo === 'quando') dentro = foglioQuando();
   else if(sh.tipo === 'poi') dentro = foglioPoi();
   else if(sh.tipo === 'dett') dentro = foglioDettaglio();
@@ -2367,17 +2430,19 @@ const A = {
   giornoSel(d){ S.giornoSel = d.id; render(); },
   mappaGiorno(d){ S.tab = 'luoghi'; S.filtro = 'giorno'; S.giornoMappa = d.id; S.cassetto = false; S.sheet = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   filtroMappa(d){ S.filtro = d.v; if(d.v !== 'giorno') S.giornoMappa = null; S.citta = 'tutte'; render(); },
-  aggiungiGiorno(d){ S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'', dove:doveIniziale(trova('giorni', d.id)) }; SUGG = []; render(); },
-  cercaLuogo(){ S.sheet = { tipo:'cerca', q:'', dove:doveIniziale() }; SUGG = []; render(); setTimeout(() => { const el = document.getElementById('cerca-q'); if(el) el.focus(); }, 60); },
+  aggiungiGiorno(d){ chiudiCercaMappa(); S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'' }; SUGG = []; render(); },
+  cercaLuogo(){ S.sheet = null; if(S.tab !== 'luoghi'){ S.tab = 'luoghi'; render(); } setTimeout(() => { const i = document.getElementById('mcerca-q'); if(i) i.focus(); }, 80); },
+  chiudiCerca(){ chiudiCercaMappa(); },
+  svuotaCerca(){ const i = document.getElementById('mcerca-q'); if(i){ i.value = ''; i.focus(); } if(S.cercaMappa) S.cercaMappa.q = ''; disegnaRisultati(); },
+  elenco(){ chiudiCercaMappa(); S.sheet = { tipo:'elenco' }; render(); },
+  posizione(){ miaPosizione(); },
   quando(d){ S.sheet.quando = S.sheet.quando === d.v ? '' : d.v; aggiornaQuando(); },
   metti(d){ const sh = S.sheet, r = { ...trova('luoghi', d.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
     salva('luoghi', r); S.giornoSel = sh.g; S.sheet = null; render(); },
   notaGiorno(){ const t = (document.getElementById('nota-t') || {}).value || ''; if(!t.trim()) return;
     const g = JSON.parse(JSON.stringify(trova('giorni', S.sheet.g))), v = { ora:S.sheet.quando || '', t:t.trim() }; if(io()) v.da = io();
     g.voci = [...(g.voci || []), v]; salva('giorni', g); S.giornoSel = g.id; S.sheet = null; render(); },
-  daGoogle(d){ daGoogle(+d.i); },
-  dove(d){ S.sheet.dove = d.v; document.querySelectorAll('.chips.dove button').forEach(b => b.classList.toggle('on', b.dataset.v === d.v));
-    GSESS = null; const q = (document.getElementById('cerca-q') || {}).value || ''; if(q.trim()) suggerimentiGoogle(q.trim()); },
+  daGoogle(d){ daGoogle(+d.i, d.p); },
   mettiIn(d){ const r = trova('luoghi', d.id); S.sheet = { tipo:'quando', id:d.id, g:r.giorno || primoGiornoDi(r), quando:r.giorno ? r.ora || '' : '' }; render(); },
   quandoG(d){ S.sheet.g = d.id; render(); },
   confermaQuando(){ const sh = S.sheet, r = { ...trova('luoghi', sh.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
@@ -2417,14 +2482,14 @@ const A = {
   altre(d){ S.altre[d.v] = true; render(); },
   filtro(d){ S[d.f] = d.v; render(); },
   citta(d){ S.citta = d.v; render(); },
-  nuovoPunto(){ S.puntoNuovo = true; S.sposta = null; S.sheet = null; S.cassetto = false; window.scrollTo({ top:0, behavior:'smooth' }); render(); },
+  nuovoPunto(){ chiudiCercaMappa(); S.puntoNuovo = true; S.sposta = null; S.sheet = null; S.cassetto = false; window.scrollTo({ top:0, behavior:'smooth' }); render(); },
   annullaPunto(){ S.puntoNuovo = false; S.sposta = null; render(); },
   spostaLuogo(d){ S.sposta = d.id; S.puntoNuovo = true; S.sheet = null; S.cassetto = false; window.scrollTo({ top:0, behavior:'smooth' }); render(); },
   tipo(d){ S.cat = d.v; render(); },
   cassetto(){ S.cassetto = !S.cassetto; render(); },
   aggiornaApp(){ aggiornaApp(); },
   installaApp(){ installaApp(); }, installaDopo(){ installaDopo(); }, copiaLinkInstalla(){ copiaLinkInstalla(); },
-  vediLuogo(d){
+  vediLuogo(d){ chiudiCercaMappa();
     const k = d.k || 'luoghi', r = trova(k, d.id);
     if(r && conPos(r) && MOT){ MOT.vola(+r.lat, +r.lon, Math.max(MOT.zoom(), 15)); window.scrollTo({ top:0, behavior:'smooth' }); }
     S.cassetto = false; S.sheet = { tipo:'dett', k, id:d.id }; render();
@@ -2571,10 +2636,10 @@ function aggiornaQuando(){
   const l = document.querySelector('.ora-l'), i = document.getElementById('ora-in');
   if(l) l.classList.toggle('on', /^\d/.test(q)); if(i && !/^\d/.test(q)) i.value = '';
 }
-document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'nota-t'){ e.preventDefault(); A.notaGiorno(); } if(e.key === 'Enter' && e.target.id === 'cerca-q') e.preventDefault(); });
+document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'nota-t'){ e.preventDefault(); A.notaGiorno(); } if(e.key === 'Enter' && (e.target.id === 'cerca-q' || e.target.id === 'mcerca-q')){ e.preventDefault(); e.target.blur(); } });
 document.addEventListener('input', e => {
   const el = e.target;
-  if(el.id === 'cerca-q'){ cercaDigitata(); return; }
+  if(el.id === 'cerca-q' || el.id === 'mcerca-q'){ cercaDigitata(el); return; }
   if(el.id === 'ora-in' && S.sheet){ S.sheet.quando = el.value; aggiornaQuando(); return; }
   if(el.dataset.bz && S.sheet && S.sheet.bozza){
     const p = el.dataset.bz.split('.'); let o = S.sheet.bozza;
