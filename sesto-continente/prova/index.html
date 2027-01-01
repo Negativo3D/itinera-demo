@@ -645,7 +645,7 @@
     .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
     .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43));pointer-events:none}
     .dc-fetta{position:absolute;left:195px;top:-458px;width:780px;height:1560px;overflow:hidden;transform-origin:0 50%}
-    #dc-f1{transform:rotate(140deg)} #dc-f2{transform:rotate(319.7deg)}
+    #dc-f1{transform:rotate(119deg)} #dc-f2{transform:rotate(298.7deg)}
     .dc-fm{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;transform:rotate(-180deg)}
     .dc-fi{position:absolute;left:0;top:780px;width:0;height:0;transform-origin:0 0}
     .dc-fi img,.dc-tutta{position:absolute;width:900px;height:531px;max-width:none}
@@ -678,7 +678,7 @@
     const tutta = logo.querySelector('.dc-tutta'), fm = [...logo.querySelectorAll('.dc-fm')], fi = [...logo.querySelectorAll('.dc-fi')];
     if(!Element.prototype.animate){ tutta.style.opacity = 1; logo.querySelectorAll('.dc-fetta').forEach(f => f.remove()); return; }
     // percorso campionato una volta: posizione, direzione lisciata, angolo attorno al globo
-    const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 140, N = 720, K = 160;
+    const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 119, N = 720, K = 160;
     const C = [];
     for(let i = 0; i <= N; i++){ const q = via.getPointAtLength(L * i / N); C.push({ x:q.x, y:q.y }); }
     const W = 18;
@@ -708,7 +708,10 @@
       const dir = Math.max(-1, Math.min(1, Math.cos(ang) * 3));   // verso sinistra si gira piano sul fianco, così non vola a pancia in su
       kv.push({ opacity:1, transform:'translate(' + (x - 147).toFixed(2) + 'px,' + (y - 64).toFixed(2) + 'px) rotate(' + ang.toFixed(4) + 'rad) scale(' + sc.toFixed(3) + ',' + (dir * sc).toFixed(3) + ')' });
       // gradi di scia già svelati (2° dietro l'aereo), divisi fra i due ventagli da 180°
-      thFin = Math.max(thFin, (A.g + (B.g - A.g) * k) - DA - 2);
+      // la scia può cominciare prima del punto di partenza dell'aereo (per Il Sesto Continente l'anello argentato in basso, da 119°):
+      // nei primi istanti lo svelamento corre da lì fino a raggiungere l'aereo, così anche il primo tratto si disegna mentre parte
+      const e0 = Math.min(1, j / K / .16), rinc = e0 * e0 * (3 - 2 * e0);
+      thFin = Math.max(thFin, ((A.g + (B.g - A.g) * k) - DA - 2) * rinc);
       ventagli(Math.max(0, thFin), j / K * T / (T + TC));
     }
     for(let j = 1; j <= 20; j++){ const e = j / 20; ventagli(thFin + (360 - thFin) * (1 - Math.pow(1 - e, 3)), (T + TC * e) / (T + TC)); }
@@ -737,7 +740,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"h4zPZT7eKp93RUA9DWlzhQ==","iv":"p9TtGhnljR7taaB1","ct":"1j3lgY7qblhtuL/iGdqA3YovJu1h553AmVvsagAWizRrIn62FJFMcBH3sVyZIcVmF+3v3Qh1MqPF9xbCnVgscOMmDzs9PFs0iR4QLVmv8K4uyjfwzr93zDuHc5RFpVzGvK1/iC4OKj4WLmSQ8NtRjm/kT14bT5hvP9mHlS1YL4Wn+TThhBesssraRTgUaiSxkBO1hWXbW/rDu/EsVYYcjgbSFpV29IBK/R6ST38jmJJSyunl5rnmJKmhYublncGaRNlVAWyG8U7Try+r8jTVt5y9hbrXyTQ0ZmmAO58oVx0uJm/yWnCwedCd9T7qkTO1Rp44+eBthySnfRr7W6yrrsoXNGQMK349qpOltTxAua3lANOywaI0lYlJ9rhKpYo0MlecbW2QaBw90g6JI45TO115wXslr4IytlPogGRNCBhx2nikC8bhyJfZWisOriK5T0yT5kPZ4dSZl3pp9IY+42O9rSbX8SUxgCGBM20T9qPjeFsu5NXXW/gY/wDt94Pkv+I="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"5ttZJWKLCQcoj5BGOWSDuA==","iv":"7GDzyzEZUexHQDC0","ct":"2uvAwtCHhwaX4szMpQBXZLxLd6RFQ+k5hDBhujxO/JDsgWYlZNtB+xsnsd021TtqNp1syS4MrZhonksjhWdOVG707+9c7E+cLrvHi3HWSwi/pCSStW2puSWf0qHneyIWUa6vIHyGicLeVDs8mV1f9zWrifvAL6aA5j35r9e7MdO6da+x7NAFddEf6/piyxFtDDOgfcis5fbW9KXF+ewK2p4ALZJQE1Gj9AIJT1vmBzipIaXDGV6AsRIqUvi5aAWyzEOUtxGeeuJRcVk75m+io0iDirBZmtHuK8Z1dTCggYzDX8kS1J5nv4eOpxS1oZKQmYdYFY+rudpDJAZh5Ia6mqSZnFW4wwrEYsi/Dsh2wACcT83Vv7f+fWelO9a0JHqbQTVC6kRp7NqElLXj348EidDHu7x9D5Xvp3LBGlcmxlAvOCTucmf1K5gzryGw5TVwAMDjHvmkmwiFcAOU/uxVz0crX0spMG0kvAuXxjGDUBndF29a0ERhojlWWBPx7o5kdTc="}</script>
 
 <script>
 'use strict';
@@ -748,7 +751,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.10.202701011021';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.10.202701011024';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
