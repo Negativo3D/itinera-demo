@@ -419,6 +419,8 @@
   .emergenze .btn{justify-content:flex-start;color:var(--c-red);border-color:color-mix(in srgb,var(--c-red) 40%,transparent)}
   .emergenze .btn span{flex:1;text-align:left;color:var(--ink)} .emergenze .btn b{font-weight:700}
   body.tastiera .tabbar{display:none}
+  .au-ic{position:relative;overflow:hidden}
+  .au-ic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:6px;box-sizing:border-box;border-radius:inherit}
   .app-piu{border:1.5px dashed color-mix(in srgb,var(--teal) 45%,transparent);background:transparent}
   .app-piu .au-ic{background:var(--teal-soft);color:var(--teal);font-size:1.3rem}
   .scelta-app{display:grid;gap:6px}
@@ -652,7 +654,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"TjXCONr4cM2ek7ruIUC30Q==","iv":"gPrYfK5zkyul7Vmd","ct":"GC8Cj3Xpk5bwP9IXER6enS1cn2ElwdaJajZMXzbHIevS//aEVHqZ+i2ErUmK6LKI+SGWbxdQNydeh8g6/ekgM7rLz3q8cbXqTYgd1Obmyq9qUwEs81eYnaNTytMPxCINFzICRDzK1oqNwTte0omMiR+SO8vHOYl/iCZ3nYs6+AZf/kKtnBgD3SQ2VUKic06naxjA7YZBmMwI4Tv3Rt9dDRZfjpJqxx+3QBe9sj7fvMQJlIWhjKLmBgWn17NaZ5hbmZiKhHw6O+FnAaqOlod7HiOksSA82+GjeF7d0V0yGbbWtHQ3TBuPA00yUUglKuZYwVttYO8V1puDXDdgmt9f7HvBAWrrJHYO4u0nptQCs+LTMiLcXpHqExz8w2Iqgh1BqC0YmkcpUs29BVRSPFAaDG6hh+08V7Gt7cEKGYkHV4GSo87Xim0d/s5HLPkoFMXUtAkXVJdWK5Q9gen6vQCqOjDwPSj0DwokB3ylyWB+TxpRsBJUNxxd/LJ8aUgWVDLJVjI="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"s5NbYGq/c7K6SL/kw6/6GQ==","iv":"rNPTFplUmcPhX8W3","ct":"dcf39q2CvMVNcdv9F9VnzvLwb/hB8x0prqyHIbxSgumTwdExMB0P0AaJAqPYMuWyDWj5MxPCYv5jOpM8v01FXykr2C5uBsz4wIpaJPAzgKLpnKDEvsHgX1sQZFzYv4KKWnYimY9L9ArYj7m5oyD5gU+0Y7OMcPnCaQ4oAhPPyn83LO26ITcpWYe/HdKpW/s8d3FrMifdSqQEMpuz2lHLl8n/qOCg5cMhTuwu4GmPX0WTQP1XRp38u3d+GnA+iZb4D9/uvHUs7Wl4nNcq82pckZJ/EARBf2Fe7GlUw2Z7QLvMgJBToLYERub36dgBkfUyu/5NPSNJvyanNI3ktwmpQBtXUJoivTwZKOB2315IF0u72Nbpm40udreIWMUSD+1I9VcyNLAooIYX5QAdsdBpo4UPe8Ixa2zOXITTfdmlWjpih0GTJJluxyuB3tjOm75QCIVZvcV6mnb0yFNs9jlukcGGUDmat9JDW3KrkjM2gmZfmWh68o5/vM6MUcUrR6898EI="}</script>
 
 <script>
 'use strict';
@@ -663,7 +665,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010144';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010146';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1460,6 +1462,9 @@ const APP_UTILI = [
   { id:'instagram', n:'Instagram', s:'Foto', u:'https://www.instagram.com/', c:'#d62976', l:'IG' }
 ];
 const APP_KEY = APP_ID + '-app';
+// icona di ogni servizio: quella del suo sito (come nei segnalibri del browser); senza rete resta la sigla colorata
+const dominioDi = u => { try{ return new URL(u).hostname.replace(/^(www|m|app)\./, ''); }catch(e){ return ''; } };
+const iconaApp = (u, c, l, cls = 'au-ic') => `<span class="${cls}" style="background:${c}">${esc(l)}${dominioDi(u) ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominioDi(u))}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
 function appScelte(){
   const paese = (D.viaggio || {}).paese || '', p = leggiJSON(APP_KEY);
   const scelte = p && p.scelte ? p.scelte : APP_UTILI.filter(a => a.base || (a.paesi && a.paesi.test(paese))).map(a => a.id);
@@ -1471,9 +1476,9 @@ function foglioApp(){
   const ordinate = APP_UTILI.filter(a => !a.paesi || a.paesi.test(paese) || scelte.includes(a.id)).sort((a, b) => (scelte.includes(b.id) - scelte.includes(a.id)) || ((b.paesi && b.paesi.test(paese) ? 1 : 0) - (a.paesi && a.paesi.test(paese) ? 1 : 0)));
   return `${testaFoglio('Le tue app')}
     <p class="sottotitolo" style="margin-top:-6px">Scegli le scorciatoie da avere in Servizi. Se l'app è installata si apre lei, altrimenti il sito.</p>
-    <div class="scelta-app">${ordinate.map(a => `<button class="sa-riga ${scelte.includes(a.id) ? 'on' : ''}" data-a="appScegli" data-v="${a.id}"><span class="au-ic" style="background:${a.c}">${esc(a.l)}</span><span class="sa-t"><b>${esc(a.n)}</b><small>${esc(a.s)}</small></span><span class="sa-spunta">${ic('check')}</span></button>`).join('')}</div>
+    <div class="scelta-app">${ordinate.map(a => `<button class="sa-riga ${scelte.includes(a.id) ? 'on' : ''}" data-a="appScegli" data-v="${a.id}">${iconaApp(a.u, a.c, a.l)}<span class="sa-t"><b>${esc(a.n)}</b><small>${esc(a.s)}</small></span><span class="sa-spunta">${ic('check')}</span></button>`).join('')}</div>
     <div class="v-titolo" style="margin-top:18px">${ic('piu')}Aggiungi un'app o un sito</div>
-    ${mie.map((m, i) => `<div class="sa-riga on"><span class="au-ic" style="background:var(--teal)">${esc(m.n.slice(0, 2).toUpperCase())}</span><span class="sa-t"><b>${esc(m.n)}</b><small>${esc(m.u.replace(/^https?:\/\//, ''))}</small></span><button class="iconbtn" data-a="appTogli" data-v="${i}" aria-label="Togli">${ic('x')}</button></div>`).join('')}
+    ${mie.map((m, i) => `<div class="sa-riga on">${iconaApp(m.u, 'var(--teal)', m.n.slice(0, 2).toUpperCase())}<span class="sa-t"><b>${esc(m.n)}</b><small>${esc(m.u.replace(/^https?:\/\//, ''))}</small></span><button class="iconbtn" data-a="appTogli" data-v="${i}" aria-label="Togli">${ic('x')}</button></div>`).join('')}
     <div class="blocco sa-nuova"><input id="app-n" placeholder="Nome (es. Trenitalia)"><input id="app-u" placeholder="Indirizzo (es. trenitalia.com)" inputmode="url" autocapitalize="off"><button class="btn primary full" data-a="appAggiungi">${ic('piu')}Aggiungi</button></div>`;
 }
 const EMERGENZE = [[/giappon/i, [['Polizia', '110'], ['Ambulanza e pompieri', '119']]], [/stati uniti|usa|canad/i, [['Emergenze', '911']]], [/regno unito/i, [['Emergenze', '999']]],
@@ -1486,7 +1491,7 @@ function vistaAgenzia(){
   const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1];
   return `${AGENZIA.nome ? `<div class="v-titolo" style="margin-top:16px">${ic('telefono')}La tua agenzia</div>${schedaAgenzia()}` : ''}
     <div class="v-titolo">${ic('link')}App utili<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
-    <div class="app-utili">${app.map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener"><span class="au-ic" style="background:${a.c}">${esc(a.l)}</span><b>${esc(a.n)}</b><small>${esc(a.s)}</small></a>`).join('')}<button class="app-u app-piu" data-a="appModifica"><span class="au-ic">${ic('piu')}</span><b>Aggiungi</b><small>Le tue app</small></button></div>
+    <div class="app-utili">${app.map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener">${iconaApp(a.u, a.c, a.l)}<b>${esc(a.n)}</b><small>${esc(a.s)}</small></a>`).join('')}<button class="app-u app-piu" data-a="appModifica"><span class="au-ic">${ic('piu')}</span><b>Aggiungi</b><small>Le tue app</small></button></div>
     ${em.length ? `<div class="v-titolo">${ic('allerta')}Emergenze${paese ? ' in ' + esc(paese) : ''}</div>
       <div class="emergenze">${em.map(([n, num]) => `<a class="btn" href="tel:${num}">${ic('telefono')}<span>${esc(n)}</span><b>${num}</b></a>`).join('')}</div>` : ''}`;
 }
