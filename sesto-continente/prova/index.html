@@ -599,6 +599,8 @@
     10%{opacity:.95}100%{opacity:.85;transform:translate(calc(var(--x) + var(--g)),1000px) rotate(540deg) scale(var(--s))}}
   @keyframes a-titolo{to{opacity:1;transform:none}}
   @keyframes a-via{to{opacity:0;visibility:hidden}}
+  #alba.attesa{animation:none}
+  #alba.attesa *{animation-play-state:paused !important}
   @media (prefers-reduced-motion:reduce){ #alba{display:none} }
 </style>
 
@@ -632,6 +634,10 @@
   <script>(() => {
     const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), scia = document.querySelector('.dc-scia'), via = document.getElementById('dc-percorso');
     if(!logo || !volo || !via) return;
+    // tutto fermo finché le tre immagini non sono caricate e decodificate: niente scie in ritardo o mancanti
+    const alba = document.getElementById('alba'); if(alba) alba.classList.add('attesa');
+    const pronte = Promise.all([...logo.querySelectorAll('img')].map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode ? i.decode().catch(() => {}) : null)));
+    window.albaPronta = pronte;
     logo.style.setProperty('--k', logo.getBoundingClientRect().width / 900 / .92);
     const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 140, N = 720;
     const cx = '21.67%', cy = '60.64%';
@@ -665,7 +671,7 @@
       else scia.style.webkitMaskImage = scia.style.maskImage = 'none';
     }
     const maschera = a => { const m = 'conic-gradient(from ' + DA + 'deg at ' + cx + ' ' + cy + ',#000 ' + a.toFixed(1) + 'deg,transparent ' + (a + .6).toFixed(1) + 'deg)'; scia.style.webkitMaskImage = scia.style.maskImage = m; };
-    requestAnimationFrame(passo);
+    Promise.race([pronte, new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(passo));
   })();</script>
   <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Prova</b><span>Il tuo viaggio</span></div>
 </div>
@@ -680,7 +686,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"YoHbYB/s6oIgPQ5mqMuyDQ==","iv":"PDYzaSy6vfNanwVo","ct":"ySa9kGDobelKNR/msC/Qjl0Yh+WMZGYBsytXe2Zb/g3RMKUlQmZflnOmeOdUyjQN4b2Bv00NGkh5/mt84FfYCDi3RjrFKwVa5nRVLAXA80SDA5pDbI+s2gDH5lu4319A5GUllI9YzXz0GPvL4pqSLRhXTANh4o4FaojjTb9QGDJ1OPPm0vVSAvhWRoHAexiSIpuY1b6+cuDmPGiV+cEbmuv8y2AtTa/S+V6yf2WsCWL09+JTZfm4S36T/eowN6yfVnATvYVo+bY+VVBPdjUan3AuM71AYsNxH3yah5/AeLvZLhnUrfhTI5oxtlQWJ1fJtKiiHb8Cel4UEuhWGZ95mCHPi8TH/qAnhGJmWc+L+mNqlVHovVtGHcBDwUmV8v9IKx8kmb3wS0a2rhniUNOBdNL2M0/LvA9z5aY7D45QOm10BOknNuzaRPi6De8usQMMIM73g7IwM7GDfPF/6onOtJ7bVTvN3nVByEl2OYHM84nicQ4bAt3Kjvo8lwc4+SCKyJE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"z4tjghSvhpHoZ9CJZ2+D1Q==","iv":"/6oRXqwCoOu2P3Uz","ct":"/NQSQ4fEGw+2ryJBvEfxTmazMzJhOoeBx+Tepoz3BRiEBqMoeKdpg5u+jEQ4X1KTotJS+Gbe7ujNIdM753GLtwnbo0/mJ2Vm2Az6Q3UYjOW/HyCsJYdzuUWd/ZiHK8h9hUq+q56sFuDtnRn7RnZDWWlh0X7ycuOZze/U8Lxk3Dc1ZqNFi8HDI1lsHJb8NfhKmdvoTXM9f61XFniGvroAL3MoHm+IzniE2qs0B0sqlg84VrGwnQLWeUGquzPPYHQBW3QUrPa+4KFEdDP/HDFT4Kz12b1shXbsJEBDMCiV5TMiVvTlGLBX0ZO6NqXmtze+pMbLDkcEDRSQVzQekGJVXG+GEWl92kJpDZrv2nZ1aA2Q7EdgsOJ+gVipom7xAUe8jtrOvYOx796T8AS1aIVNexFpKW6o6jLyXXzHMiOpUz551cra8cO5kVRrXx0n/ZUGbqYMuJ/+SuVPOuGL+JC5WfDeePOXHjdLL+0pgVy0vkmRX+ul4JuLC0K9IGqOdaJwliY="}</script>
 
 <script>
 'use strict';
@@ -691,7 +697,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010153';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010759';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -2040,7 +2046,9 @@ setInterval(() => { if(document.visibilityState === 'visible' && cfg.codice && D
 
 (async function avvio(){
   const alba = document.getElementById('alba');
-  if(alba){ const via = () => alba.remove(); alba.addEventListener('click', via); setTimeout(via, 4300); }
+  // se la scena deve prima caricare le sue immagini (window.albaPronta), i tempi dell'apertura partono quando è pronta (al più 2,5 s)
+  if(alba){ const via = () => alba.remove(); alba.addEventListener('click', via);
+    Promise.race([window.albaPronta || Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => { alba.classList.remove('attesa'); setTimeout(via, 4300); }); }
   leggiInvito();
   if(cfg.codice){
     try{ await applicaSeme(cfg.codice); }
