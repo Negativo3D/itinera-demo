@@ -638,7 +638,7 @@
   Tutto il movimento è calcolato prima e affidato al compositore del browser (Web Animations su transform e opacity): resta fluido anche mentre l'app si prepara.
   Le scie si svelano con due "ventagli" di mezzo cerchio che ruotano attorno al globo (ognuno copre 180°), senza ridisegnare nulla. -->
   <style>
-    #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%);animation-delay:6.3s}
+    #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%);animation-delay:5.8s}
     #alba .a-titolo{display:none}
     .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 8vw}
     .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
@@ -668,7 +668,7 @@
   <script>(() => {
     const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), via = document.getElementById('dc-percorso');
     if(!logo || !volo || !via) return;
-    window.albaDurata = 7000;   // circa 3 secondi sul logo completo prima di entrare nell'app
+    window.albaDurata = 6500;   // circa 2,5 secondi sul logo completo prima di entrare nell'app
     // tutto fermo finché le immagini non sono caricate e decodificate: niente scie in ritardo o mancanti
     const alba = document.getElementById('alba'); if(alba) alba.classList.add('attesa');
     const imgs = [...logo.querySelectorAll('img')];
@@ -737,7 +737,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"iLzN7EfVBT/9dcpw0d3Q6Q==","iv":"jy4zCH+cnwlmkYdV","ct":"/485j87FbHK9qPjSJHpY4hl+J3Jv4Q1qdE8FPsrlWRQ/Vx62V06Hy3zy688yraXsYixUp28b9hiUZiuPcSGfDzb4JBzy2M/TxyDi2Asg1EjkTOX2MMk2fDdR4lmsKhBYSfRcvjm2xafxQ7j6F3N1TH2dSulrAzHvB1ure4vwgPgFSAS6ZSzXSBaXKauEG6v4W7qMwt/Srlb9RUIvTwgttyeXWMyFGGWj63n3tkasu3iat1GGdiVMSH6OU8ORX7EnN/G5MaCAcfdEY2lSVJqFNgaEe6Ey4NAoV+KRwZUaoD+WZ0Je1+we06VaAaU7uc45Jokj2YG+fyK3YBAkBWKyyUdbBShl82KiK3UpSxEJvMEFQppmVgt572CbvXv1vvnsldgKSBT0M1xVvrc/GFEU5m0HDwVdLIy2kKfaUg4nZszDD4ZkT54QmUVaib/rJmZcegnMBDlltbkH/dEPatDSuskO0aVhDqEa8XAaIRr8qTdfEk1hcIOz8PK+FSgkm0fsF48="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"h4zPZT7eKp93RUA9DWlzhQ==","iv":"p9TtGhnljR7taaB1","ct":"1j3lgY7qblhtuL/iGdqA3YovJu1h553AmVvsagAWizRrIn62FJFMcBH3sVyZIcVmF+3v3Qh1MqPF9xbCnVgscOMmDzs9PFs0iR4QLVmv8K4uyjfwzr93zDuHc5RFpVzGvK1/iC4OKj4WLmSQ8NtRjm/kT14bT5hvP9mHlS1YL4Wn+TThhBesssraRTgUaiSxkBO1hWXbW/rDu/EsVYYcjgbSFpV29IBK/R6ST38jmJJSyunl5rnmJKmhYublncGaRNlVAWyG8U7Try+r8jTVt5y9hbrXyTQ0ZmmAO58oVx0uJm/yWnCwedCd9T7qkTO1Rp44+eBthySnfRr7W6yrrsoXNGQMK349qpOltTxAua3lANOywaI0lYlJ9rhKpYo0MlecbW2QaBw90g6JI45TO115wXslr4IytlPogGRNCBhx2nikC8bhyJfZWisOriK5T0yT5kPZ4dSZl3pp9IY+42O9rSbX8SUxgCGBM20T9qPjeFsu5NXXW/gY/wDt94Pkv+I="}</script>
 
 <script>
 'use strict';
@@ -748,7 +748,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.10.202701011013';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.10.202701011021';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
