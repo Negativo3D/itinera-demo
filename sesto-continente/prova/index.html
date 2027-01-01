@@ -420,7 +420,7 @@
   .cc-freccia:active{transform:rotate(180deg)}
   .cc-mini{padding:8px 12px}
   .cc-riga{display:flex;align-items:center;gap:6px;margin-top:4px}
-  .cc-riga input{width:64px;font-size:1rem;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .cc-riga input{flex:1;min-width:0;width:auto;font-size:1rem;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .cc-riga span{font-size:.9rem;color:var(--muted)}
   #cv-ris{font-size:1rem}
   .emergenze{display:grid;gap:8px;margin-bottom:10px}
@@ -591,6 +591,16 @@
   .home .o-testa{padding:16px 18px;margin:10px 0 0;border-radius:22px}
   .home .o-grande{font-size:1.85rem}
   .home .o-sotto{margin-top:2px}
+  .copertina{margin-top:10px;border-radius:24px;padding:16px 18px;background:var(--teal);color:#fff;display:flex;flex-direction:column;line-height:1.15}
+  .copertina small{font-size:.85rem;opacity:.85}
+  .copertina>b{font-size:2.5rem;font-weight:500;letter-spacing:-.02em;margin-top:4px}
+  .copertina>span{font-size:.92rem;opacity:.9;margin-top:2px;text-transform:none}
+  .cop-volo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.35);background:none;color:#fff;width:100%}
+  .cop-volo span{display:flex;align-items:center;gap:7px;font-size:.95rem} .cop-volo .q-band{width:22px;height:22px;box-shadow:0 0 0 2px rgba(255,255,255,.7)} .cop-volo b{font-size:1.2rem;font-weight:600;letter-spacing:.03em} .cop-volo svg{font-size:1.3rem}
+  .home-ore .orologi{margin-top:10px;gap:0;background:var(--surface);border-radius:18px;padding:4px}
+  .home-ore .quadrante{background:transparent!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 6px!important}
+  .home-ore .q-nome{margin:0!important} .home-ore .q-schermo{padding:0!important}
+  .home-ore .q-ora{font-size:1.55rem!important}
   .home .orologi{margin-top:10px;gap:8px}
   .home .quadrante{padding:8px 8px 8px;border-radius:18px}
   .home .q-ora{font-size:clamp(1.8rem,9vw,2.2rem)}
@@ -950,7 +960,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Le0kfMUKkIAOT+9IE9IITw==","iv":"xTr9oy/6WfVJwqx7","ct":"JMVhoOsOP/8GahECtC+lYO5B9qngdG+F2iCf7jci15Ev8XoMlvGVPGKNZ/Nqgrx0XPjbgF09xNtqbU+RhaKzdzCYrhRHbboLTW7b+5VgeTuc0zby8sZMWPfT71lXfpZrhbQd/zGxshbd/azhlUg97LWXZAipo6q0lIUddffKBQr1g3K6ZEAuOJ8uVIFR5aWp/jtH8OnOIZTp3Z9AoXTjfmTmYoBRyh+L/daLcKhd+uT8QQJEPmloiF7oopVI09EKjG96VkggkhTwsb8iXczaWydkSji5LT+330x9nxkscFSjKfrj2sXhooqdmtw09ZeEOKk1EeP9TWNSb3nCeFsN6kd7p7/a0Flc54WTzUonm+4xY3az89M3G2o6QxzrHv2DA21rIhs2pCkapTkdoNhRdAP2eeGaqFDwZJmvVymh1A0qd55Dnoc38lJj8bAYhVlnwyD66C0q3JrK47oe4X59PYbJKx/UmXdbus/bOtJlT0H6sK2bPD+0vtJiLU+Hm3tSY/o="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"2Q84LKpKDH6lSrLN634rtg==","iv":"O7qoUT4TRuxFW+6V","ct":"A75SczGwpYmEnh6loC/CTIxAg9hoc0SYqHCAi7cEy8M2Rwk/u0dtU1apCISYDMmiHvEjQaL33q0JEXv4gNLtF/eifWHxL2lflTBdNn4dCLoH4SCAHsrv6azvOQpNS4JrQCM5Y0i0MPEpQF2BGdCX0lkt9yGGA+qR1j6ngWKvvx1FDhWoOL5AJ3Aup4LObYe/JmVA+qWDgpB6s9vE6PGARCjsbKOt5WB2J7NumZ3vkSDuPOZ6O8mYAvTZ09iNsJghilo5rXmu1XXQH2JjdtewuoV8AEoAjcQFwQ2+z1DXWXWNy3faI48DbP+CN5tvbRcVIfnQF7TnNggGY1xnGPmyQZa7FQ4rg6g3LvkiWwlfgT4/FREJ3Ug/llKZh3Re+3MjGyKuj7YlZ9rbJ8C8s9j7pPsXEiqGMNN1eRKwIklw3K1O0fLbeelWcrS9WLaUFGXJ1455eSIwut/ESbcrWy6woHIKVNkdbdPgP27SDiF6Oc8ROlWL1VhDi5YHXdjPWOVhnDM="}</script>
 
 <script>
 'use strict';
@@ -961,7 +971,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.21.202701011810';
+const VERSIONE = '4.23.202701011914';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1646,6 +1656,12 @@ function oraIn(tz){
 }
 // angoli delle lancette per gli stili con l'orologio analogico
 const lancette = o => `--h:${(+o.h % 12) * 30 + +o.m / 2}deg;--m:${+o.m * 6}deg`;
+// bandiera tonda: Italia e Giappone disegnate, gli altri paesi con l'emoji del telefono
+function bandiera(cod){
+  cod = String(cod || '').toLowerCase(); if(!cod) return '';
+  const emoji = /^[a-z]{2}$/.test(cod) && !['it', 'jp'].includes(cod) ? [...cod.toUpperCase()].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('') : '';
+  return `<span class="quadrante ${cod}" style="display:contents"><span class="q-band">${emoji}</span></span>`;
+}
 function orologiHTML(){
   return `<div class="orologi">${fusi().map(([k, nome, tz]) => { const o = oraIn(tz);
     const cod = k.split(' ').pop(), emoji = /^[a-z]{2}$/.test(cod) && !['it', 'jp'].includes(cod) ? [...cod.toUpperCase()].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('') : '';
@@ -1710,10 +1726,21 @@ function vistaOggi(){
     ['tab', 'cal', 'Programma', `${giorni.length} giorni`, 'programma', 'var(--teal)'],
     ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--teal)']] : [])
   ];
-  return `    ${!dopo ? orologiHTML() : ''}
-    ${voloAndata}
-    ${!dopo ? (() => { const tm = prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]), grande = prima;
-      return grande ? cartaMeteo(tm, prima) + cartaCambio() : `<div class="meteo-cambio">${tesseraMeteo(tm, prima)}${tesseraCambio()}</div>`; })() : ''}
+  // proposta A scelta dall'utente: la copertina nel colore dell'agenzia (conto alla rovescia e volo d'andata, oppure il giorno del viaggio),
+  // poi orologi su una riga e meteo e cambio in due tessere piccole affiancate
+  const arr = andata && vis('voli').filter(x => x.tipo === 'andata').sort(ordineTratte).slice(-1)[0];
+  const iata = s => (String(s || '').match(/\(([A-Z]{3})\)/) || [, corto(s).slice(0, 3).toUpperCase()])[1];
+  const nGiorni = giorniTra(oggi, v.partenza);
+  const copertina = dopo ? '' : `<div class="copertina">
+      <small>${esc(MARCHIO.app.nome || v.titolo || '')}</small>
+      ${prima ? `<b>${nGiorni === 0 ? 'Si parte!' : nGiorni === 1 ? 'Domani' : nGiorni + ' giorni'}</b><span>${nGiorni > 1 ? 'alla partenza · ' : ''}${fmtD(v.partenza, { day:'numeric', month:'long' })}</span>`
+        : `<b>Giorno ${giorniTra(v.partenza, oggi) + 1}</b><span>di ${totale}${notte ? ' · ' + esc(notte.citta) : ''} · ${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</span>`}
+      ${prima && andata ? `<button class="cop-volo" data-a="dett" data-k="voli" data-id="${andata.id}"><span>${bandiera('it')}<b>${esc(iata(andata.origine))}</b>${esc(ora(andata.partenza))}</span>${ic('aereo')}<span>${bandiera(v.bandiera)}<b>${esc(iata((arr || andata).destinazione))}</b>${esc(ora((arr || andata).arrivo))}</span></button>` : ''}
+    </div>`;
+  return `    ${copertina}
+    ${!dopo ? `<div class="home-ore">${orologiHTML()}</div>` : ''}
+    ${!dopo ? (() => { const tm = prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]);
+      return `<div class="meteo-cambio">${tesseraMeteo(tm, prima)}${tesseraCambio()}</div>`; })() : ''}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
     `;
@@ -1801,9 +1828,11 @@ function tesseraCambio(){
   if(!ok) caricaCambio(val[0]);
   const x = c && c.valuta === val[0] ? c.tasso : null;
   if(!x) return `<div class="tessera"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div>`;
-  const eur = S.cv ? S.cv.eur : 10;
+  // si scrive in tutte e due le caselle: euro → valuta oppure valuta → euro
+  const eur = S.cv ? S.cv.eur : 10, v = S.cv ? S.cv.val : Math.round(10 * x * 100) / 100;
   return `<div class="tessera cc-mini"><div class="ts-t"><small>Cambio · 1 € = ${fmtCambio(x)} ${esc(val[1])}</small>
-    <label class="cc-riga"><input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" value="${eur}"><span>€ =</span></label><b id="cv-ris">${fmtCambio((parseFloat(eur) || 0) * x)} ${esc(val[1])}</b></div></div>`;
+    <label class="cc-riga"><input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" value="${eur}"><span>€</span></label>
+    <label class="cc-riga"><input id="cv-val" type="text" inputmode="decimal" autocomplete="off" value="${v}"><span>${esc(val[1])}</span></label></div></div>`;
 }
 const fmtCambio = x => x >= 100 ? Math.round(x).toLocaleString('it-IT') : x.toLocaleString('it-IT', { maximumFractionDigits: x >= 10 ? 1 : 3 });
 let cambioInCorso = false;
@@ -1840,8 +1869,8 @@ function testataHome(){
   const NOMI = { programma:'Programma', luoghi:'Mappa', viaggio:'Voli e hotel', agenzia:'Servizi' };
   // niente pillola (bocciata): testo semplice; in Home il numero grande nel colore dell'agenzia e sotto una riga piccola
   if(NOMI[S.tab]) b = `<span class="t-pagina">${NOMI[S.tab]}</span>`;
-  else if(oggi < v.partenza){ const n = giorniTra(oggi, v.partenza); b = n === 0 ? `<span class="t-pagina">Si parte oggi!</span>` : `<b class="t-num">${n}</b><small>${n === 1 ? 'giorno' : 'giorni'} alla partenza</small>`; }
-  else if(oggi <= v.ritorno) b = `<span class="t-pagina">Giorno <b>${giorniTra(v.partenza, oggi) + 1}</b> di ${totale}</span>${notte ? `<small>${esc(notte.citta)}</small>` : ''}`;
+  // in Home il conto alla rovescia sta nella copertina: qui solo un saluto
+  else if(oggi <= v.ritorno) b = `<span class="t-pagina">${nomeDi(io()) ? 'Ciao, ' + esc(nomeDi(io())) : 'Buon viaggio'}</span>`;
   else b = '<span class="t-pagina">Bentornati!</span>';
   return `${AGENZIA.logo ? `<img class="t-logo" src="${esc(AGENZIA.logo)}" alt="${esc(AGENZIA.nome || '')}">` : '<span class="dot"></span>'}
     <div class="brand t-centro"><div class="t-testo">${b}</div></div>`;
