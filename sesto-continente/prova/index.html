@@ -987,7 +987,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"NEh3FjcYEVNRnVSPmQZ/PQ==","iv":"rVzEjIh+AFjgwhNB","ct":"efFJM3YIWzt9CCej/AaIbYAljaqxDfrOciw8RxEqyCiQ5UR5u0+HroHNxC+5zJtwUxuuW+thP017LBc9ZUwM4ITN9pJUhnzCZXekqp/lSbDuPkVqPsNgo2rbtHxA501nRM9PWs/bpennf+9O5Vyg2vLWCSr1UtSHOBat46AAgZudAia5+pqZP4rm6myQplQsXOGMt/3YgHL2OSx8r87+tCv9m2wKynzjIwAYwuBE0Ex8kD4YRRO/4PPfwAJKMST7pow/mjsco+4zV/qnyptqNJQZiKYRW4KadMlWiirn9oSsxl3HrsLI/gtDyOruguE8TbcGS27OwJo8YMnTcyQmV1HMf4h0/EhNaE9YtTywhIYhXAoKonEetx62TPSlkjYi7lPLXwd59oUIqVIhh4+rBpHMjbkgFEEWcsEbdMbRgnlnq/YAY+652yrqGYbuIemwr0bv+KL18v1e3EnidsvFymK/MBYhsKY+QmhxFpclCLOyZMBdqUXIHhPDL2Qs1qqB8wQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"TpE02ViHPD+OMPW/sMgn9Q==","iv":"ToM2Sfc+2dHt034/","ct":"h4Sp8oPD8+zoFNl2BOWY/uKc8MC4W2wiSmeiiY/TyJdC9s3vaJX36vOLmy9cmiLa+aTguaa1lQNS6H1FvmUMdq7Ot7aw0OGzvw6w7x45Mcv6zMvS4lFOBdpCGeKzpyp0cDv1q/FSZLW2WJVlMjmXvY4QiyRQMkysL0QgSs5KD0IZTrwTJn9uGJbANvq/Cn4TKWQ5x11QnAIcpU+vXt3KsOJ8p4b2QuK9YUD4ppLMQ81Xu+KOqSgthKIMRL2gNOMh65CshVIsuCSDHuBVDScXDURk/F0NlXoNCW755NHnw2xD09DzPomlPdDU5WV1pIfNlWT8m1Op26TiUrWejDO5s4RnMDM9TJ0UlMrssP9VziBPmv/shcIDdb1Bb76rugCbFHcfubiW6J1hB+DCWPMXFuGY7hKcduWsxXRH/+f+b/fNm9Y/QgUeLxNJVTZjHbayd1tOUkI3KPmJzQ67/tC0aEWwaeB2/ZnG8QZTmb1eshc0C8AFuUZqKky5+KhhPIHucpA="}</script>
 
 <script>
 'use strict';
@@ -998,7 +998,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.25.202701011922';
+const VERSIONE = '4.26.202701011937';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2332,8 +2332,7 @@ function vistaAgenzia(){
   const ico = (cont, nome, attr) => `${attr.startsWith('href') ? `<a class="ip" ${attr}>` : `<button class="ip" ${attr}>`}<span class="ip-ic">${cont}</span><small>${esc(nome)}</small>${attr.startsWith('href') ? '</a>' : '</button>'}`;
   const fisse = [
     AGENZIA.nome ? ico(`<img src="icona-192.png" alt="">`, 'Agenzia', 'data-a="foglioAg" aria-label="La tua agenzia: tutti i contatti"') : '',
-    k.tel ? ico(`<span class="ip-pieno" style="background:var(--teal)">${ic('telefono')}</span>`, 'Chiama', `href="${esc(k.tel)}" aria-label="Chiama l'agenzia"`) : '',
-    k.wa ? ico(`<span class="ip-pieno" style="background:#25d366">${ic('invia')}</span>`, 'WhatsApp', `href="${esc(k.wa)}" target="_blank" rel="noopener" aria-label="Scrivi all'agenzia su WhatsApp"`) : '',
+    // Chiama e WhatsApp stanno dentro l'icona dell'agenzia (tolte su richiesta dell'utente)
     ico(`<span class="ip-pieno ip-sos">SOS</span>`, 'Emergenze', `data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"`),
     ico(FARNESINA_IC, 'Farnesina', 'data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all\'estero"')
   ].filter(Boolean);
