@@ -874,7 +874,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"xBriiMCmEe6TeuN8V/mDmQ==","iv":"FpQJC3tsCSRg4igM","ct":"RU71o4aDFqejyIlq7oog2DSH3o58pV0l+9yjWHAfUL9/sIFoOJwD42rbWV6nNP+xnPILq/Wt0/KZ+oQfGksugBd+guEgFwdwoyFl/UsKx8gOMRdiYA1PV74NWh3xyoNExtUcClymNciabrYUNk0RsnTBW2RglTTMUv/43dfLSXnHP8XBCq6UDfPsaU0H3cgykV0PYlSrVmNO0tEIatPvkSIDMBtu72zsouLdi1xy3YE4oJyMUYXBMwuNzN6WUGEm3zg6/Uv0jtphl9S5dhPnuGrBxC/ROwRDnJcHHkpULWAU24XBn11MeVSre85PKfs+c+S4sZbj1AblLaSXCMMh31vIb2rLtT0Qfd0mUIZ5TmR1+Jodw6mnsywG8kDHELnl/hnw0+6i21riwy1M/x1hxhTBKD3vjg3MsXV8RYR66gdsqwwyoGVnWzW9OwZ7xWeEo4mV107LZsEJTIXD59V84APYjO4y4wIZslRjOT3voA1hz0Dg72mVE0aI24WTie+ALLA="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"mrrZJThJatAGQYTYxZSCLw==","iv":"Ss6AG5At1TnA4UNV","ct":"SG98RqkU/UuR9afI9hEjaKsxefzjzhZwbXje6QTWoDd+B/+6hYpHZiJQ+M4+1CGIe0dkY+VePb3yGBYDcN6Il+V94vo6qeH0qLwBVOqlmEQYm/gUZwSygfpVRSYqV5Q0Jwntupzo+XSzWb2qvxVoE64aIv3AEgyzq6CovPOldD5kyLRp25ZZOg9WP3Mbsw7i6k80nrxVRgGv1SJiP8AbjcL5qXmVoxXTsO76tQNNz727BCv6t0MSa1H+VuBmP5jdIClP40u2tIEu4FRot8SK103hbwGjw6TNJsSO6cL7+OlGnPmAHMMn0DrJJHTti38BUDYUO4IQA4wpDgGponApzQ5ThLprwNN+9+pxagZXrV6mTWxj6PQXZ5HuXlp7D279YY7i7NYMfpo7HNIpABfQSFKVBvvHao1PcJVS5FgtRzeQFPVxIbxero9bNaxPnpmwK6I1KulkhDDvbIjq+auAxtWNEKZt6J3aaKACOzyTW82mwr+gwQnP9E8buw1ro5R+Qm8="}</script>
 
 <script>
 'use strict';
@@ -885,7 +885,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.4.202701011559';
+const VERSIONE = '4.5.202701011601';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1333,7 +1333,8 @@ function disegnaSegni(){
   if(!MOT) return { hotel, luoghi };
   MOT.pulisci();
   const z = MOT.zoom(), apri = (k, id) => () => { S.sheet = { tipo:'scheda', k, id }; render(); };
-  if(S.filtro !== 'giorno' && z < 10){
+  // niente cerchi per città ("sembrano palle da biliardo"): come in Google Maps si vedono sempre i posti, da lontano come gocce piccole
+  if(false){
     for(const t of tappeNotte()){
       const h = hotel.filter(r => r.tappa === t.id), l = luoghi.filter(r => r.tappa === t.id);
       if(!h.length && !l.length) continue;
