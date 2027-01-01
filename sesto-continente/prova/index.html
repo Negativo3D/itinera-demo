@@ -687,7 +687,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"UMvmDr9WtMM8sH7kOj4YEA==","iv":"KKOH4dnjMENLfyfz","ct":"2UhsJtMd816k6GdUpyRkesyYExGeAnLKOk/TMhFHA9UneIglhCUpK7j90qUWnWGcCU9ruU0NUPRgD/zXYrfZqXBMrTb9SOyfrN8K5cqDXgF223Ix3uTNkLcliURW+smRResTsBZhNK27e4+UP8DuhBydjj5T9YvX9pXDc6ICXWpclmChGMDAeDQuTi6QaGJ430rM44TFON4sp23+NerUyjaaPoJ1HUojfd1me1AmIiBiqoUBvrcWoswKh6TziPyRuTpGQR5qxQTl5O98i424g0v6F3IPXx3Uwso571eOljYq7DiXt6Z6GasHz/Si3N1Z0tM4Ze/BTYBidi0j84s3u7ocMw5/IWjrhxTNzErDAhi90jjBQqU/ov1Ykl6LSzgAADFaYZkiMigbOkY4JeVGg9HopzDEQ7un6VjmgluzPk7rpZJM8PtVCd5jz0gLlLFcVxkPrt2fj9K7UZSpiveRFM05SaU2crcYg9p1+UoINk8I7q8YAMefT/sJQranp5INk68="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"waNmKfdrd5j/EYBSJ6r7Kw==","iv":"r51SPCIMggY5gjz5","ct":"pOvI5alLdZdFXvLZPUnBEpzn1eGsJRCDw0CFZUJtxQbKt/h6QE1e1oOBbDcDpGr6nIAjXOd35i2v0PxX9fzs9h+nd6r58fFM10OmCSpOv91s+jdPdf0WY5p/ZBhdmgQrj5qF6VTj9LnJvMbuQU6YudoizlubP9rpWXMoH8YfHpEostS43lvRcsseszHvb5qcDog5pJG7OMjPkXvPALiPMAfjFD2Rn804Qx7ca5KoV+NCJvgEj+z1EXrrYbBWaVxlTBBpbHMRLr7ZLBZugm7I9OoN3BWhQWvxYw/y7lg085fRH0OMC2ta7nNcVydrLQRZbHGN5nBxA26okNylBUkMrINTJLSFBE9JP4EVBQVbQG2zO051BQAnlOoUOp9N8mXMr3jRtCtcACpWArKNzAIgACWA4m/5SRo2Amc+jxO62JihtptZFlBRfpsPIzGc8+3XL7vGWnemry31Jg+wsx+veI+ZSMJcEsTXDrnXpwAZ1XgOVkBkkEfx2tll2zKlMq0YSJQ="}</script>
 
 <script>
 'use strict';
@@ -698,7 +698,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010802';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010805';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1820,6 +1820,14 @@ function foglioGiorno(){
 }
 
 function foglioImpostazioni(){
+  // nelle app delle agenzie: solo condividere il viaggio, uscire e la versione (il resto era dell'app di famiglia)
+  if(AGENZIA.nome) return `${testaFoglio('Impostazioni')}
+    <button class="btn primary full" data-a="invita">${ic('invia')}Condividi con i compagni di viaggio</button>
+    <p class="nota-pie">Manda il link dell'app a chi viaggia con te, per esempio su WhatsApp: si apre già pronta con il vostro viaggio. Mandalo solo a loro, in privato.</p>
+    ${S.esitoImp ? `<p class="esito">${esc(S.esitoImp)}</p>` : ''}
+    <button class="btn danger full" style="margin-top:22px" data-a="esci">Esci da questo telefono</button>
+    <p class="nota-pie">Toglie il viaggio da questo telefono. Per riaprirlo serve di nuovo il link o il QR dell'agenzia.</p>
+    <p class="nota-pie" style="text-align:center;margin-top:26px">Versione ${VERSIONE} · powered by Itinera</p>`;
   const P = vis('viaggiatori');
   const statoTesto = !syncAttiva() ? 'Non attiva: le modifiche restano solo su questo telefono.' :
     S.sync.stato === 'errore' ? 'Problema: ' + S.sync.errore : S.sync.ora ? 'Attiva. Ultimo aggiornamento alle ' + new Date(S.sync.ora).toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' }) + '.' : 'Attiva.';
@@ -1946,7 +1954,7 @@ const A = {
   async invita(){
     const url = linkInvito();
     const testo = 'Ecco l’app del nostro viaggio: ' + MARCHIO.app.nome + '. Aprila dal telefono e aggiungila alla schermata Home: ' + url;
-    if(!syncAttiva()) S.esitoImp = 'Attenzione: senza Supabase configurato i compagni vedono il programma ma non le modifiche degli altri.';
+    if(!syncAttiva() && !AGENZIA.nome) S.esitoImp = 'Attenzione: senza Supabase configurato i compagni vedono il programma ma non le modifiche degli altri.';
     try{ if(navigator.share){ await navigator.share({ title:MARCHIO.app.nome, text:testo }); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
     try{ await navigator.clipboard.writeText(url); S.esitoImp = 'Link copiato: incollalo in un messaggio privato.'; }
     catch(e){ prompt('Copia questo link:', url); }
