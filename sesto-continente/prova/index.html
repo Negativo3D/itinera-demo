@@ -720,6 +720,46 @@
   .gc b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;font:700 14px/1 Roboto,Arial,sans-serif;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
   .gc .gp-t{margin-top:0;font-size:13.5px;font-weight:600}
   .io-punto{position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.2),0 1px 4px rgba(0,0,0,.35)}
+
+  /* schedina del luogo in stile Google Maps */
+  .velo.leggero{background:transparent;pointer-events:none;animation:none}
+  .velo.leggero .foglio{pointer-events:auto;box-shadow:0 -2px 18px rgba(60,64,67,.28)}
+  .foglio.scheda{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  .pc-testa{display:flex;align-items:flex-start;gap:12px}
+  .pc-testa .au-ic{flex:none;width:44px;height:44px;border-radius:50%;margin-top:2px}
+  .pc-t{flex:1;min-width:0} .pc-t h2{margin:0;font-family:var(--disp);font-weight:500;font-size:1.35rem;line-height:1.2}
+  .pc-t p{margin:3px 0 0;color:#5f6368;font-size:.95rem}
+  .pc-prog{display:flex;align-items:center;gap:7px;margin:10px 0 0;color:var(--teal);font-size:.92rem;font-weight:500}
+  .pc-nota{margin:8px 0 0;color:var(--muted);font-size:.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pc-azioni{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -20px 0;padding:0 20px 2px}
+  .pc-azioni::-webkit-scrollbar{display:none}
+  .pc-b{flex:none;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:var(--teal);font-size:.92rem;font-weight:500;text-decoration:none;white-space:nowrap}
+  .pc-b.pieno{background:var(--teal);border-color:var(--teal);color:#fff}
+  .pc-b.on{background:color-mix(in srgb,var(--teal) 12%,#fff)}
+
+  /* informazioni di Google nella schedina */
+  #pc-google:empty{display:none}
+  .pc-carica{margin:10px 0 0;color:#5f6368;font-size:.9rem}
+  .pc-riga1{display:flex;align-items:center;gap:10px;margin-top:8px;color:#5f6368;font-size:.95rem}
+  .pc-voto{display:inline-flex;align-items:center;gap:5px} .pc-voto b{color:#202124;font-weight:500}
+  .pc-stelle{position:relative;color:#dadce0;letter-spacing:1px;font-size:.95rem}
+  .pc-stelle::before{content:'★★★★★';position:absolute;left:0;top:0;width:calc(var(--v) * 100%);overflow:hidden;color:#fbbc04}
+  .pc-orari{margin-top:6px;font-size:.95rem} .pc-orari summary{list-style:none;display:flex;align-items:center;gap:4px;cursor:pointer;color:#3c4043}
+  .pc-orari summary::-webkit-details-marker{display:none} .pc-orari summary svg{font-size:.9rem;color:#5f6368}
+  .pc-orari[open] summary svg{transform:rotate(180deg)}
+  .pc-orari p{margin:4px 0 0 2px;color:#5f6368;font-size:.9rem} .pc-orari p.oggi{color:#202124;font-weight:500}
+  .pc-aperto{color:#188038;font-weight:500} .pc-chiuso{color:#d93025;font-weight:500}
+  .pc-foto{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:12px -20px 0;padding:0 20px}
+  .pc-foto::-webkit-scrollbar{display:none}
+  .pc-foto img{flex:none;height:120px;width:auto;max-width:200px;min-width:90px;object-fit:cover;border-radius:12px;background:#f1f3f4}
+  .pc-info{display:flex;align-items:flex-start;gap:12px;margin:10px 0 0;font-size:.93rem;color:#3c4043}
+  .pc-info svg{flex:none;color:var(--teal);font-size:1.1rem;margin-top:1px} .pc-info a{color:var(--teal);text-decoration:none;word-break:break-all}
+  .pc-fonte{margin:10px 0 0;font-size:.75rem;color:#80868b}
+
+  .pc-chi{margin:4px 0 0;color:#5f6368;font-size:.88rem}
+  #mappa-filtri button{display:inline-flex;align-items:center;gap:6px} #mappa-filtri button svg{font-size:1.05rem;color:#5f6368}
+  #mappa-filtri button.on svg{color:#fff}
+  #pc-google2:empty{display:none}
   #alba.attesa{animation:none}
   #alba.attesa *{animation-play-state:paused !important}
   @media (prefers-reduced-motion:reduce){ #alba{display:none} }
@@ -835,7 +875,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"38pWuN9iVczIoztxPX5wQA==","iv":"Lk1cS2pmMlxi882g","ct":"Gy5HNcB1Y2+rUKPrBdqXuujYsaByxRCYyOvp33+/ot0MtEoGMwPMwtGvwHm8WdXeyeHtYZw9OuwEmnKloiyOWn6o7fT9x2RvHqxjpSIX0M1XUcinWy8wsR9ZKAtRg1UbVOz28TDw89SOJPoFAX4WruC+lylzuFnzb15Cj9rsJgk+0PknzYWM+5gLOs/uwPETQE2UvFE+dn7hOQjI2hnMkaPlZDQ2U+1MB0Y+ZEQVdwzcvDi2+TjnlcGCWGWWyzf8Cmlsi6fTIGmh0snan7qLyWZoIyOnqY2jN7D9kIagOneQ4IjtRGcjAhrVr3jArEzJepOYa1tCkUHp7IJOJplEf50aGwnHsxDRsBscyp9ALbAQc9Fz3231hdkniNo34X9MS4G/ERVKKhqo/mKlNFluuFhVZ7neDTnqDYeVHadzoB8m8mUCq5853YM+GG/6mNEKIjNAlAJ4IyZlhd3F3zTm5nB+nG76q05C+MQyn8yBjf4+6faDpJYJMJFQdG/TQjg31u8="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"kgVq2sVL1S/c/8yoxn/EIA==","iv":"iQ5EHqrNMtEapqzb","ct":"gs+JJYALeGoVpwI0QVKwkSnPt8psF48GIlzKW/94xPd5UZRx9ahwtiB01mPzoY4tOcgHZzTtENzdUNCNwUSvqrmP314ALX+4ps1b/eYLDyhfaqKdArQ4zzaOIyR5lS8WoszXSUM7Z7Za8GrijmrONQm1PRj4b/y/jGhpcLixvWXwK8kJGDGai9Q93m+uesA2VTU5mCMJ2lqMTtdOr5CijXIPOiKhqFSmjofzJ4kKOD5+d9SNe4wNa1XluDpkI9b5ZMcZrH7aLCaXOAT5aE1qQCKerQv3Bg5HLUNVcpy58IXq3cEttg4sotjdOLqBnyMcnJTvHcfd+rrjnAV6q8j/FuuqrKY40VQo4WA2I/Jc8D62hjIglAmycWiUltkuoO9MYhjZMtyeeT6K9EoH2Jy63t+iW/SnOb9DqlZYb/jv6YyC/D8hnU3+V9ydqFsRoZL8acGcXna9FELDns5IUU19vq3j06jJlDiiiCOQobNOEJrGRMszssPgyVpvecyXX/Qb4Wg="}</script>
 
 <script>
 'use strict';
@@ -846,7 +886,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.1.202701011402';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '4.2.202701011411';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1141,6 +1181,7 @@ function render(){
     <nav class="tabbar"><div class="wrap">${schede().map(([k, i, n, c]) =>
       `<button class="${S.tab === k ? 'on' : ''} ${c || ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}${c ? '' : `<span>${n}</span>`}</button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
+  if(S.sheet && S.sheet.tipo === 'scheda') caricaInfoGoogle();
   const striscia = document.getElementById('pg-giorni'), on = striscia && striscia.querySelector('.on');
   if(on) striscia.scrollLeft = on.offsetLeft - (striscia.clientWidth - on.offsetWidth) / 2;
   aggiornaMappa();
@@ -1191,7 +1232,7 @@ function avviaMappa(){
   else usaRiserva();
 }
 function tocco(lat, lon){
-  if(!S.puntoNuovo) return;
+  if(!S.puntoNuovo){ if(S.sheet && S.sheet.tipo === 'scheda'){ S.sheet = null; render(); } return; }
   S.puntoNuovo = false; lat = +lat.toFixed(6); lon = +lon.toFixed(6);
   if(S.sposta){
     const r = trova('luoghi', S.sposta); S.sposta = null;
@@ -1284,13 +1325,13 @@ function luoghiMappa(){
   if(S.filtro === 'hotel') return [];
   if(S.filtro === 'giorno'){ const g = trova('giorni', S.giornoMappa); return g ? tappeDelGiorno(g).filter(x => x.n).map(x => ({ ...x.l, _n:x.n })) : []; }
   const V = vociConLuogo(), L = vis('luoghi').filter(conPos);
-  return S.filtro === 'davedere' ? L.filter(l => !inProgramma(l, V)) : S.filtro === 'programma' ? L.filter(l => inProgramma(l, V)) : L;
+  return CAT[S.filtro] ? L.filter(l => (l.cat || 'altro') === S.filtro) : L;
 }
 function disegnaSegni(){
   const hotel = hotelMappa(), luoghi = luoghiMappa();
   if(!MOT) return { hotel, luoghi };
   MOT.pulisci();
-  const z = MOT.zoom(), apri = (k, id) => () => { S.sheet = { tipo:'dett', k, id }; render(); };
+  const z = MOT.zoom(), apri = (k, id) => () => { S.sheet = { tipo:'scheda', k, id }; render(); };
   if(S.filtro !== 'giorno' && z < 10){
     for(const t of tappeNotte()){
       const h = hotel.filter(r => r.tappa === t.id), l = luoghi.filter(r => r.tappa === t.id);
@@ -1342,10 +1383,11 @@ function chiudiCercaMappa(){
 function chipsMappa(){
   const oggi = vis('giorni').find(g => g.data === oggiISO());
   const gm = S.filtro === 'giorno' && trova('giorni', S.giornoMappa);
-  const c = [['tutti', 'Tutti'], ['davedere', 'Da vedere'], ['programma', 'Programma'], ['hotel', 'Hotel']];
+  const c = [['mangiare', 'Ristoranti', 'ciotola'], ['vedere', 'Da vedere', 'torii'], ['caffe', 'Caffè', 'tazza'], ['natura', 'Parchi', 'albero'], ['shopping', 'Shopping', 'borsa'], ['hotel', 'Hotel', 'letto']]
+    .filter(([k]) => k === 'hotel' || vis('luoghi').some(l => l.cat === k));
   return (gm ? `<button class="on giorno" data-a="filtroMappa" data-v="tutti" aria-label="Togli il filtro del giorno">${esc(giornoEtichetta(gm).split(' · ')[0])} · ${esc(tappa(gm.tappa).citta)} ${ic('x')}</button>` : '')
     + (oggi && !gm ? `<button data-a="mappaGiorno" data-id="${oggi.id}">Oggi</button>` : '')
-    + c.map(([k, n]) => `<button class="${S.filtro === k ? 'on' : ''}" data-a="filtroMappa" data-v="${k}">${n}</button>`).join('');
+    + c.map(([k, n, i]) => `<button class="${S.filtro === k ? 'on' : ''}" data-a="filtroMappa" data-v="${S.filtro === k ? 'tutti' : k}">${ic(i)}${n}</button>`).join('');
 }
 function aggiornaMappa(){
   const box = document.getElementById('mappa-box');
@@ -1728,7 +1770,7 @@ function rigaTappa(g, x){
     const l = x.l, c = CAT[l.cat] || CAT.altro;
     const titolo = x.tipo === 'voce' ? x.v.t : l.nome;
     const sotto = [ora, x.tipo === 'voce' ? (x.v.t !== l.nome ? esc(l.nome) : '') : chiAggiunse(l)].filter(Boolean).join(' · ');
-    return `<div class="pg-t"><button class="pg-t-main" data-a="dett" data-k="luoghi" data-id="${l.id}"><span class="pg-n" style="--c:${c[2]}">${x.n || ic(c[0])}</span>
+    return `<div class="pg-t"><button class="pg-t-main" data-a="scheda" data-k="luoghi" data-id="${l.id}"><span class="pg-n" style="--c:${c[2]}">${x.n || ic(c[0])}</span>
       <span class="pg-t-t"><b>${esc(titolo)}</b>${sotto ? `<small>${sotto}</small>` : ''}</span></button>
       <a class="pg-vai" href="${esc(navLuogo(l))}" target="_blank" rel="noopener" aria-label="Portami lì">${ic('naviga')}</a></div>`;
   }
@@ -1797,7 +1839,7 @@ function aggiungiLuogo(base, poi){
   if(sh && sh.tipo === 'aggiungi'){ rec.giorno = sh.g; if(sh.quando) rec.ora = sh.quando; else delete rec.ora; salva('luoghi', rec); S.giornoSel = sh.g; S.sheet = null; render(); return; }
   if(!gia) salva('luoghi', rec);
   S.vola = [rec.lat, rec.lon];
-  S.sheet = poi ? { tipo:'quando', id:rec.id, g:primoGiornoDi(rec), quando:'' } : { tipo:'dett', k:'luoghi', id:rec.id };
+  S.sheet = poi ? { tipo:'quando', id:rec.id, g:primoGiornoDi(rec), quando:'' } : { tipo:'scheda', k:'luoghi', id:rec.id };
   render();
 }
 const primoGiornoDi = r => { const G = giorniOrdinati(); return ((S.tab === 'programma' && giornoScelto()) || G.find(g => g.tappa === r.tappa) || {}).id || ''; };
@@ -1871,7 +1913,7 @@ async function daGoogle(i, da){
 }
 async function poiGoogle(pid){
   const gia = vis('luoghi').find(l => l.pid === pid);
-  if(gia){ S.sheet = { tipo:'dett', k:'luoghi', id:gia.id }; render(); return; }
+  if(gia){ S.sheet = { tipo:'scheda', k:'luoghi', id:gia.id }; render(); return; }
   try{
     const { Place } = await google.maps.importLibrary('places');
     const p = new Place({ id:pid }); await p.fetchFields({ fields:['displayName', 'location', 'types', 'formattedAddress'] });
@@ -1915,10 +1957,10 @@ function foglioElenco(){
   const V = vociConLuogo(), gm = S.filtro === 'giorno' && trova('giorni', S.giornoMappa);
   const ordine = (a, b) => (tappa(a.tappa).dal || '').localeCompare(tappa(b.tappa).dal || '') || a.nome.localeCompare(b.nome);
   const H = S.filtro === 'tutti' || S.filtro === 'hotel' ? hotelScelti().slice().sort(ordine) : [];
-  let righe = '', titolo = { tutti:'I nostri luoghi', davedere:'Da vedere', programma:'Nel programma', hotel:'Hotel' }[S.filtro] || 'I nostri luoghi';
+  let righe = '', titolo = S.filtro === 'hotel' ? 'Hotel' : CAT[S.filtro] ? CAT[S.filtro][1] : 'I nostri luoghi';
   if(gm){ titolo = giornoEtichetta(gm).split(' · ')[0] + ' · ' + tappa(gm.tappa).citta; righe = tappeDelGiorno(gm).map(x => rigaTappa(gm, x)).join(''); }
   else{
-    const L = S.filtro === 'hotel' ? [] : vis('luoghi').filter(l => S.filtro === 'tutti' || (S.filtro === 'davedere' ? !inProgramma(l, V) : inProgramma(l, V))).sort(ordine);
+    const L = S.filtro === 'hotel' ? [] : vis('luoghi').filter(l => !CAT[S.filtro] || (l.cat || 'altro') === S.filtro).sort(ordine);
     const riga = (k, r, col, icona, info) => `<button class="sa-riga" data-a="vediLuogo" data-k="${k}" data-id="${r.id}"><span class="au-ic" style="background:${col}">${ic(icona)}</span>
       <span class="sa-t"><b>${esc(r.nome)}</b><small>${info}</small></span>${ic('chev-r')}</button>`;
     const tutte = [...H.map(h => riga('alloggi', h, GCOL.hotel, 'letto', esc(tappa(h.tappa).citta || '') + ' · Hotel')),
@@ -2225,6 +2267,98 @@ function campoHTML(c, val){
   return `<label class="campo"><span>${esc(c.l)}</span>${input}</label>`;
 }
 const testaFoglio = t => `<div class="foglio-h"><h2>${t}</h2><button class="iconbtn" data-a="chiudi" aria-label="Chiudi">${ic('x')}</button></div>`;
+/* schedina di un luogo o di un hotel, come in Google Maps: nome, categoria e città, una fila di pulsanti; "Altro" apre la scheda completa.
+   Sulla mappa non copre né scurisce la mappa (che resta da muovere); un tocco sulla mappa la chiude. */
+/* informazioni di Google nella schedina (stelle, aperto/chiuso e orari, foto, indirizzo, telefono, sito), come in Google Maps.
+   Si chiedono solo quando si apre la schedina e restano solo in memoria per questa apertura dell'app (le regole di Google non permettono
+   di conservarle); sul luogo si salva solo il suo codice Google (pid), che si può conservare. Sono dati della fascia Enterprise:
+   circa 1.000 schede al mese gratis, le foto hanno una loro quota. */
+const INFO_G = new Map();
+async function caricaInfoGoogle(){
+  const box = document.getElementById('pc-google'); if(!box || !GKEY) return;
+  const k = box.dataset.k, id = box.dataset.id, chiave = k + ':' + id;
+  if(INFO_G.has(chiave)) return;
+  INFO_G.set(chiave, { attesa:true });
+  const r = trova(k, id); if(!r) return;
+  const lib = await librerieGoogle();
+  if(!lib){ INFO_G.delete(chiave); riempiInfo(chiave); return; }
+  try{
+    let pid = r.pid;
+    if(!pid){
+      // il codice Google del luogo: dal nome e dalla città, vicino alla sua posizione
+      const opz = { input:r.nome + ' ' + (tappa(r.tappa).citta || ''), sessionToken:new lib.AutocompleteSessionToken(), language:'it' };
+      if(conPos(r)) opz.locationBias = { center:{ lat:+r.lat, lng:+r.lon }, radius:1500 };
+      const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(opz);
+      const pp = (suggestions || []).map(s => s.placePrediction).filter(Boolean)[0];
+      pid = pp && pp.placeId;
+    }
+    if(!pid){ INFO_G.set(chiave, { niente:true }); riempiInfo(chiave); return; }
+    const pl = new lib.Place({ id:pid });
+    await pl.fetchFields({ fields:['location', 'rating', 'userRatingCount', 'regularOpeningHours', 'utcOffsetMinutes', 'businessStatus', 'websiteURI',
+      'internationalPhoneNumber', 'formattedAddress', 'photos', 'priceLevel'] });
+    // se il posto trovato è lontano dal nostro (più di 2 km), non è lui
+    if(conPos(r) && pl.location && (Math.abs(pl.location.lat() - r.lat) > .02 || Math.abs(pl.location.lng() - r.lon) > .025)){ INFO_G.set(chiave, { niente:true }); riempiInfo(chiave); return; }
+    if(!r.pid) salva(k, { ...trova(k, id), pid });
+    let aperto = null; try{ if(pl.regularOpeningHours) aperto = await pl.isOpen(); }catch(e){}
+    const oggi = (new Date().getDay() + 6) % 7;   // weekdayDescriptions parte dal lunedì
+    INFO_G.set(chiave, {
+      voto:pl.rating, n:pl.userRatingCount, prezzo:pl.priceLevel, chiuso:pl.businessStatus && pl.businessStatus !== 'OPERATIONAL',
+      aperto, orari:(pl.regularOpeningHours && pl.regularOpeningHours.weekdayDescriptions) || [], oggi,
+      indirizzo:pl.formattedAddress, tel:pl.internationalPhoneNumber, sito:pl.websiteURI,
+      foto:(pl.photos || []).slice(0, 4).map(f => ({ u:f.getURI({ maxHeight:260 }), di:((f.authorAttributions || [])[0] || {}).displayName || '' }))
+    });
+  }catch(e){ INFO_G.delete(chiave); }
+  riempiInfo(chiave);
+}
+function riempiInfo(chiave){
+  const box = document.getElementById('pc-google'); if(!box || box.dataset.k + ':' + box.dataset.id !== chiave) return;
+  box.innerHTML = infoGoogleHTML(INFO_G.get(chiave), 'su');
+  const giu = document.getElementById('pc-google2'); if(giu) giu.innerHTML = infoGoogleHTML(INFO_G.get(chiave), 'giu');
+}
+const PREZZO = { INEXPENSIVE:'€', MODERATE:'€€', EXPENSIVE:'€€€', VERY_EXPENSIVE:'€€€€' };
+function infoGoogleHTML(d, parte = 'su'){
+  if(!d) return '';
+  if(d.attesa) return parte === 'su' ? `<p class="pc-carica">Cerco le informazioni su Google…</p>` : '';
+  if(d.niente) return '';
+  const stelle = d.voto ? `<span class="pc-voto"><b>${String(d.voto.toFixed(1)).replace('.', ',')}</b><span class="pc-stelle" style="--v:${d.voto / 5}">★★★★★</span>${d.n ? `<small>(${d.n.toLocaleString('it-IT')})</small>` : ''}</span>` : '';
+  const prezzo = PREZZO[d.prezzo] ? `<span>${PREZZO[d.prezzo]}</span>` : '';
+  const oggi = d.orari[d.oggi] ? d.orari[d.oggi].replace(/^[^:]+:\s*/, '') : '';
+  const stato = d.chiuso ? `<span class="pc-chiuso">Chiuso definitivamente</span>`
+    : d.aperto === true ? `<span class="pc-aperto">Aperto</span>` : d.aperto === false ? `<span class="pc-chiuso">Chiuso</span>` : '';
+  if(parte === 'su') return `${stelle || prezzo ? `<div class="pc-riga1">${stelle}${prezzo}</div>` : ''}
+    ${stato || oggi ? `<details class="pc-orari"><summary>${stato}${oggi ? `<span>${stato ? ' · ' : ''}Oggi ${esc(oggi)}</span>` : ''}${d.orari.length ? ic('chev') : ''}</summary>
+      ${d.orari.map((o, i) => `<p class="${i === d.oggi ? 'oggi' : ''}">${esc(o)}</p>`).join('')}</details>` : ''}`;
+  return `${d.foto.length ? `<div class="pc-foto">${d.foto.map(f => `<img src="${esc(f.u)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+    ${d.indirizzo ? `<p class="pc-info">${ic('pin')}<span>${esc(d.indirizzo)}</span></p>` : ''}
+    ${d.tel ? `<p class="pc-info">${ic('telefono')}<a href="tel:${esc(d.tel.replace(/\s/g, ''))}">${esc(d.tel)}</a></p>` : ''}
+    ${d.sito ? `<p class="pc-info">${ic('link')}<a href="${esc(d.sito)}" target="_blank" rel="noopener">${esc(d.sito.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '').slice(0, 40))}</a></p>` : ''}
+    <p class="pc-fonte">Dati di Google${d.foto.some(f => f.di) ? ' · foto di ' + esc([...new Set(d.foto.map(f => f.di).filter(Boolean))].slice(0, 2).join(', ')) : ''}</p>`;
+}
+function foglioScheda(){
+  const { k, id } = S.sheet, r = trova(k, id); if(!r) return testaFoglio('Eliminato');
+  const hotel = k === 'alloggi', c = hotel ? ['letto', 'Hotel'] : (CAT[r.cat] || CAT.altro), col = hotel ? GCOL.hotel : (GCOL[r.cat] || GCOL.altro);
+  const citta = tappa(r.tappa).citta || '', g = !hotel && r.giorno && trova('giorni', r.giorno);
+  const gv = !hotel && !g && vociConLuogo().get(r.id), gg = g || (gv && trova('giorni', gv));
+  const sotto = [c[1], citta].filter(Boolean).join(' · ');
+  const suMaps = r.pid ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.nome) + '&query_place_id=' + encodeURIComponent(r.pid)
+    : maps(r.q || (r.nome + ' ' + citta));
+  return `<div class="pc-testa"><span class="au-ic" style="background:${col}">${ic(c[0])}</span>
+      <div class="pc-t"><h2>${esc(r.nome)}</h2><p>${esc(sotto)}</p></div>
+      <button class="iconbtn" data-a="chiudi" aria-label="Chiudi">${ic('x')}</button></div>
+    <p class="pc-chi">${hotel ? (r.stato === 'prenotato' ? 'Hotel prenotato' : 'Hotel scelto') : chiAggiunse(r).replace(/^aggiunto/, 'Salvato').replace(/^proposto/, 'Proposto')}</p>
+    <div id="pc-google" data-k="${k}" data-id="${id}">${GKEY ? infoGoogleHTML(INFO_G.get(k + ':' + id), 'su') : ''}</div>
+    <div class="pc-azioni">
+      <a class="pc-b pieno" href="${esc(navLuogo(r))}" target="_blank" rel="noopener">${ic('naviga')}Indicazioni</a>
+      <button class="pc-b ${haCuore(r) ? 'on' : ''}" data-a="pref" data-k="${k}" data-id="${id}">${ic('cuore')}${haCuore(r) ? 'Preferito' : 'Salva'}</button>
+      ${hotel || gv ? '' : `<button class="pc-b" data-a="mettiIn" data-id="${id}">${ic('calpiu')}${g ? 'Sposta nel programma' : 'Metti nel programma'}</button>`}
+      <a class="pc-b" href="${esc(suMaps)}" target="_blank" rel="noopener">${ic('mappa')}Google Maps</a>
+      <button class="pc-b" data-a="dett" data-k="${k}" data-id="${id}">${ic('edit')}Altro</button>
+    </div>
+    ${gg ? `<p class="pc-prog">${ic('cal')}Nel programma: ${esc(giornoEtichetta(gg))}${g && r.ora ? ' · ' + esc(etichettaOra(r.ora)) : ''}</p>` : ''}
+    ${r.note ? `<p class="pc-nota">${esc(r.note)}</p>` : ''}
+    <div id="pc-google2">${GKEY ? infoGoogleHTML(INFO_G.get(k + ':' + id), 'giu') : ''}</div>
+    </div>`;
+}
 function vistaFoglio(){
   const sh = S.sheet;
   let dentro;
@@ -2241,6 +2375,7 @@ function vistaFoglio(){
   else if(sh.tipo === 'quando') dentro = foglioQuando();
   else if(sh.tipo === 'poi') dentro = foglioPoi();
   else if(sh.tipo === 'dett') dentro = foglioDettaglio();
+  else if(sh.tipo === 'scheda') dentro = foglioScheda();
   else if(sh.tipo === 'chiSei') dentro = `${testaFoglio('Chi sei?')}<p class="sottotitolo" style="margin-top:-6px">Serve solo a far vedere agli altri i tuoi preferiti. Lo chiedo una volta.</p>` +
     vis('viaggiatori').map(p => `<button class="btn full" style="margin-bottom:10px;font-size:1.1rem" data-a="sonoIo" data-id="${p.id}">${esc(p.nome)}</button>`).join('') +
     `<p class="nota-pie">I nomi si cambiano dalle impostazioni.</p>`;
@@ -2252,7 +2387,8 @@ function vistaFoglio(){
       <button class="btn primary full" data-a="salvaModulo">Salva</button>
       ${sh.id ? `<button class="btn danger full" style="margin-top:10px" data-a="eliminaModulo">Elimina</button>` : ''}`;
   }
-  return `<div class="velo" data-a="sfondo"><div class="foglio" role="dialog">${dentro}</div></div>`;
+  const leggero = sh.tipo === 'scheda' && S.tab === 'luoghi';
+  return `<div class="velo ${leggero ? 'leggero' : ''}" data-a="sfondo"><div class="foglio ${sh.tipo === 'scheda' ? 'scheda' : ''}" role="dialog">${dentro}</div></div>`;
 }
 
 /* dettaglio di un giorno */
@@ -2429,7 +2565,7 @@ const A = {
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
   giornoSel(d){ S.giornoSel = d.id; render(); },
   mappaGiorno(d){ S.tab = 'luoghi'; S.filtro = 'giorno'; S.giornoMappa = d.id; S.cassetto = false; S.sheet = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
-  filtroMappa(d){ S.filtro = d.v; if(d.v !== 'giorno') S.giornoMappa = null; S.citta = 'tutte'; render(); },
+  filtroMappa(d){ S.filtro = ['davedere', 'programma'].includes(d.v) ? 'tutti' : d.v; if(d.v !== 'giorno') S.giornoMappa = null; S.citta = 'tutte'; render(); },
   aggiungiGiorno(d){ chiudiCercaMappa(); S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'' }; SUGG = []; render(); },
   cercaLuogo(){ S.sheet = null; if(S.tab !== 'luoghi'){ S.tab = 'luoghi'; render(); } setTimeout(() => { const i = document.getElementById('mcerca-q'); if(i) i.focus(); }, 80); },
   chiudiCerca(){ chiudiCercaMappa(); },
@@ -2479,6 +2615,7 @@ const A = {
     if(dopo) A.pref(dopo); else render();
   },
   dett(d){ S.sheet = { tipo:'dett', k:d.k, id:d.id }; render(); },
+  scheda(d){ S.sheet = { tipo:'scheda', k:d.k, id:d.id }; render(); },
   altre(d){ S.altre[d.v] = true; render(); },
   filtro(d){ S[d.f] = d.v; render(); },
   citta(d){ S.citta = d.v; render(); },
@@ -2492,7 +2629,7 @@ const A = {
   vediLuogo(d){ chiudiCercaMappa();
     const k = d.k || 'luoghi', r = trova(k, d.id);
     if(r && conPos(r) && MOT){ MOT.vola(+r.lat, +r.lon, Math.max(MOT.zoom(), 15)); window.scrollTo({ top:0, behavior:'smooth' }); }
-    S.cassetto = false; S.sheet = { tipo:'dett', k, id:d.id }; render();
+    S.cassetto = false; S.sheet = { tipo:'scheda', k, id:d.id }; render();
   },
   pref(d){
     if(!io()){ S.sheet = { tipo:'chiSei', dopo:{ k:d.k, id:d.id }, prima:S.sheet }; render(); return; }
