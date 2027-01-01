@@ -120,9 +120,11 @@
   .orologi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
   .quadrante{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 12px;text-align:center}
   .q-nome{font-family:var(--mono);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px}
-  .q-nome::before{content:"";width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
-  .quadrante.it .q-nome::before{background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)}
-  .quadrante.jp .q-nome::before{background:radial-gradient(circle,#bc002d 0 42%,#fff 46%)}
+  /* bandiere ben visibili (richiesta dell'utente): Italia e Giappone disegnate, gli altri paesi con l'emoji della bandiera */
+  .q-band{flex:none;width:24px;height:24px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;line-height:1;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.18)}
+  .q-band:empty{font-size:0}
+  .quadrante.it .q-band{background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
+  .quadrante.jp .q-band{background:radial-gradient(circle,#bc002d 0 36%,#fff 38%)}
   .q-schermo{background:var(--bar);border-radius:10px;padding:14px 4px 12px;
     box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 #fff;display:flex;justify-content:center}
   .q-ora{white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,10.4vw,2.6rem);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;
@@ -366,7 +368,7 @@
   .assistenza>span:first-child{background:var(--teal);color:#fff}
   .assistenza small{color:var(--muted)}
   .quadrante{padding:12px 10px 12px}
-  .q-nome{font-family:var(--sans);font-size:.86rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:2px}
+  .q-nome{font-family:var(--sans);font-size:.95rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink);margin-bottom:4px}
   .q-schermo{background:transparent;box-shadow:none;padding:2px 0}
   .q-ora{color:var(--ink);font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,11vw,2.8rem)}
   .q-ora b{font-weight:400}
@@ -576,7 +578,7 @@
   .home .co-info{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (max-height:720px){
     .home .o-testa{padding:12px 16px} .home .o-grande{font-size:1.55rem} .home .o-logo{max-height:32px}
-    .home .q-ora{font-size:1.7rem} .home .q-nome{font-size:.8rem}
+    .home .q-ora{font-size:1.7rem} .home .q-nome{font-size:.9rem}
     .home .co-testa{padding:10px 12px} .home .co-ic{width:38px;height:38px}
     .home .quadrante{display:flex;align-items:center;justify-content:space-between;padding:6px 12px}
     .home .q-nome{margin:0} .home .q-schermo{padding:0} .home .q-ora{font-size:1.5rem}
@@ -912,7 +914,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"4rA6IV05HIj3iwqR7Vl4ag==","iv":"9qIC0LxkSs9TAHMS","ct":"UaXix6kvpqzQ8iYKa9utzWC+1X9sJvcvxsZHyvTdqtlBUquoEJtoYnRnEba3UbvAGPx3Bcb+RtmFAktRJ0mqjPSYKaD17+BcI95Ur/rar802qRN0sZMop9Ijh5jrtv6ftGNqhB4FF6DjbEVkihKvp2Yns/RrTdiTVMolZ6yjcqmFZm7vP5zbR1f83J/NrAaus1IcsNV16vQ4rXkPH61NC1qq34y99i9MdehkpxnSqceIOjUxM1DowH9HcrKBJiEtJ7EFUpGfqoyHQrtqWBcJAOy0ZkfwfR2LUaaEPak6ve4WD2r/FNYvHMsv8OXVAbYcdhJgj1Y/KRmpi9Lq5D62vb03TLmTVsj+Je7uO8/sqLiwHbFqpYTswfQNZkYlqCATcUDWD947KB5vuTkuxWvWv+eDskNC7GIBbHAW+EfiBWqPPcEQJKdJd4EgYC9eg2ncTYUwSUxwXK0GcMm8tjVEOoorb7Bmux8aYwLJ9+Dut5s1+bV/qmhOFxsvHhP9B+pxbHk="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"ScYgM3Dn8IB9f9ks+RmoeA==","iv":"xmPmI2imHkmzOoM5","ct":"xnkLC1coFtf/hMQ9+nMJtWnNe8GBwsjv04Wu2HZeK4RmpfX4T5Mmehz7PFTa+X7r+yUoiCYDoXQtmI3H4FO4fAxn6Kf1ZWNpKsq3v1+edpzeDtfzYUTIhyZOqn5HIfpM2DfOFu4DFc7d4gRyPtxmSSllxqgKHrPOQUQ/b/5LjL6XrFzRWMwSRiakSjfMNZnuVyrj2rgHv4lyrNfLWhPwc9VkFrlorz6N8aWhrc6+ZnxopE0oEKwnNz1cQ1JA9RmCeMTvJefrSNlfycO4Ytk2hVK0gW/iSST31iH97c+15NAGpiuLPQHKU3x+aFQosx+AcLvgGNPZXhXnTvpbAkH/n+VnpG6w4NujLo7aAxnns1Hk3C2kzS9i63y0fqd6Kq4WYlSD6foCIJbwC/fyHvC7nfZqbPV3EJo3UsiVQU2VDKe8+ipd9aNrdjQJZ4XCk6yzA39GsaBg/q32dEZBhB7+/EU9dtbpqgJQvvmxuw/3eEmrW6FKtCXoD4NuMx29Oi5UuCU="}</script>
 
 <script>
 'use strict';
@@ -923,7 +925,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.12.202701011736';
+const VERSIONE = '4.13.202701011738';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1565,7 +1567,8 @@ function oraIn(tz){
 const lancette = o => `--h:${(+o.h % 12) * 30 + +o.m / 2}deg;--m:${+o.m * 6}deg`;
 function orologiHTML(){
   return `<div class="orologi">${fusi().map(([k, nome, tz]) => { const o = oraIn(tz);
-    return `<div class="quadrante ${k}"><div class="q-nome">${nome}</div>
+    const cod = k.split(' ').pop(), emoji = /^[a-z]{2}$/.test(cod) && !['it', 'jp'].includes(cod) ? [...cod.toUpperCase()].map(c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('') : '';
+    return `<div class="quadrante ${k}"><div class="q-nome"><span class="q-band">${emoji}</span>${nome}</div>
       <div class="q-schermo"><span class="q-analogico" id="oa-${k.split(' ')[0]}" style="${lancette(o)}"><i class="q-lan h"></i><i class="q-lan m"></i></span><span class="q-ora"><b id="oh-${k.split(' ')[0]}">${o.h}</b><i class="q-punti">:</i><b id="om-${k.split(' ')[0]}">${o.m}</b></span></div>
       <div class="q-giorno" id="giorno-${k.split(' ')[0]}">${o.giorno}</div></div>`; }).join('')}</div>`;
 }
