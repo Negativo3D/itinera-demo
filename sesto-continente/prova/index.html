@@ -699,7 +699,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Ql9nMKIEKOCp3HcgFN3CJg==","iv":"uf2r5ZpUCJ0eW8KD","ct":"MtnBSEvmk+mfrDqLZWgn0t8lUKD/5jExe7Chxs2D3p51Fh0dgJgLrubIYm3xvLu2dDGDyIpyl+6Ea2h4/XhsHWQjttDLX9nurVwOW4VH5OWkvBvlA0TJ6z1RrC3oImdX85eorGHrkVdmvjxZBhcWV7M9YsoyCbSYbe19y2XdzERC9zFdjFXaE7m1PQ4MXmbW6BWRfyuvKRgF798S+BpjwkN4NGuXM9Aq+hGmnjqp2RdUEVDDvWjD3V/DFY3+8h25dXABdOV+nj7oqJyTfLn8kethXByx7HNpbT7r8tp1fNaL/BS1V6LMeJPgjoSaLmhsQZdKrXKvj2Ucx30IBYT4rxqSjpcsK67hYu07zcrtXhTU6PnDx6BxDVVOiF7yF01JQQiHeUGFpPS1aqPCNVL1SYWRnKSkcjFb58nSytapvtCJ+E2054kQleTRlDqeNvaNrbKJqkxQHYVyr1nNeryGkYBCK9n5sdQT5K7LrtYsniIxSbJ1oNpnJ2n0/CyV4UqPHlQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Ux25rRkyG/M4QQXMORhrBA==","iv":"L7d/VTFzqig02Oqb","ct":"uyy9wXlvWsm6eEZ14zs5p//8okiiWOiE/95T7rBGUWEvmFcmAGG3Y/2TcHkCqPuskpjQOXfBok1GW7PNLwdlFKQiNhQK/KD/W24r+El9RJEDgTkv/GR30UnikvWezL2PQzJgQftGhoNiQK9Wew9LWL1H+lCxlG6+2i3yVSFZDb1XAW7+Mcva0YKQgeXMpRKjUWZIsZouPGFMSUi/7TKN/3n4MZ5jq/YwnXOBnpK4UpNtPlW9qzY16QD1Cs6FuKdshXVYa2cLsaDYZ+bZDBfXuPrtROwUSFDsUBcPx8syS/ALFtegt23kM3tU3fD+4zOauQIdyaLl/hmGA/5qKffwkHkDwLGFkn5EQGYC1WM2XgkaV/Bc8ch0Or/JRflOV6kLAmTpYSj8w1DcUpSHgdv1U4bJ7iDV9tKhvqoH0rfE+EQbxTkF4r0BOnwTkAinemxZbvVm5iLBmHLflLhhjbESXUvwAEzZpn0pmdetebvKIwqLdWul7H4NsQHTbFQ6V1DqbvM="}</script>
 
 <script>
 'use strict';
@@ -710,7 +710,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010943';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010950';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1125,6 +1125,9 @@ const DEV_KEY = APP_ID + '-dispositivo';
 const DISPOSITIVO = (() => { let d = ''; try{ d = localStorage.getItem(DEV_KEY) || ''; if(!d){ d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(DEV_KEY, d); } }catch(e){ d = 'd-sessione'; } return d; })();
 function serveChiSei(){
   if(!AGENZIA.nome || !vis('viaggiatori').length) return false;
+  // su iPhone l'app aggiunta alla schermata Home ha una memoria diversa da Safari: il nome si sceglie lì, non nel browser,
+  // altrimenti risulterebbe già preso (da Safari) quando si apre l'app installata. Nel browser prima si propone l'installazione.
+  if(IOS && !INSTALLATA){ let no = false; try{ no = !!localStorage.getItem(NO_INSTALLA); }catch(e){} if(!no) return false; }
   if(cfg.io){
     const p = trova('viaggiatori', cfg.io);
     if(p && p.dispositivo === DISPOSITIVO) return false;
@@ -2166,7 +2169,7 @@ async function installaApp(){
   promptInstalla = null;
   if(r.outcome !== 'accepted') mostraInstalla(true);
 }
-function installaDopo(){ try{ localStorage.setItem(NO_INSTALLA, '1'); }catch(e){} document.getElementById('installa')?.remove(); }
+function installaDopo(){ try{ localStorage.setItem(NO_INSTALLA, '1'); }catch(e){} document.getElementById('installa')?.remove(); if(typeof render === 'function') render(); }
 async function copiaLinkInstalla(){ try{ await navigator.clipboard.writeText(linkInvito()); const b = document.querySelector('[data-a=copiaLinkInstalla]'); if(b) b.textContent = 'Link copiato: incollalo in Safari'; }catch(e){ prompt('Copia questo link e aprilo in Safari', linkInvito()); } }
 function avvisoVersione(v){
   let el = document.getElementById('nuova');
