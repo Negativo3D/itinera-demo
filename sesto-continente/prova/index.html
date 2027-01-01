@@ -430,9 +430,9 @@
   .sa-nuova{display:grid;gap:8px;margin-top:8px}
   .sa-nuova input{font-size:1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
   .app-utili{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:4px 4px 0;margin-bottom:14px}
-  .app-u{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:transparent;text-decoration:none;color:var(--ink);min-width:0}
+  .app-u{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:0;background:transparent;text-decoration:none;color:var(--ink);min-width:0}
   .app-u .au-ic{width:min(100%,60px);aspect-ratio:1;height:auto;border-radius:24%;margin:0;font-size:1.15rem;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
-  .app-u .au-ic img{padding:14%}
+  .app-u .au-ic img{padding:0;object-fit:cover;background:#fff;border-radius:inherit}
   .au-n{font-size:.78rem;line-height:1.15;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .app-u .app-piu{box-shadow:none;background:transparent;color:var(--teal);font-size:1.4rem}
   .farn-ic{background:#fff} .farn-ic svg{width:100%;height:100%;display:block}
@@ -740,7 +740,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"5ttZJWKLCQcoj5BGOWSDuA==","iv":"7GDzyzEZUexHQDC0","ct":"2uvAwtCHhwaX4szMpQBXZLxLd6RFQ+k5hDBhujxO/JDsgWYlZNtB+xsnsd021TtqNp1syS4MrZhonksjhWdOVG707+9c7E+cLrvHi3HWSwi/pCSStW2puSWf0qHneyIWUa6vIHyGicLeVDs8mV1f9zWrifvAL6aA5j35r9e7MdO6da+x7NAFddEf6/piyxFtDDOgfcis5fbW9KXF+ewK2p4ALZJQE1Gj9AIJT1vmBzipIaXDGV6AsRIqUvi5aAWyzEOUtxGeeuJRcVk75m+io0iDirBZmtHuK8Z1dTCggYzDX8kS1J5nv4eOpxS1oZKQmYdYFY+rudpDJAZh5Ia6mqSZnFW4wwrEYsi/Dsh2wACcT83Vv7f+fWelO9a0JHqbQTVC6kRp7NqElLXj348EidDHu7x9D5Xvp3LBGlcmxlAvOCTucmf1K5gzryGw5TVwAMDjHvmkmwiFcAOU/uxVz0crX0spMG0kvAuXxjGDUBndF29a0ERhojlWWBPx7o5kdTc="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"8rBolbeIKpZirqO5GTknIQ==","iv":"k6hITbXNndmQ62sv","ct":"DXkgvsOz7ocl1xPXiMKZdoo6+4tAzyTTQ46tV+nnUX//3afaPrYQH1alOKmRAktDA2aZYITfT+zHukemu9F7nYXqqNWhXWAZvCxYSBnppkGpnSGvMEKgTR2v9cc1OdrZgUuFT/0XQ1aotG9rbcdNifO25PJXjWjoFhhxfCY5DdcxXQYPpOJerYQIrd77tdabIFhprjKQgNXdEYBvpTREbtU7vc3HLs3EptVNy2vzoOYamYhz2RSBuCNQ/5buXzwg/52K6+4VDWw3LWUYpZQGr6XUxkzJq+Qs3mvqQivqpd0mSvVWE32G9TwvHrAzavub/4GM91bcSHSynlpvPiCDm/DFY32f2hqIkTZJWQtViwpFp1MAg1wuvGIhIAMv/cjWFVT6/Gau248jFVMv0w+PUgt4bpeZQCA03xDONwV88hfbHdGdR7SvaiGRiIh1Bkp0vm74rrSe+y2AayqaPZ75MTpDWnzKyeOtM0AO7qFtKqn8ARyVdhm2TlwQLZwcIgNO2J0="}</script>
 
 <script>
 'use strict';
@@ -751,7 +751,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.10.202701011024';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.10.202701011034';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1627,7 +1627,7 @@ const FARNESINA_IC = `<span class="au-ic farn-ic"><svg viewBox="0 0 100 100" ari
 function righeApp(){
   const lato = (Math.min(innerWidth, 520) - 32 - 20 - 36) / 4;           // lato di un'icona: margini della pagina e spazi
   const sopra = AGENZIA.nome ? 330 : 250;                                // barra in alto, agenzia, SOS e Farnesina, titolo, pillola
-  return Math.max(1, Math.min(4, Math.floor((innerHeight - sopra + 16) / (Math.min(lato, 60) + 38))));
+  return Math.max(1, Math.min(4, Math.floor((innerHeight - sopra + 16) / (Math.min(lato, 60) + 16))));
 }
 function contattiAg(){
   const a = AGENZIA, c = MARCHIO.consulente || {};
@@ -1656,8 +1656,8 @@ function vistaAgenzia(){
     </div>
     <div class="v-titolo sv-t">${ic('link')}Le tue app<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
     <div class="app-utili">
-      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}<span class="au-n">${esc(a.n)}</span></a>`).join('')}
-      <button class="app-u" data-a="appModifica" aria-label="Aggiungi un'app"><span class="au-ic app-piu">${app.length > n ? '+' + (app.length - n) : ic('piu')}</span><span class="au-n">${app.length > n ? 'Altre' : 'Aggiungi'}</span></button></div>`;
+      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}</a>`).join('')}
+      <button class="app-u" data-a="appModifica" aria-label="Aggiungi un'app"><span class="au-ic app-piu">${app.length > n ? '+' + (app.length - n) : ic('piu')}</span></button></div>`;
 }
 function foglioAg(){ return `${testaFoglio(AGENZIA.nome || 'La tua agenzia')}${agenziaCompatta()}`; }
 /* la tua agenzia in poco spazio: logo, nome e quattro pulsanti tondi */
