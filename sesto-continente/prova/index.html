@@ -466,6 +466,17 @@
   .wg-tric{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
   .wg-farn .farn-ic{width:56px;height:56px;border-radius:0;background:none;box-shadow:none}
   .wg-farn .wg-num b{font-size:1.15rem;color:#0b3d91} .wg-farn .wg-num small{color:var(--muted);opacity:1}
+  .ip-griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:16px;padding:0 6px}
+  .ip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;text-decoration:none;color:var(--ink);min-width:0}
+  .ip-ic{position:relative;width:min(100%,76px);aspect-ratio:1;border-radius:23%;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14);color:#fff;font-weight:700;font-size:1.3rem;margin:0;height:auto}
+  .ip-ic>img{width:100%;height:100%;object-fit:contain;padding:8%;box-sizing:border-box;background:#fff}
+  .ip .ip-ic.au-ic{width:min(100%,76px);height:auto;border-radius:23%;font-size:1.3rem}
+  .ip-ic.au-ic>img{position:absolute;inset:0;padding:0;object-fit:cover}
+  .ip-pieno{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:2rem}
+  .ip-sos{background:#e53935;font-size:1.25rem;font-weight:800;letter-spacing:.04em}
+  .ip .farn-ic{width:100%;height:100%;border-radius:0;box-shadow:none;background:#fff;padding:8%;box-sizing:border-box}
+  .ip-piu{background:transparent;box-shadow:none;border:2px dashed color-mix(in srgb,var(--teal) 45%,transparent);color:var(--teal)}
+  .ip small{font-size:.78rem;color:var(--ink);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .sv-ag{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--r);background:var(--surface)}
   .sv-ag-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;background:none;text-align:left;color:var(--ink)}
   .sv-ag-ic{flex:none;width:50px;height:50px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)} .sv-ag-ic img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
@@ -583,7 +594,7 @@
   .t-testo small{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap}
   .t-pagina{font-size:1.2rem;font-weight:500;color:var(--ink);white-space:nowrap} .t-pagina b{color:var(--teal);font-weight:600}
   .topbar .t-centro{flex:1 1 auto;max-width:none}
-  .t-io{flex:none;width:46px;height:46px;margin:0 4px 0 auto;display:grid;place-items:center;background:none;border:0;padding:0}
+  .t-io{flex:none;width:46px;height:46px;min-height:0;margin:0 4px 0 auto;display:grid;place-items:center;background:none;border:0;padding:0;line-height:1}
   .t-io .av{width:42px;height:42px;font-size:1.1rem;box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--teal) 55%,transparent)}
   .home{padding-top:4px}
   .btn.wa{background:#25d366;border-color:#25d366;color:#fff}
@@ -593,6 +604,22 @@
   .home .o-sotto{margin-top:2px}
   .copertina{margin-top:10px;border-radius:24px;padding:16px 18px;background:var(--teal);color:#fff;display:flex;flex-direction:column;line-height:1.15}
   .copertina small{font-size:.85rem;opacity:.85}
+  /* la Home occupa tutta la schermata: la copertina si allarga nello spazio libero (richiesta dell'utente) */
+  .home{display:flex;flex-direction:column;min-height:calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .home .copertina{flex:1 1 auto;min-height:210px;max-height:330px}
+  .home{justify-content:space-between}
+  .home .meteo-cambio .tessera{flex-wrap:wrap;align-content:flex-start}
+  .ts-giorni{flex:1 0 100%;display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--teal) 18%,transparent)}
+  .ts-giorni span{display:flex;flex-direction:column;align-items:center;gap:1px} .ts-giorni small{font-size:.7rem;color:var(--muted);text-transform:capitalize}
+  .ts-giorni svg{font-size:1rem;color:var(--teal)} .ts-giorni b{font-size:.82rem;font-weight:500}
+  .cop-tappe{flex:1;display:flex;align-items:center;gap:6px;margin:14px 0 2px;min-height:64px}
+  .cop-tappe span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+  .cop-tappe span b{font-size:.95rem;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cop-tappe span small{font-size:.75rem;opacity:.8}
+  .cop-tappe span::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;opacity:.85;margin-bottom:4px}
+  .cop-tappe span.ora::before{opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+  .cop-tappe i{flex:0 0 14px;height:2px;margin-top:-30px;background:rgba(255,255,255,.5)}
+  .home .meteo-cambio{margin-bottom:6px}
   .copertina>b{font-size:2.5rem;font-weight:500;letter-spacing:-.02em;margin-top:4px}
   .copertina>span{font-size:.92rem;opacity:.9;margin-top:2px;text-transform:none}
   .cop-volo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:12px 0 0;border-top:1px solid rgba(255,255,255,.35);background:none;color:#fff;width:100%}
@@ -753,9 +780,9 @@
   .m-mic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:none;color:#1f1f1f;font-size:1.25rem}
   .m-mic.ascolta{color:#fff;background:#d93025;animation:ascolta 1.2s ease-in-out infinite}
   @keyframes ascolta{50%{box-shadow:0 0 0 7px rgba(217,48,37,.18)}}
-  .m-io{flex:none;width:40px;height:40px;display:grid;place-items:center;background:none;padding:0}
+  .m-io{flex:none;width:40px;height:40px;min-height:0;display:grid;place-items:center;background:none;padding:0;border:0;line-height:1}
   .m-barra .m-io .av{width:34px!important;height:34px!important;min-height:0;border-radius:50%!important;padding:0}
-  .av{width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--teal);color:#fff;font-weight:600;font-size:.95rem}
+  .av{width:34px;height:34px;min-width:0;min-height:0;aspect-ratio:1/1;box-sizing:border-box;padding:0;line-height:1;text-align:center;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:none;background:var(--teal);color:#fff;font-weight:600;font-size:.95rem}
   .av img{width:100%;height:100%;object-fit:cover;display:block} .av svg{width:60%;height:60%}
   .av.grande{width:84px;height:84px;font-size:2rem} .av.mini{width:20px;height:20px;font-size:.62rem;box-shadow:0 0 0 1.5px #fff}
   #mappa-box.cerca .m-io{display:none}
@@ -960,7 +987,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"2Q84LKpKDH6lSrLN634rtg==","iv":"O7qoUT4TRuxFW+6V","ct":"A75SczGwpYmEnh6loC/CTIxAg9hoc0SYqHCAi7cEy8M2Rwk/u0dtU1apCISYDMmiHvEjQaL33q0JEXv4gNLtF/eifWHxL2lflTBdNn4dCLoH4SCAHsrv6azvOQpNS4JrQCM5Y0i0MPEpQF2BGdCX0lkt9yGGA+qR1j6ngWKvvx1FDhWoOL5AJ3Aup4LObYe/JmVA+qWDgpB6s9vE6PGARCjsbKOt5WB2J7NumZ3vkSDuPOZ6O8mYAvTZ09iNsJghilo5rXmu1XXQH2JjdtewuoV8AEoAjcQFwQ2+z1DXWXWNy3faI48DbP+CN5tvbRcVIfnQF7TnNggGY1xnGPmyQZa7FQ4rg6g3LvkiWwlfgT4/FREJ3Ug/llKZh3Re+3MjGyKuj7YlZ9rbJ8C8s9j7pPsXEiqGMNN1eRKwIklw3K1O0fLbeelWcrS9WLaUFGXJ1455eSIwut/ESbcrWy6woHIKVNkdbdPgP27SDiF6Oc8ROlWL1VhDi5YHXdjPWOVhnDM="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"NEh3FjcYEVNRnVSPmQZ/PQ==","iv":"rVzEjIh+AFjgwhNB","ct":"efFJM3YIWzt9CCej/AaIbYAljaqxDfrOciw8RxEqyCiQ5UR5u0+HroHNxC+5zJtwUxuuW+thP017LBc9ZUwM4ITN9pJUhnzCZXekqp/lSbDuPkVqPsNgo2rbtHxA501nRM9PWs/bpennf+9O5Vyg2vLWCSr1UtSHOBat46AAgZudAia5+pqZP4rm6myQplQsXOGMt/3YgHL2OSx8r87+tCv9m2wKynzjIwAYwuBE0Ex8kD4YRRO/4PPfwAJKMST7pow/mjsco+4zV/qnyptqNJQZiKYRW4KadMlWiirn9oSsxl3HrsLI/gtDyOruguE8TbcGS27OwJo8YMnTcyQmV1HMf4h0/EhNaE9YtTywhIYhXAoKonEetx62TPSlkjYi7lPLXwd59oUIqVIhh4+rBpHMjbkgFEEWcsEbdMbRgnlnq/YAY+652yrqGYbuIemwr0bv+KL18v1e3EnidsvFymK/MBYhsKY+QmhxFpclCLOyZMBdqUXIHhPDL2Qs1qqB8wQ="}</script>
 
 <script>
 'use strict';
@@ -971,7 +998,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.23.202701011914';
+const VERSIONE = '4.25.202701011922';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1735,6 +1762,7 @@ function vistaOggi(){
       <small>${esc(MARCHIO.app.nome || v.titolo || '')}</small>
       ${prima ? `<b>${nGiorni === 0 ? 'Si parte!' : nGiorni === 1 ? 'Domani' : nGiorni + ' giorni'}</b><span>${nGiorni > 1 ? 'alla partenza · ' : ''}${fmtD(v.partenza, { day:'numeric', month:'long' })}</span>`
         : `<b>Giorno ${giorniTra(v.partenza, oggi) + 1}</b><span>di ${totale}${notte ? ' · ' + esc(notte.citta) : ''} · ${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</span>`}
+      <div class="cop-tappe">${tappeNotte().map(x => `<span class="${notte && notte.id === x.id ? 'ora' : ''}"><b>${esc(x.citta)}</b><small>${fmtD(x.dal, { day:'numeric', month:'short' })}</small></span>`).join('<i></i>')}</div>
       ${prima && andata ? `<button class="cop-volo" data-a="dett" data-k="voli" data-id="${andata.id}"><span>${bandiera('it')}<b>${esc(iata(andata.origine))}</b>${esc(ora(andata.partenza))}</span>${ic('aereo')}<span>${bandiera(v.bandiera)}<b>${esc(iata((arr || andata).destinazione))}</b>${esc(ora((arr || andata).arrivo))}</span></button>` : ''}
     </div>`;
   return `    ${copertina}
@@ -1787,7 +1815,9 @@ function tesseraMeteo(t, prima){
   if(!ok) caricaMeteo(t);
   const d = m && m.tappa === t.id ? m : null, w = d && (METEO[d.codice] || ['', 'nuvola']);
   return `<div class="tessera"><span class="ts-ic">${ic(w ? w[1] : 'nuvola')}</span><div class="ts-t"><small>${prima ? 'Adesso a ' : 'Oggi a '}${esc(t.citta)}</small>
-    ${d ? `<b>${Math.round(d.temp)}°${d.max != null ? `<i class="ts-mm"> ${Math.round(d.min)}°/${Math.round(d.max)}°</i>` : ''}</b><span>${esc(w[0])}</span>` : '<b>—</b><span>Meteo in arrivo</span>'}</div></div>`;
+    ${d ? `<b>${Math.round(d.temp)}°${d.max != null ? `<i class="ts-mm"> ${Math.round(d.min)}°/${Math.round(d.max)}°</i>` : ''}</b><span>${esc(w[0])}</span>` : '<b>—</b><span>Meteo in arrivo</span>'}</div>
+    ${d && d.giorni && d.giorni.length > 1 ? `<div class="ts-giorni">${d.giorni.slice(1, 4).map(x => { const ww = METEO[x.codice] || ['', 'nuvola'];
+      return `<span><small>${new Date(x.g + 'T12:00:00').toLocaleDateString('it-IT', { weekday:'short' })}</small>${ic(ww[1])}<b>${Math.round(x.max)}°</b></span>`; }).join('')}</div>` : ''}</div>`;
 }
 /* versioni grandi per la Home quando c'è spazio: meteo con i prossimi giorni, cambio con il convertitore già pronto */
 function cartaMeteo(t, prima){
@@ -2297,25 +2327,27 @@ function vistaAgenzia(){
     ...mie.map(m => ({ n:m.n, u:m.u, c:'var(--teal)', l:m.n.slice(0, 2).toUpperCase() }))];
   const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = Math.min(MAX_APP, righeApp() * 4 - 1);
   const k = contattiAg();
-  // stile widget dell'iPhone (scelta dell'utente): l'agenzia in un widget largo nel suo colore, SOS e Farnesina in due widget quadrati
-  const ag = AGENZIA.nome ? `<div class="wg wg-ag">
-      <button class="wg-ag-t" data-a="foglioAg"><span class="wg-ag-ic"><img src="icona-192.png" alt=""></span>
-        <span class="wg-ag-n"><small>La tua agenzia</small><b>${esc(AGENZIA.nome)}</b>${k.c.nome ? `<span>${esc(k.c.nome)}${k.c.ruolo ? ' · ' + esc(k.c.ruolo) : ''}</span>` : ''}</span></button>
-      <div class="wg-ag-b">${k.tel ? `<a href="${esc(k.tel)}">${ic('telefono')}Chiama</a>` : ''}${k.wa ? `<a class="wa" href="${esc(k.wa)}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}</div>
-    </div>` : '';
-  return `${ag}
-    <div class="wg-due">
-      <button class="wg wg-sos" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}">
-        <span class="wg-testa"><i>SOS</i>Emergenze</span>
-        <span class="wg-num">${em.slice(0, 2).map(([x, num]) => `<span><b>${esc(num)}</b><small>${esc(x)}</small></span>`).join('')}</span></button>
-      <button class="wg wg-farn" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">
-        <span class="wg-tric"></span><span class="wg-testa">${FARNESINA_IC}</span>
-        <span class="wg-num"><span><small>Unità di Crisi</small><b>+39 06 36225</b></span></span></button>
-    </div>
-    <div class="v-titolo sv-t">${ic('link')}Le tue app<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
-    <div class="app-utili">
-      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}</a>`).join('')}
-      <button class="app-u" data-a="appModifica" aria-label="Aggiungi un'app"><span class="au-ic app-piu">${app.length > n ? '+' + (app.length - n) : ic('piu')}</span></button></div>`;
+  // come la schermata Home dell'iPhone (richiesta dell'utente): tutte icone della stessa misura, tre per riga, col nome piccolo sotto;
+  // prima agenzia, Chiama, WhatsApp, SOS e Farnesina, poi le app scelte e il +
+  const ico = (cont, nome, attr) => `${attr.startsWith('href') ? `<a class="ip" ${attr}>` : `<button class="ip" ${attr}>`}<span class="ip-ic">${cont}</span><small>${esc(nome)}</small>${attr.startsWith('href') ? '</a>' : '</button>'}`;
+  const fisse = [
+    AGENZIA.nome ? ico(`<img src="icona-192.png" alt="">`, 'Agenzia', 'data-a="foglioAg" aria-label="La tua agenzia: tutti i contatti"') : '',
+    k.tel ? ico(`<span class="ip-pieno" style="background:var(--teal)">${ic('telefono')}</span>`, 'Chiama', `href="${esc(k.tel)}" aria-label="Chiama l'agenzia"`) : '',
+    k.wa ? ico(`<span class="ip-pieno" style="background:#25d366">${ic('invia')}</span>`, 'WhatsApp', `href="${esc(k.wa)}" target="_blank" rel="noopener" aria-label="Scrivi all'agenzia su WhatsApp"`) : '',
+    ico(`<span class="ip-pieno ip-sos">SOS</span>`, 'Emergenze', `data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"`),
+    ico(FARNESINA_IC, 'Farnesina', 'data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all\'estero"')
+  ].filter(Boolean);
+  const posti = Math.max(0, righeIp() * 3 - fisse.length - 1);
+  return `<div class="ip-griglia">${fisse.join('')}
+      ${app.slice(0, posti).map(a => `<a class="ip" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}">${iconaApp(a.u, a.c, a.l, 'ip-ic au-ic')}<small>${esc(a.n)}</small></a>`).join('')}
+      <button class="ip" data-a="appModifica" aria-label="Scegli le tue app"><span class="ip-ic ip-piu">${app.length > posti ? '+' + (app.length - posti) : ic('piu')}</span><small>App</small></button></div>`;
+}
+// quante righe da tre stanno nella schermata senza scorrere
+function righeIp(){
+  const lato = Math.min((Math.min(innerWidth, 520) - 32) / 3, 130);
+  return Math.max(2, Math.floor((innerHeight - 190 - env0()) / (Math.min(lato, 76) + 42)));
+}
+function env0(){ return 0;
 }
 function foglioAg(){ return `${testaFoglio(AGENZIA.nome || 'La tua agenzia')}${agenziaCompatta()}`; }
 /* la tua agenzia in poco spazio: logo, nome e quattro pulsanti tondi */
@@ -2772,7 +2804,8 @@ const A = {
   aggiungiGiorno(d){ chiudiCercaMappa(); S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'' }; SUGG = []; render(); },
   cercaLuogo(){ S.sheet = null; if(S.tab !== 'luoghi'){ S.tab = 'luoghi'; render(); } setTimeout(() => { const i = document.getElementById('mcerca-q'); if(i) i.focus(); }, 80); },
   chiudiCerca(){ chiudiCercaMappa(); },
-  svuotaCerca(){ const i = document.getElementById('mcerca-q'); if(i){ i.value = ''; i.focus(); } if(S.cercaMappa) S.cercaMappa.q = ''; disegnaRisultati(); },
+  // la × svuota la ricerca e torna alla mappa (richiesta dell'utente)
+  svuotaCerca(){ chiudiCercaMappa(); },
   elenco(){ chiudiCercaMappa(); S.sheet = { tipo:'elenco' }; render(); },
   posizione(){ miaPosizione(); },
   quando(d){ S.sheet.quando = S.sheet.quando === d.v ? '' : d.v; aggiornaQuando(); },
