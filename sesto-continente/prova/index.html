@@ -405,12 +405,15 @@
   .ts-mm{font-style:normal;font-size:.8rem;color:var(--muted);font-weight:400}
   .cm,.cc{padding:12px 14px}
   .cm-ora,.cc-testa{display:flex;align-items:center;gap:12px}
-  .cm-t{font-size:1.6rem !important}
-  .cm-giorni{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-  .cm-giorni div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:#fff}
-  .cm-giorni small{font-size:.78rem;color:var(--muted);text-transform:capitalize}
-  .cm-giorni svg{font-size:1.3rem;color:var(--teal)}
-  .cm-giorni b{font-weight:500} .cm-giorni span{font-size:.8rem;color:var(--muted)}
+  /* meteo compatto (richiesta dell'utente): adesso a sinistra, i 3 giorni seguenti piccoli sulla stessa riga a destra */
+  .cm{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  .cm-ora{flex:1;min-width:0}
+  .cm-t{font-size:1.35rem !important}
+  .cm-giorni{flex:none;display:flex;gap:2px;margin:0}
+  .cm-giorni div{display:flex;flex-direction:column;align-items:center;gap:1px;width:40px;padding:0}
+  .cm-giorni small{font-size:.7rem;color:var(--muted);text-transform:capitalize}
+  .cm-giorni svg{font-size:1.05rem;color:var(--teal)}
+  .cm-giorni b{font-weight:500;font-size:.85rem} .cm-giorni span{display:none}
   .cc-conv{grid-template-columns:1fr auto 1fr !important;align-items:end;margin-top:10px}
   .cc-conv input{font-size:1.3rem;padding:8px 10px}
   .cc-freccia{width:44px;height:44px;margin-bottom:2px;border-radius:50%;background:var(--teal);color:#fff;font-size:1.3rem;display:grid;place-items:center;transition:transform .25s}
@@ -925,7 +928,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"cOlCQXOnam38uAB3/rXX5w==","iv":"W7typn20wCQH+oBw","ct":"nzWJmrdd6dXT0RMFYlKMIPSGvRWtjmGj0xWhm3pxwXFE6MPR/0cd8h8JqGYyS1zCPilIk74ftuqvFZuxLCiRk+rcTVOb8BAoAjM6fmPRnldIJdhJcXBLx2v9z9fLWhdaI49KRS8YDN/1rot5yVwNxlEwts/4sea5X+ggtA/ivd1a8SI10zJMQllWv5qKnOX5g1zFsOwWvgXBI2yB+Ds59GebehgUYy6NsFZ5CnxTQEPV7LEyoICSLfGnXMyLB1lvA/Su/YoJx+zesa/c+3FrAy3ukXbKDpjbNaPeBmqlEmCRmpc75atcp1eFtGXvUspTsSYsCWXJS1aoZiQTm8dLBsaxw2X6z7lsadO99IOPM8W6G3I6+R+y0dkwRmI6oT1Lo94z5O7g+uG3WK+dRazR9OlFqyYkZ/lRceucMBP97FNChXDOKukhechziSLhLQv/ZJ8LgJMZxieJBrYkCVpoYhhcAr4YPq421SkTM4Q1uodDaFHYev0JT2fAR7U/pgYFGpE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"DK6iOB4XHAID0f+iy0nprA==","iv":"ndc4FvwB7bEv0q8d","ct":"pOcvN5ubSzuL5xNBR5GoQOsv3IXOJsr3JVrQkuj1oQjkcnCTDzdEC2abeMhv4/HwNvYzxLG8TisYpsyDR17F8scJ5fJnV5fg9L2/+qDeqMGEtr/swJa13hFSj915nDxMT/gyzFgo4i1sxebGdVDhOEsTIBXJP3BTpd1ZfdYipaGJ6FPCzjd3ekJsux2NT2boyomyz6gmjUR4qW3a6h/NhUUuQ58jlAbN9MmKvG3Yd+VBHlL1WCKzQ4hweTMtNbzIMJGZcDFXiid4T9A69lKlXDmE3vpxE8sr8uxXeP8amaRbWeUTRHYIip83Hw1N7aVN8LSgCuxy+oNdnfImYDmIE/9AS0WiIL5SNZhZsC8ZxFSclNllEM13K+pkvUZdKF5uzEXgGHEXXNHfiMbY2m+FtGDTIYk68oZBS7L4zf9EXaIVRjI6+tLbpIPTL8g12aHCRxB8HfIiuX0bQzMNygmd+XHgsD/ZjuT22XVYOVT15B7s865opiUTM7fcGNzDcMS5VCE="}</script>
 
 <script>
 'use strict';
@@ -936,7 +939,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.19.202701011805';
+const VERSIONE = '4.20.202701011807';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
