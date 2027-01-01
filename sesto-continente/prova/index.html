@@ -444,6 +444,28 @@
   .au-n{font-size:.78rem;line-height:1.15;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .app-u .app-piu{box-shadow:none;background:transparent;color:var(--teal);font-size:1.4rem}
   .farn-ic{background:#fff} .farn-ic svg{width:100%;height:100%;display:block}
+  /* Servizi in stile widget dell'iPhone */
+  .wg{display:flex;flex-direction:column;border-radius:24px;padding:14px;text-align:left;color:var(--ink);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.07);text-decoration:none}
+  .wg-ag{margin-top:12px;background:var(--teal);color:#fff;gap:12px}
+  .wg-ag-t{display:flex;align-items:center;gap:12px;padding:0;background:none;color:inherit;text-align:left}
+  .wg-ag-ic{flex:none;width:52px;height:52px;border-radius:14px;background:#fff;overflow:hidden} .wg-ag-ic img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
+  .wg-ag-n{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+  .wg-ag-n small{font-size:.75rem;opacity:.85;text-transform:uppercase;letter-spacing:.04em} .wg-ag-n b{font-size:1.15rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .wg-ag-n span{font-size:.85rem;opacity:.9}
+  .wg-ag-b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+  .wg-ag-b a{display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--teal);font-weight:600;text-decoration:none;font-size:.95rem}
+  .wg-ag-b a.wa{background:#25d366;color:#fff}
+  .wg-due{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .wg-due .wg{aspect-ratio:1;justify-content:space-between;width:100%}
+  .wg-testa{display:flex;align-items:center;gap:8px;font-weight:600;font-size:1rem}
+  .wg-sos{background:#e53935;color:#fff}
+  .wg-sos .wg-testa i{font-style:normal;font-weight:800;font-size:.8rem;letter-spacing:.04em;background:#fff;color:#e53935;border-radius:8px;padding:4px 6px}
+  .wg-num{display:flex;flex-direction:column;gap:6px}
+  .wg-num>span{display:flex;flex-direction:column;line-height:1.1}
+  .wg-num b{font-size:1.6rem;font-weight:700;letter-spacing:-.01em} .wg-num small{font-size:.75rem;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wg-farn{position:relative;overflow:hidden;padding-top:20px}
+  .wg-tric{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
+  .wg-farn .farn-ic{width:56px;height:56px;border-radius:0;background:none;box-shadow:none}
+  .wg-farn .wg-num b{font-size:1.15rem;color:#0b3d91} .wg-farn .wg-num small{color:var(--muted);opacity:1}
   .sv-ag{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--r);background:var(--surface)}
   .sv-ag-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;background:none;text-align:left;color:var(--ink)}
   .sv-ag-ic{flex:none;width:50px;height:50px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)} .sv-ag-ic img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
@@ -845,7 +867,7 @@
       <div class="dc-spazio"><div class="dc-fetta" id="dc-f1"><div class="dc-fm"><div class="dc-fi"><img src="decollo-scia.png" alt=""></div></div></div><div class="dc-fetta" id="dc-f2"><div class="dc-fm"><div class="dc-fi"><img src="decollo-scia.png" alt=""></div></div></div><div class="dc-fetta" id="dc-f3"><div class="dc-fm"><div class="dc-fi"><img src="decollo-scia.png" alt=""></div></div></div><img class="dc-tutta" src="decollo-scia.png" alt=""><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
     <div class="dc-testo"><b>Prova</b><span>Il tuo viaggio</span></div>
   </div>
-  <svg width="0" height="0" style="position:absolute"><path id="dc-percorso" d="M 402.0 477.0 C 376.0 491.0, 342.0 501.0, 315.7 500.9 C 311.5 501.0, 298.7 502.0, 290.3 501.2 C 281.9 500.4, 273.3 498.5, 265.3 495.9 C 257.2 493.3, 249.2 489.7, 241.9 485.5 C 234.5 481.3, 227.5 475.5, 221.2 470.6 C 214.9 465.6, 209.4 460.3, 204.3 455.7 C 199.3 451.1, 194.9 446.8, 190.8 442.8 C 186.7 438.7, 183.1 434.9, 179.6 431.4 C 176.2 427.9, 173.1 424.7, 170.2 421.5 C 167.3 418.4, 164.6 415.4, 162.1 412.5 C 159.5 409.6, 157.2 406.8, 155.0 404.1 C 152.7 401.4, 150.6 398.8, 148.6 396.3 C 146.5 393.8, 144.6 391.3, 142.8 388.8 C 140.9 386.4, 139.1 384.1, 137.3 381.7 C 135.6 379.3, 133.9 377.0, 132.3 374.6 C 130.7 372.2, 129.1 369.9, 127.6 367.5 C 126.0 365.1, 124.4 362.8, 122.8 360.4 C 121.2 358.0, 119.7 355.6, 118.1 353.1 C 116.5 350.6, 114.9 348.1, 113.4 345.4 C 111.8 342.8, 110.2 340.1, 108.6 337.2 C 107.1 334.4, 105.5 331.5, 104.0 328.4 C 102.4 325.3, 100.9 322.1, 99.3 318.7 C 97.8 315.2, 96.2 311.7, 94.6 307.9 C 93.0 304.1, 91.5 300.1, 90.0 295.8 C 88.5 291.5, 86.9 287.0, 85.5 282.1 C 84.0 277.3, 82.7 272.1, 81.4 266.6 C 80.2 261.1, 79.0 255.2, 78.1 248.9 C 77.1 242.6, 76.3 236.0, 75.8 228.9 C 75.4 221.8, 75.1 214.3, 75.4 206.5 C 75.6 198.6, 76.1 190.2, 77.3 181.7 C 78.4 173.1, 80.1 164.2, 82.5 155.2 C 84.8 146.1, 87.8 136.7, 91.6 127.5 C 95.4 118.2, 99.8 108.7, 105.2 99.7 C 110.6 90.7, 116.8 81.7, 123.8 73.6 C 130.8 65.4, 138.7 57.5, 147.2 50.8 C 155.7 44.0, 165.1 37.9, 174.8 32.9 C 184.5 28.0, 195.0 23.9, 205.5 21.0 C 216.1 18.2, 227.1 16.4, 238.1 15.7 C 249.0 15.0, 260.2 15.4, 271.1 16.8 C 282.0 18.2, 292.9 20.7, 303.5 23.9 C 314.0 27.2, 324.4 31.4, 334.4 36.1 C 344.5 40.8, 354.2 46.3, 363.6 52.2 C 372.9 58.1, 382.1 64.2, 390.6 71.6 C 399.2 79.1, 410.9 92.8, 415.0 97.0"/></svg>
+  <svg width="0" height="0" style="position:absolute"><path id="dc-percorso" d="M 430.0 456.0 C 400.0 480.0, 345.0 501.0, 315.7 500.9 C 311.5 501.0, 298.7 502.0, 290.3 501.2 C 281.9 500.4, 273.3 498.5, 265.3 495.9 C 257.2 493.3, 249.2 489.7, 241.9 485.5 C 234.5 481.3, 227.5 475.5, 221.2 470.6 C 214.9 465.6, 209.4 460.3, 204.3 455.7 C 199.3 451.1, 194.9 446.8, 190.8 442.8 C 186.7 438.7, 183.1 434.9, 179.6 431.4 C 176.2 427.9, 173.1 424.7, 170.2 421.5 C 167.3 418.4, 164.6 415.4, 162.1 412.5 C 159.5 409.6, 157.2 406.8, 155.0 404.1 C 152.7 401.4, 150.6 398.8, 148.6 396.3 C 146.5 393.8, 144.6 391.3, 142.8 388.8 C 140.9 386.4, 139.1 384.1, 137.3 381.7 C 135.6 379.3, 133.9 377.0, 132.3 374.6 C 130.7 372.2, 129.1 369.9, 127.6 367.5 C 126.0 365.1, 124.4 362.8, 122.8 360.4 C 121.2 358.0, 119.7 355.6, 118.1 353.1 C 116.5 350.6, 114.9 348.1, 113.4 345.4 C 111.8 342.8, 110.2 340.1, 108.6 337.2 C 107.1 334.4, 105.5 331.5, 104.0 328.4 C 102.4 325.3, 100.9 322.1, 99.3 318.7 C 97.8 315.2, 96.2 311.7, 94.6 307.9 C 93.0 304.1, 91.5 300.1, 90.0 295.8 C 88.5 291.5, 86.9 287.0, 85.5 282.1 C 84.0 277.3, 82.7 272.1, 81.4 266.6 C 80.2 261.1, 79.0 255.2, 78.1 248.9 C 77.1 242.6, 76.3 236.0, 75.8 228.9 C 75.4 221.8, 75.1 214.3, 75.4 206.5 C 75.6 198.6, 76.1 190.2, 77.3 181.7 C 78.4 173.1, 80.1 164.2, 82.5 155.2 C 84.8 146.1, 87.8 136.7, 91.6 127.5 C 95.4 118.2, 99.8 108.7, 105.2 99.7 C 110.6 90.7, 116.8 81.7, 123.8 73.6 C 130.8 65.4, 138.7 57.5, 147.2 50.8 C 155.7 44.0, 165.1 37.9, 174.8 32.9 C 184.5 28.0, 195.0 23.9, 205.5 21.0 C 216.1 18.2, 227.1 16.4, 238.1 15.7 C 249.0 15.0, 260.2 15.4, 271.1 16.8 C 282.0 18.2, 292.9 20.7, 303.5 23.9 C 314.0 27.2, 324.4 31.4, 334.4 36.1 C 344.5 40.8, 354.2 46.3, 363.6 52.2 C 372.9 58.1, 382.1 64.2, 390.6 71.6 C 399.2 79.1, 410.9 92.8, 415.0 97.0"/></svg>
   <script>(() => {
     const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), via = document.getElementById('dc-percorso');
     if(!logo || !volo || !via) return;
@@ -928,7 +950,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"DK6iOB4XHAID0f+iy0nprA==","iv":"ndc4FvwB7bEv0q8d","ct":"pOcvN5ubSzuL5xNBR5GoQOsv3IXOJsr3JVrQkuj1oQjkcnCTDzdEC2abeMhv4/HwNvYzxLG8TisYpsyDR17F8scJ5fJnV5fg9L2/+qDeqMGEtr/swJa13hFSj915nDxMT/gyzFgo4i1sxebGdVDhOEsTIBXJP3BTpd1ZfdYipaGJ6FPCzjd3ekJsux2NT2boyomyz6gmjUR4qW3a6h/NhUUuQ58jlAbN9MmKvG3Yd+VBHlL1WCKzQ4hweTMtNbzIMJGZcDFXiid4T9A69lKlXDmE3vpxE8sr8uxXeP8amaRbWeUTRHYIip83Hw1N7aVN8LSgCuxy+oNdnfImYDmIE/9AS0WiIL5SNZhZsC8ZxFSclNllEM13K+pkvUZdKF5uzEXgGHEXXNHfiMbY2m+FtGDTIYk68oZBS7L4zf9EXaIVRjI6+tLbpIPTL8g12aHCRxB8HfIiuX0bQzMNygmd+XHgsD/ZjuT22XVYOVT15B7s865opiUTM7fcGNzDcMS5VCE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Le0kfMUKkIAOT+9IE9IITw==","iv":"xTr9oy/6WfVJwqx7","ct":"JMVhoOsOP/8GahECtC+lYO5B9qngdG+F2iCf7jci15Ev8XoMlvGVPGKNZ/Nqgrx0XPjbgF09xNtqbU+RhaKzdzCYrhRHbboLTW7b+5VgeTuc0zby8sZMWPfT71lXfpZrhbQd/zGxshbd/azhlUg97LWXZAipo6q0lIUddffKBQr1g3K6ZEAuOJ8uVIFR5aWp/jtH8OnOIZTp3Z9AoXTjfmTmYoBRyh+L/daLcKhd+uT8QQJEPmloiF7oopVI09EKjG96VkggkhTwsb8iXczaWydkSji5LT+330x9nxkscFSjKfrj2sXhooqdmtw09ZeEOKk1EeP9TWNSb3nCeFsN6kd7p7/a0Flc54WTzUonm+4xY3az89M3G2o6QxzrHv2DA21rIhs2pCkapTkdoNhRdAP2eeGaqFDwZJmvVymh1A0qd55Dnoc38lJj8bAYhVlnwyD66C0q3JrK47oe4X59PYbJKx/UmXdbus/bOtJlT0H6sK2bPD+0vtJiLU+Hm3tSY/o="}</script>
 
 <script>
 'use strict';
@@ -939,7 +961,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.20.202701011807';
+const VERSIONE = '4.21.202701011810';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2229,7 +2251,7 @@ const EMERGENZE = [[/giappon/i, [['Polizia', '110'], ['Ambulanza e pompieri', '1
 const FARNESINA_IC = `<span class="au-ic farn-ic"><svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;fill:none"><path d="M50 14l7.6 15.4 17 2.5-12.3 12 2.9 16.9L50 52.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#0b3d91"/><text x="50" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0b3d91" style="stroke:none;font-family:system-ui,sans-serif">Farnesina</text><rect x="0" y="88" width="33.4" height="12" fill="#009246"/><rect x="33.3" y="88" width="33.4" height="12" fill="#f4f5f0"/><rect x="66.6" y="88" width="33.4" height="12" fill="#ce2b37"/></svg></span>`;
 function righeApp(){
   const lato = (Math.min(innerWidth, 520) - 32 - 20 - 36) / 4;           // lato di un'icona: margini della pagina e spazi
-  const sopra = AGENZIA.nome ? 330 : 250;                                // barra in alto, agenzia, SOS e Farnesina, titolo, pillola
+  const sopra = AGENZIA.nome ? 470 : 330;                                // barra in alto, agenzia, SOS e Farnesina, titolo, pillola
   return Math.max(1, Math.min(4, Math.floor((innerHeight - sopra + 16) / (Math.min(lato, 60) + 16))));
 }
 function contattiAg(){
@@ -2246,16 +2268,20 @@ function vistaAgenzia(){
     ...mie.map(m => ({ n:m.n, u:m.u, c:'var(--teal)', l:m.n.slice(0, 2).toUpperCase() }))];
   const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = Math.min(MAX_APP, righeApp() * 4 - 1);
   const k = contattiAg();
-  const ag = AGENZIA.nome ? `<div class="sv-ag">
-      <button class="sv-ag-t" data-a="foglioAg"><span class="sv-ag-ic"><img src="icona-192.png" alt=""></span>
-        <span class="sv-ag-n"><b>${esc(AGENZIA.nome)}</b><small>${k.c.nome ? 'Il tuo consulente: ' + esc(k.c.nome) : 'La tua agenzia'}</small></span></button>
-      ${k.tel ? `<a class="sv-tondo" href="${esc(k.tel)}" aria-label="Chiama">${ic('telefono')}</a>` : ''}
-      ${k.wa ? `<a class="sv-tondo wa" href="${esc(k.wa)}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('invia')}</a>` : ''}
+  // stile widget dell'iPhone (scelta dell'utente): l'agenzia in un widget largo nel suo colore, SOS e Farnesina in due widget quadrati
+  const ag = AGENZIA.nome ? `<div class="wg wg-ag">
+      <button class="wg-ag-t" data-a="foglioAg"><span class="wg-ag-ic"><img src="icona-192.png" alt=""></span>
+        <span class="wg-ag-n"><small>La tua agenzia</small><b>${esc(AGENZIA.nome)}</b>${k.c.nome ? `<span>${esc(k.c.nome)}${k.c.ruolo ? ' · ' + esc(k.c.ruolo) : ''}</span>` : ''}</span></button>
+      <div class="wg-ag-b">${k.tel ? `<a href="${esc(k.tel)}">${ic('telefono')}Chiama</a>` : ''}${k.wa ? `<a class="wa" href="${esc(k.wa)}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}</div>
     </div>` : '';
   return `${ag}
-    <div class="sv-due">
-      <button class="sv-b" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"><span class="au-ic sos-ic">SOS</span><b>Emergenze</b></button>
-      <button class="sv-b" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">${FARNESINA_IC}<b>Farnesina</b></button>
+    <div class="wg-due">
+      <button class="wg wg-sos" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}">
+        <span class="wg-testa"><i>SOS</i>Emergenze</span>
+        <span class="wg-num">${em.slice(0, 2).map(([x, num]) => `<span><b>${esc(num)}</b><small>${esc(x)}</small></span>`).join('')}</span></button>
+      <button class="wg wg-farn" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">
+        <span class="wg-tric"></span><span class="wg-testa">${FARNESINA_IC}</span>
+        <span class="wg-num"><span><small>Unità di Crisi</small><b>+39 06 36225</b></span></span></button>
     </div>
     <div class="v-titolo sv-t">${ic('link')}Le tue app<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
     <div class="app-utili">
