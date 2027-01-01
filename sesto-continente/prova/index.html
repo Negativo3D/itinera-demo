@@ -387,6 +387,18 @@
   .ag-emergenza{border-radius:16px}
   #nuova button{border-radius:999px}
   .segno-in{font-weight:500}
+  .meteo-cambio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .tessera{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:18px;background:var(--surface);text-align:left}
+  .ts-ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--teal);font-size:1.3rem}
+  .ts-t{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+  .ts-t small{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ts-t b{font-size:1.15rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ts-t span{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ts-mm{font-style:normal;font-size:.8rem;color:var(--muted);font-weight:400}
+  .conv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .conv label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
+  .conv input{font-size:1.5rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+  .cv-rapidi{display:grid;gap:8px}
   .segmenti{position:sticky;top:calc(67px + env(safe-area-inset-top));z-index:5;display:flex;gap:4px;padding:4px;margin:12px 0 14px;border-radius:999px;background:var(--surface-2)}
   .segmenti button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;font-weight:500;color:var(--muted)}
   .segmenti button svg{font-size:1.25rem}
@@ -573,7 +585,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"fLsJg44wHtI/GBYsfhF+uw==","iv":"ATQ0akbzaAl4nWDa","ct":"UNQVv0ZCfgJ1Ipl69EpDufrVgZgrqklY1aV4exF9r8rsOI/YUd9XVb4EaRtwN0rTefF4b+2xamRjGkuDJrJxo7NcM5i5cVNyvysAF+5l/j7rOnVZ0EeCzHhEMTyjCBZJfmOt4yEg2y95xUEgp0vWsJ3S0BLgT9mYKLOJxGCfmagWzsmRz+XuE/UGB5OMw8Su8EB+j+Q+4BcIy/9CPjgbKyl/l1KPBruK8bexGWZD3p00mlRt7OTBKXZadFoSo/aDIBbqb9dwAKJV03KlWaKBPSOQZszpDz8/gApjrmqtXFlBb1qJWLyW0XUfxCdx9Js0+ZjIk4JsN1DXgVW86AQrrNN+CeYPomtjuMfTV1hyVrcTaVFaA8Ntk/NkMKz/UDrsIYGpOxh1fw0vGprWs/FI+JQew2/wVjIzteSLXFBzSrEQ97vbRn71e25dRPT8k0xzUOG9JLz8517wAdt8OD/5w/klsYCvHy/v1oEscaOoh3/4juRsZ7LY9ob47wW9AEMMkB8="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"tepQ1goSFXo0O3epOmIX2Q==","iv":"Z0G4JhClZkDnZAUT","ct":"aL9KUNNNIvTWRrRjMAQ2hlRH1pqhCIGxpAGELE7/WyVnlnE+5k3/y3ZhlULpVH3fAEPAOh55WiFNP3r4ObHzf6FQYzB0hJcUwXblPFZKwyxPZTzICfw65MNPsQFLeEFZKDYf/M4wZwbe7DUOmZzVsTWXawNDMqUJ7wLXwKV9QWBRt/2Pieh1KmfvTx0spU7+9y18NgzswByzrfHpT1ZG7fInpVQEesisy+k+JRJCToyDb6f+tTV/tuHDaHquZiNhyvc7UsrEXOe/Gu18hmkpNO6UDsLY2nAIy5KGb0R2xSVRR4T9WWCItsuTBuijo6Y4hb5kwWnXuQvHuZC7ZFxiLyOgGB5r8MLLFwajYzscsH3gZmWKbKqPG31dDVd16gEa1hHYLt4sbFWhoRs7qgesyDlwL8Pw9lL48Xu5VDUhgZfhPtsj0eENIEdpYM8Z7Wo6gfVf6uo+EZ9OhEbe9Xe2jv6Sl6p0rIjuRAWItQm8ew0bmDhoLXym+ZUzJuUL6EUhAlE="}</script>
 
 <script>
 'use strict';
@@ -584,7 +596,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010123';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010127';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -777,6 +789,9 @@ function linkInvito(){
 /* =========================== VISTE =========================== */
 /* Icone a linea, stesso tratto delle app O&M. */
 const ICO = {
+  sole:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  pioggia:'<path d="M7 15a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 15.8"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>',
+  neve:'<path d="M7 14a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 8 3.5 3.5 0 0 1 18 14.8"/><path d="M9 18h.01M13 18h.01M17 18h.01M11 21h.01M15 21h.01"/>',
   casa:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
   cal:'<rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2v4M16 2v4"/>',
   pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -1077,11 +1092,75 @@ function vistaOggi(){
     ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--teal)']] : [])
   ];
   return `    ${!dopo ? orologiHTML() : ''}
+    ${!dopo ? `<div class="meteo-cambio">${tesseraMeteo(prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]), prima)}${tesseraCambio()}</div>` : ''}
     ${voloAndata}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
     `;
 }
+/* ---------- meteo (Open-Meteo, gratuito e senza chiave) e cambio (open.er-api.com): in Home, con copia in memoria ---------- */
+const METEO_KEY = APP_ID + '-meteo', CAMBIO_KEY = APP_ID + '-cambio';
+const METEO = { 0:['Sereno','sole'], 1:['Poco nuvoloso','sole'], 2:['Parz. nuvoloso','nuvola'], 3:['Nuvoloso','nuvola'], 45:['Nebbia','nuvola'], 48:['Nebbia','nuvola'],
+  51:['Pioviggine','pioggia'], 53:['Pioviggine','pioggia'], 55:['Pioviggine','pioggia'], 61:['Pioggia','pioggia'], 63:['Pioggia','pioggia'], 65:['Pioggia forte','pioggia'],
+  66:['Pioggia gelata','pioggia'], 67:['Pioggia gelata','pioggia'], 71:['Neve','neve'], 73:['Neve','neve'], 75:['Neve forte','neve'], 77:['Neve','neve'],
+  80:['Rovesci','pioggia'], 81:['Rovesci','pioggia'], 82:['Rovesci forti','pioggia'], 85:['Neve','neve'], 86:['Neve','neve'], 95:['Temporale','pioggia'], 96:['Temporale','pioggia'], 99:['Temporale','pioggia'] };
+const VALUTE = [[/giappon/i,'JPY','¥'], [/island/i,'ISK','kr'], [/stati uniti|usa|america/i,'USD','$'], [/regno unito|inghilterra|scozia|londra/i,'GBP','£'], [/svizzer/i,'CHF','CHF'],
+  [/thailand/i,'THB','฿'], [/cina/i,'CNY','¥'], [/corea/i,'KRW','₩'], [/canad/i,'CAD','$'], [/australi/i,'AUD','$'], [/nuova zelanda/i,'NZD','$'], [/messico/i,'MXN','$'],
+  [/brasil/i,'BRL','R$'], [/argentin/i,'ARS','$'], [/egitto/i,'EGP','E£'], [/marocco/i,'MAD','DH'], [/turchia/i,'TRY','₺'], [/emirati|dubai/i,'AED','AED'],
+  [/india/i,'INR','₹'], [/indonesia|bali/i,'IDR','Rp'], [/vietnam/i,'VND','₫'], [/singapore/i,'SGD','$'], [/norveg/i,'NOK','kr'], [/svezia/i,'SEK','kr'],
+  [/danimarc/i,'DKK','kr'], [/sudafrica/i,'ZAR','R'], [/maldive/i,'MVR','Rf'], [/mauritius/i,'MUR','₨'], [/kenya/i,'KES','KSh'], [/tanzania|zanzibar/i,'TZS','TSh'],
+  [/per[uù]/i,'PEN','S/'], [/cuba/i,'CUP','$'], [/polonia/i,'PLN','zł'], [/repubblica ceca|praga/i,'CZK','Kč'], [/ungheria|budapest/i,'HUF','Ft'], [/giordania/i,'JOD','JD'], [/israele/i,'ILS','₪']];
+function valutaViaggio(){ const v = D.viaggio || {}; if(v.valuta) return [v.valuta, v.simboloValuta || v.valuta]; const m = VALUTE.find(([r]) => r.test(v.paese || '')); return m ? [m[1], m[2]] : null; }
+function tesseraMeteo(t, prima){
+  if(!t || t.lat == null) return '';
+  const m = leggiJSON(METEO_KEY), ok = m && m.tappa === t.id && Date.now() - m.ora < 30 * 60e3;
+  if(!ok) caricaMeteo(t);
+  const d = m && m.tappa === t.id ? m : null, w = d && (METEO[d.codice] || ['', 'nuvola']);
+  return `<div class="tessera"><span class="ts-ic">${ic(w ? w[1] : 'nuvola')}</span><div class="ts-t"><small>${prima ? 'Adesso a ' : 'Oggi a '}${esc(t.citta)}</small>
+    ${d ? `<b>${Math.round(d.temp)}°${d.max != null ? `<i class="ts-mm"> ${Math.round(d.min)}°/${Math.round(d.max)}°</i>` : ''}</b><span>${esc(w[0])}</span>` : '<b>—</b><span>Meteo in arrivo</span>'}</div></div>`;
+}
+let meteoInCorso = false;
+async function caricaMeteo(t){
+  if(meteoInCorso || !navigator.onLine) return; meteoInCorso = true;
+  try{
+    const r = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`)).json();
+    localStorage.setItem(METEO_KEY, JSON.stringify({ tappa:t.id, ora:Date.now(), temp:r.current.temperature_2m, codice:r.current.weather_code, max:r.daily?.temperature_2m_max?.[0], min:r.daily?.temperature_2m_min?.[0] }));
+    if(S.tab === 'oggi' && !S.sheet) render();
+  }catch(e){} finally{ meteoInCorso = false; }
+}
+function tesseraCambio(){
+  const val = valutaViaggio(); if(!val) return '';
+  const c = leggiJSON(CAMBIO_KEY), ok = c && c.valuta === val[0] && Date.now() - c.ora < 12 * 3600e3;
+  if(!ok) caricaCambio(val[0]);
+  const x = c && c.valuta === val[0] ? c.tasso : null;
+  return `<button class="tessera" data-a="cambio"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small>
+    ${x ? `<b>1 € = ${fmtCambio(x)} ${esc(val[1])}</b><span>Convertitore</span>` : `<b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span>`}</div></button>`;
+}
+const fmtCambio = x => x >= 100 ? Math.round(x).toLocaleString('it-IT') : x.toLocaleString('it-IT', { maximumFractionDigits: x >= 10 ? 1 : 3 });
+let cambioInCorso = false;
+async function caricaCambio(cod){
+  if(cambioInCorso || !navigator.onLine) return; cambioInCorso = true;
+  try{
+    const r = await (await fetch('https://open.er-api.com/v6/latest/EUR')).json();
+    if(r.rates && r.rates[cod]){ localStorage.setItem(CAMBIO_KEY, JSON.stringify({ valuta:cod, tasso:r.rates[cod], ora:Date.now() })); if(S.tab === 'oggi' && !S.sheet) render(); }
+  }catch(e){} finally{ cambioInCorso = false; }
+}
+function foglioCambio(){
+  const val = valutaViaggio(), c = leggiJSON(CAMBIO_KEY), x = c && c.tasso;
+  if(!val || !x) return testaFoglio('Cambio') + '<p class="sottotitolo">Il cambio arriva appena c\u2019è connessione.</p>';
+  return `${testaFoglio('Cambio')}
+    <p class="sottotitolo" style="margin-top:-6px">1 € = ${fmtCambio(x)} ${esc(val[1])} · aggiornato ${new Date(c.ora).toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}</p>
+    <div class="blocco conv"><label>Euro<input id="cv-eur" type="number" inputmode="decimal" value="10"></label>
+      <label>${esc(val[0])}<input id="cv-val" type="number" inputmode="decimal" value="${Math.round(10 * x)}"></label></div>
+    <div class="cv-rapidi">${[1000, 5000, 10000].map(n => `<button class="btn" data-a="cvRapido" data-v="${n}">${n.toLocaleString('it-IT')} ${esc(val[1])} = ${(n / x).toLocaleString('it-IT', { maximumFractionDigits: 2 })} €</button>`).join('')}</div>`;
+}
+document.addEventListener('input', e => {
+  if(e.target.id !== 'cv-eur' && e.target.id !== 'cv-val') return;
+  const c = leggiJSON(CAMBIO_KEY); if(!c) return;
+  const v = parseFloat(String(e.target.value).replace(',', '.')) || 0;
+  if(e.target.id === 'cv-eur') document.getElementById('cv-val').value = Math.round(v * c.tasso * 100) / 100;
+  else document.getElementById('cv-eur').value = Math.round(v / c.tasso * 100) / 100;
+});
 /* in Home la barra in alto mostra il logo dell'agenzia e un badge: quanti giorni mancano, o a che giorno del viaggio siamo */
 function testataHome(){
   const v = D.viaggio || {}, oggi = oggiISO(), totale = giorniTra(v.partenza, v.ritorno) + 1, notte = tappaDellaNotte(oggi);
@@ -1347,6 +1426,7 @@ function vistaFoglio(){
   if(sh.tipo === 'impostazioni') dentro = foglioImpostazioni();
   else if(sh.tipo === 'giorno') dentro = foglioGiorno();
   else if(sh.tipo === 'giornoVista') dentro = foglioGiornoVista();
+  else if(sh.tipo === 'cambio') dentro = foglioCambio();
   else if(sh.tipo === 'dett') dentro = foglioDettaglio();
   else if(sh.tipo === 'chiSei') dentro = `${testaFoglio('Chi sei?')}<p class="sottotitolo" style="margin-top:-6px">Serve solo a far vedere agli altri i tuoi preferiti. Lo chiedo una volta.</p>` +
     vis('viaggiatori').map(p => `<button class="btn full" style="margin-bottom:10px;font-size:1.1rem" data-a="sonoIo" data-id="${p.id}">${esc(p.nome)}</button>`).join('') +
@@ -1522,6 +1602,8 @@ const A = {
     catch(e){ S.attesa = false; S.erroreBlocco = 'Codice non corretto.'; render(); }
   },
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
+  cambio(){ S.sheet = { tipo:'cambio' }; render(); },
+  cvRapido(d){ const e = document.getElementById('cv-val'); if(e){ e.value = d.v; e.dispatchEvent(new Event('input', { bubbles:true })); } },
   sonoIo(d){
     cfg.io = d.id; salvaCfg();
     const dopo = S.sheet && S.sheet.dopo, prima = S.sheet && S.sheet.prima;
