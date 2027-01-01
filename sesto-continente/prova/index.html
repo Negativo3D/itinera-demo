@@ -634,7 +634,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"iHaHvfbcfa720m7jVWmQPw==","iv":"Q3BHezY71iPaFsIG","ct":"qRrjMBeDZgnYr5xKl4SxJiOnDEjGCAHyvdzd/WFckMWNu1/6flPjPDHDMCHKaSzbSmB3XHy7n33Byk3NUJKWRvx4r1fxLS+FxuOhJCMHzcfRAt+MqPFp4IcIBMIa9UJfAC3XclaAn4wI14VDNLrfa2tC9iYAYYpCNCiJ7TQEpRCJna2nmexMkgWhQdiLRV6qsUJvZlrKgu57o7cE+McL3g/53xnHFQqKj7Fuic4I6AHjq5irk/JePCU3X3vYO5l2KFh/FC4YPP9guRd21EYeZ1PNKdEG8/SpuB8LnwmQbqFYCw9ALuYgXUx8v3i4VePEPjZD9F1v1gsw5EUaF7AbHPrfQB/QNYr1A1Ab/j/4PWbwVQiTHvJLqQ4TO7cr89IBM6LeasFy8KwYjiDA0amFdLSIUUWNutxtZrb3GwheWJwuZAL5RIzcmp7FXsZbGkmoiX1n6GFHrOGLrTZSShDW1o/7qcdlJXBG3ACuCjz6G5EKFF08aun87ir/kYfatGIhwe0="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"VXOlh6gtvejDSMUNUi5w5g==","iv":"jiHa3eNGVkMZeCEP","ct":"6o/NqQ9ssGOneQj0ObTcFAoPhexspznFwR2N0RsoT/1KOsO3v5dkwRZtWVyaRSST3SzpJxUZMx5YZq9XWXuGyGhNl3isnPuHWy69PIHFth9t5vedOBd0SzGnAHLJ87FHe3a4Qma0LAzLaWQULLV6vC6+zs823KYasRx64BmLDqWJh6WcfuCHlJ9qiwHzFVWFF4mDzSXC0tfgLSDLJLUXTAWXGdNC4Me6RKQTgkX23cOcVr/mPVOI49dj6PPaCp2z8EAMmUS5QSTvcOPJ0VlmJ5elLK2Fp3jzsPJd6t+r7Xnmw/RWSNFynF9/m7tahn7afEZ2g6Af+QFozfEGoi+yPW+DhuhjRqF/2L25NeXGqOwzk5179FhfixKkPx3WlM5p4YJNKsseOboJ/MtCqjz9RKLVzyTH/FR+k8VhhC5eHpO8eWBl2/iSpaOmSn+7LbViFHIXrRcJMyy6OOlFBZF8bbFbsIRTauIoNTLG4+MiV8/mYCS2jcj+t0BHnJpC17/UQN0="}</script>
 
 <script>
 'use strict';
@@ -645,7 +645,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010137';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010139';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1150,6 +1150,13 @@ function vistaOggi(){
 }
 /* ---------- meteo (Open-Meteo, gratuito e senza chiave) e cambio (open.er-api.com): in Home, con copia in memoria ---------- */
 const METEO_KEY = APP_ID + '-meteo', CAMBIO_KEY = APP_ID + '-cambio';
+// quale moneta mettere per prima nel convertitore: la scelta resta sul telefono
+try{ S.cvInv = localStorage.getItem(CAMBIO_KEY + '-ordine') === 'valuta'; }catch(e){}
+// un tocco sulla casella seleziona tutto l'importo, così si scrive subito quello nuovo
+document.addEventListener('focusin', e => {
+  if(e.target.id !== 'cv-eur' && e.target.id !== 'cv-val') return;
+  const el = e.target; el.select(); setTimeout(() => { try{ el.setSelectionRange(0, el.value.length); }catch(x){ el.select(); } }, 0);
+});
 const METEO = { 0:['Sereno','sole'], 1:['Poco nuvoloso','sole'], 2:['Parz. nuvoloso','nuvola'], 3:['Nuvoloso','nuvola'], 45:['Nebbia','nuvola'], 48:['Nebbia','nuvola'],
   51:['Pioviggine','pioggia'], 53:['Pioviggine','pioggia'], 55:['Pioviggine','pioggia'], 61:['Pioggia','pioggia'], 63:['Pioggia','pioggia'], 65:['Pioggia forte','pioggia'],
   66:['Pioggia gelata','pioggia'], 67:['Pioggia gelata','pioggia'], 71:['Neve','neve'], 73:['Neve','neve'], 75:['Neve forte','neve'], 77:['Neve','neve'],
@@ -1189,7 +1196,7 @@ function cartaCambio(){
   if(!x) return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div></div>`;
   const eur = S.cv ? S.cv.eur : 10, v = S.cv ? S.cv.val : Math.round(10 * x * 100) / 100;
   return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>1 € = ${fmtCambio(x)} ${esc(val[1])}</b></div></div>
-    ${(() => { const e = `<label>€<input id="cv-eur" type="number" inputmode="decimal" value="${eur}"></label>`, y = `<label>${esc(val[1])}<input id="cv-val" type="number" inputmode="decimal" value="${v}"></label>`;
+    ${(() => { const e = `<label>€<input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" value="${eur}"></label>`, y = `<label>${esc(val[1])}<input id="cv-val" type="text" inputmode="decimal" autocomplete="off" value="${v}"></label>`;
       return `<div class="conv cc-conv">${S.cvInv ? y : e}<button class="cc-freccia" data-a="cvInverti" aria-label="Inverti">⇄</button>${S.cvInv ? e : y}</div>`; })()}</div>`;
 }
 let meteoInCorso = false;
@@ -1210,7 +1217,7 @@ function tesseraCambio(){
   if(!x) return `<div class="tessera"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div>`;
   const eur = S.cv ? S.cv.eur : 10;
   return `<div class="tessera cc-mini"><div class="ts-t"><small>Cambio · 1 € = ${fmtCambio(x)} ${esc(val[1])}</small>
-    <label class="cc-riga"><input id="cv-eur" type="number" inputmode="decimal" value="${eur}"><span>€ =</span></label><b id="cv-ris">${fmtCambio((parseFloat(eur) || 0) * x)} ${esc(val[1])}</b></div></div>`;
+    <label class="cc-riga"><input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" value="${eur}"><span>€ =</span></label><b id="cv-ris">${fmtCambio((parseFloat(eur) || 0) * x)} ${esc(val[1])}</b></div></div>`;
 }
 const fmtCambio = x => x >= 100 ? Math.round(x).toLocaleString('it-IT') : x.toLocaleString('it-IT', { maximumFractionDigits: x >= 10 ? 1 : 3 });
 let cambioInCorso = false;
@@ -1226,8 +1233,8 @@ function foglioCambio(){
   if(!val || !x) return testaFoglio('Cambio') + '<p class="sottotitolo">Il cambio arriva appena c\u2019è connessione.</p>';
   return `${testaFoglio('Cambio')}
     <p class="sottotitolo" style="margin-top:-6px">1 € = ${fmtCambio(x)} ${esc(val[1])} · aggiornato ${new Date(c.ora).toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' })}</p>
-    <div class="blocco conv"><label>Euro<input id="cv-eur" type="number" inputmode="decimal" value="10"></label>
-      <label>${esc(val[0])}<input id="cv-val" type="number" inputmode="decimal" value="${Math.round(10 * x)}"></label></div>
+    <div class="blocco conv"><label>Euro<input id="cv-eur" type="text" inputmode="decimal" autocomplete="off" value="10"></label>
+      <label>${esc(val[0])}<input id="cv-val" type="text" inputmode="decimal" autocomplete="off" value="${Math.round(10 * x)}"></label></div>
     <div class="cv-rapidi">${[1000, 5000, 10000].map(n => `<button class="btn" data-a="cvRapido" data-v="${n}">${n.toLocaleString('it-IT')} ${esc(val[1])} = ${(n / x).toLocaleString('it-IT', { maximumFractionDigits: 2 })} €</button>`).join('')}</div>`;
 }
 document.addEventListener('input', e => {
@@ -1682,7 +1689,7 @@ const A = {
   },
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
   cambio(){ S.sheet = { tipo:'cambio' }; render(); },
-  cvInverti(){ S.cvInv = !S.cvInv; render(); requestAnimationFrame(() => document.querySelector('.cc-conv input')?.focus()); },
+  cvInverti(){ S.cvInv = !S.cvInv; try{ localStorage.setItem(CAMBIO_KEY + '-ordine', S.cvInv ? 'valuta' : 'euro'); }catch(e){} render(); requestAnimationFrame(() => document.querySelector('.cc-conv input')?.focus()); },
   cvRapido(d){ const e = document.getElementById('cv-val'); if(e){ e.value = d.v; e.dispatchEvent(new Event('input', { bubbles:true })); } },
   sonoIo(d){
     cfg.io = d.id; salvaCfg();
@@ -1812,11 +1819,13 @@ function salvaCampoAttivo(){
 }
 /* trascinare su o giù la testa del pannello dei luoghi lo apre o lo chiude */
 let tiroY = null;
-/* scorrere col dito a destra o a sinistra passa alla scheda accanto, nell'ordine della pillola (non sulla mappa, nei fogli o nei campi) */
+/* scorrere col dito a destra o a sinistra passa alla scheda accanto, nell'ordine della pillola (sulla Mappa solo da pillola, barra in alto e pannello dei luoghi) */
 let dito = null;
 document.addEventListener('touchstart', e => {
   const t = e.target;
-  dito = !S.sheet && S.tab !== 'luoghi' && !document.getElementById('alba') && !t.closest('input, textarea, select, .chips, .foglio, .velo, .tabbar, #installa, #nuova')
+  // sulla pillola e sulla barra in alto funziona sempre; sulla Mappa anche sul pannello dei luoghi, ma non sulla mappa stessa
+  const sicuro = t.closest('.tabbar, .topbar') || (S.tab === 'luoghi' && t.closest('.cassetto'));
+  dito = !S.sheet && (S.tab !== 'luoghi' || sicuro) && !document.getElementById('alba') && !t.closest('input, textarea, select, .chips, .foglio, .velo, #installa, #nuova, .leaflet-container')
     ? { x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() } : null;
 }, { passive:true });
 document.addEventListener('touchend', e => {
