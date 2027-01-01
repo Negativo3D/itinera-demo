@@ -151,10 +151,10 @@
   .tappe span{font-size:.78rem;color:var(--muted);white-space:nowrap}
 
   /* righe grandi (elenco) */
-  #nuova{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:18px;
-    padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-  #nuova span{flex:1;line-height:1.3} #nuova small{color:#b9c6d6}
-  #nuova button{background:var(--teal);color:#fff;font-weight:700;border-radius:12px;padding:0 18px;min-height:46px}
+  #nuova{position:fixed;left:0;right:0;top:calc(84px + env(safe-area-inset-top));z-index:60;display:flex;justify-content:center;pointer-events:none;animation:appare .25s ease}
+  #nuova button{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  body:has(#mappa-box:not([hidden])) #nuova{top:calc(186px + env(safe-area-inset-top))}
+  #nuova button svg{font-size:1rem;opacity:.85} #nuova button b{background:var(--teal);color:#fff;font-weight:600;border-radius:999px;padding:5px 12px}
   .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
   .vv-testa{display:flex;align-items:center;gap:14px;padding:14px 16px 10px}
   .vv-testa .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
@@ -390,7 +390,6 @@
   .c-titolo button.t{font-weight:500}
   .ag-nome{font-weight:500}
   .ag-emergenza{border-radius:16px}
-  #nuova button{border-radius:999px}
   .segno-in{font-weight:500}
   .meteo-cambio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .tessera{display:flex;align-items:center;gap:10px;min-width:0;padding:10px 12px;border-radius:18px;background:var(--surface);text-align:left}
@@ -875,7 +874,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"kgVq2sVL1S/c/8yoxn/EIA==","iv":"iQ5EHqrNMtEapqzb","ct":"gs+JJYALeGoVpwI0QVKwkSnPt8psF48GIlzKW/94xPd5UZRx9ahwtiB01mPzoY4tOcgHZzTtENzdUNCNwUSvqrmP314ALX+4ps1b/eYLDyhfaqKdArQ4zzaOIyR5lS8WoszXSUM7Z7Za8GrijmrONQm1PRj4b/y/jGhpcLixvWXwK8kJGDGai9Q93m+uesA2VTU5mCMJ2lqMTtdOr5CijXIPOiKhqFSmjofzJ4kKOD5+d9SNe4wNa1XluDpkI9b5ZMcZrH7aLCaXOAT5aE1qQCKerQv3Bg5HLUNVcpy58IXq3cEttg4sotjdOLqBnyMcnJTvHcfd+rrjnAV6q8j/FuuqrKY40VQo4WA2I/Jc8D62hjIglAmycWiUltkuoO9MYhjZMtyeeT6K9EoH2Jy63t+iW/SnOb9DqlZYb/jv6YyC/D8hnU3+V9ydqFsRoZL8acGcXna9FELDns5IUU19vq3j06jJlDiiiCOQobNOEJrGRMszssPgyVpvecyXX/Qb4Wg="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"YHtLLLwpcksFFRlR7g8O5A==","iv":"+fB1JlRRuEKyFTet","ct":"XnVcWW4Jke/4OS0RLvl73vj4TDFM10GzxYEPQTs+1a5AEkOQ58KfLkukVbk2MZ323nPsyOmpfa3dkupaqSKw5+9MbWghKeBs570V2JkZ5HGdjui/EIqk6i8CyaDviNLLXJEqATCO4h81Up+PmOoYabSKUczwIimhlVwkvlqSOzwLZXiJEBx2rNagQVCZgSVAfZDPe8c8DpTgRrPQOgcWJCZph3r2zJL7n+XGTiLgZuFYK3cPau/JJ43lMhjbsLfRntykHFktcbBRytr7lPAeddgnptIQSqD4yWkQndd71Hi1+Vk36whdMYwD4fUB9ySkJ5jS23OhYPQ5Ss9bRb6fwbRoSq0wzUV1bWyLvvJpWB1vTOED6YDGIslLN5VNjqYbRcYVYMiRP1ju5wqrYTPMOXfC65gdR40Sm1qiumuxWf5cGami7CDPTqvX1GlEA80s5BMaIY2++U3ivO8Ia6uQbDMcovppdtlrhhimi9enhDaAwqfHoB9leC4hUsSa+OZaNKg="}</script>
 
 <script>
 'use strict';
@@ -886,7 +885,9 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.2.202701011411';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '4.3.202701011430';
+const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
+  return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -2520,7 +2521,7 @@ function foglioImpostazioni(){
     <p class="nota-pie">Per aggiungere un compagno di viaggio o cambiare telefono chiedi a ${esc(AGENZIA.nome)}.</p>
     <button class="btn danger full" style="margin-top:22px" data-a="esci">Esci da questo telefono</button>
     <p class="nota-pie">Toglie il viaggio da questo telefono. Per riaprirlo serve di nuovo il link o il QR dell'agenzia.</p>
-    <p class="nota-pie" style="text-align:center;margin-top:26px">Versione ${VERSIONE} · powered by Itinera</p>`;
+    <p class="nota-pie" style="text-align:center;margin-top:26px">Versione ${VERSIONE_BREVE} · powered by Itinera</p>`;
   const P = vis('viaggiatori');
   const statoTesto = !syncAttiva() ? 'Non attiva: le modifiche restano solo su questo telefono.' :
     S.sync.stato === 'errore' ? 'Problema: ' + S.sync.errore : S.sync.ora ? 'Attiva. Ultimo aggiornamento alle ' + new Date(S.sync.ora).toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' }) + '.' : 'Attiva.';
@@ -2544,7 +2545,7 @@ function foglioImpostazioni(){
     <div class="sec">Altro</div>
     <div class="due"><button class="btn" data-a="esporta">${ic('giu')}Salva copia</button><button class="btn" data-a="importa">${ic('su')}Carica copia</button></div>
     <button class="btn danger full" style="margin-top:12px" data-a="esci">Esci da questo telefono</button>
-    <p class="nota-pie">Versione ${VERSIONE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
+    <p class="nota-pie">Versione ${VERSIONE_BREVE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
 }
 
 
@@ -2842,13 +2843,13 @@ async function copiaLinkInstalla(){ try{ await navigator.clipboard.writeText(lin
 function avvisoVersione(v){
   let el = document.getElementById('nuova');
   if(!el){ el = document.createElement('div'); el.id = 'nuova'; document.body.appendChild(el); }
-  el.innerHTML = `<span>È disponibile la versione <b>${esc(v)}</b><br><small>Ora hai la ${esc(VERSIONE)}</small></span><button data-a="aggiornaApp">Aggiorna</button>`;
+  el.innerHTML = `<button data-a="aggiornaApp">${ic('sync')}<span>Nuova versione</span><b>Aggiorna</b></button>`;
 }
 async function aggiornaApp(){
-  const el = document.getElementById('nuova'); if(el) el.querySelector('button').textContent = 'Un attimo…';
+  const el = document.getElementById('nuova'); if(el) el.querySelector('b').textContent = 'Un attimo…';
   try{
     if('serviceWorker' in navigator){ const r = await navigator.serviceWorker.getRegistration(); if(r) await r.update(); }
-    if(window.caches) for(const k of await caches.keys()) if(k.startsWith(APP_ID + '-')) await caches.delete(k);
+    if(window.caches) for(const k of await caches.keys()) if(k.startsWith(APP_ID + '-') && k !== APP_ID + '-icone') await caches.delete(k);
   }catch(e){}
   location.replace(location.pathname + '?v=' + Date.now() + location.hash);
 }
