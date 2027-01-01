@@ -656,6 +656,7 @@
   .pg-in>svg{color:var(--teal)} .pg-in span{flex:1;min-width:0} .pg-in b{font-weight:500}
   /* fogli: aggiungi al giorno, cerca, metti nel programma */
   .chips.quando{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px;overflow:visible}
+  .chips.dove{display:flex;gap:8px;margin:6px 0 0} .chips.dove button{display:inline-flex;align-items:center;gap:5px}
   .ora-l{display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);height:38px}
   .ora-l.on{border-color:var(--teal);color:var(--ink)} .ora-l input{border:0;background:none;font:inherit;color:inherit;width:6.2em;padding:0}
   .cerca-in{display:flex;align-items:center;gap:10px;margin-top:14px;padding:0 14px;height:50px;border-radius:999px;background:var(--surface);color:var(--muted)}
@@ -796,7 +797,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"/bDH2Aa0pabSJK00rZu5Fg==","iv":"0EMBJ+ry5+Ji5KZU","ct":"FzJPIAG+Q5sb3vASkl33XkEsnfF1123IEhZvcQD7b1oRCbEAamC3qDh7qXjr5bOjNHWhjcH7axWngcw+c2jGK/mOhiGO0pXOUYRq3FsK5N5FvTqzVN8V3WzdKUfrZt3noVzYvJtFIma8RcKYwfiJsTtBn7GdMkZVr15iXfizLCgrpX5pF8ptprdtvdGyuH7WZIdW3LyU73cfB3jX8ww2MbFZHOLsxLKcUyME4CY2+z5oV7Gg7mB2IqnOKBwLqQYjXOnCb3uXcw7QRCjMFfHy0dB9EDV2zBLUEoBkZ4M2Hq+5jJLX/HrRIZFe/ih0lfE4o6c1nH3jSue4oOoYxr2OCU91MY+zDkAY4hHrSxlzxS/stvoviqxcfVqmdbMvGr0kJqoIIBMHRbg/FgxZHIDkv4+jEqYu4Upu2bl9f0qoijPPpDBTbsIxfJOd/LWKD5g3tezS0kHGDNcbQdSWMTtzy4Ifz1YQvFkl8vedF3gBJo89VxV/WiFUCqfFKui67d4k0cQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"nEeMXnOKybm7UMiF0vL1fw==","iv":"J0qE/redKxbFaWk9","ct":"Ja3YCAKDqvr9lABWwCjqKUcvvDZencLHDJGqPImzikjN47m50WSXWKu9MXSRaoXHYoIN1tRyzZb0hsaGHZdZLp8TwHSSByAM10BUHxgCsRdshMcLmyLVmF73BZoDjAo51n0rGQQZlfSNbbL8jiPPZcjNQzHrDBLgJyPvYv2fqPYs11mLT8Bozp1inFcDiyKzG1Lfid0/LzuOTdAPEjAtPsgu9q0E00DlEbNLw7eIZlbE6MInx8OrggRWwKZivs+H2HTGbdbA6iKrMEaXq08YCLyiC1wxRDflkgx2eJzggr9+3/Ga5MEuAe0HKoKAKUXIaOBw/tXCSTJy/w5JHKWmpixtE8Eueq4dr/NmwXV2xFTRwsvN5q8Dhs+Jaf1n+wKb1uWhdKP64jlfHZ16E4g9ILixAtF9j4PAb1CNhWwAB6JgnP4bYawnswFwp/i+r0w1OGAWE25/myWzWNzejyaYfn46HbjKY7HSdLEbbqvPEauMcXbRVoTRb7+q+FtZ930/4bI="}</script>
 
 <script>
 'use strict';
@@ -807,7 +808,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.0.202701011123';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '4.0.202701011353';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1673,6 +1674,7 @@ function foglioAggiungi(){
   return `${testaFoglio('Aggiungi al giorno')}
     <p class="sottotitolo" style="margin-top:-6px">${esc(giornoEtichetta(g))} · ${esc(tappa(g.tappa).citta)}</p>
     <div class="etichetta">Quando (facoltativo)</div>${quandoChips()}
+    ${doveChips()}
     <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca un luogo (es. Fushimi Inari)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
     <div id="cerca-google"></div><div id="cerca-liberi">${listaLiberi()}</div>
     <div class="etichetta" style="margin-top:16px">Oppure una nota o un'attività</div>
@@ -1680,6 +1682,7 @@ function foglioAggiungi(){
 }
 function foglioCerca(){
   return `${testaFoglio('Aggiungi un luogo')}
+    ${doveChips()}
     <label class="cerca-in">${ic('cerca')}<input id="cerca-q" placeholder="${GKEY ? 'Cerca per nome (es. Kinkaku-ji)' : 'Cerca tra i vostri luoghi'}" value="${esc(S.sheet.q || '')}" autocomplete="off" enterkeyhint="search"></label>
     <div id="cerca-google"></div><div id="cerca-liberi">${(S.sheet.q || '').trim() ? listaLiberi() : ''}</div>
     <button class="btn full" style="margin-top:16px" data-a="nuovoPunto">${ic('pin')}Oppure tocca un punto sulla mappa</button>
@@ -1738,11 +1741,27 @@ function cercaDigitata(){
   const box = document.getElementById('cerca-liberi'); if(box) box.innerHTML = (S.sheet.tipo === 'cerca' && !el.value.trim()) ? '' : listaLiberi();
   clearTimeout(gTimer); gTimer = setTimeout(() => suggerimentiGoogle(el.value.trim()), 280);
 }
+/* dove cercare: la città scelta nella riga "Dove" (S.sheet.dove), oppure la zona visibile della mappa ('qui') */
+const tappaConPos = id => { const t = trova('tappe', id); return t && t.lat !== '' && t.lat != null && isFinite(t.lat) ? t : null; };
+function mappaVicina(){ return MOTORE === 'google' && MAPPA && MAPPA.getCenter && (MAPPA.getZoom() || 0) >= 11; }
+function doveIniziale(g){
+  if(g) return g.tappa;
+  if(mappaVicina()) return 'qui';
+  const oggi = vis('giorni').find(x => x.data === oggiISO()); if(oggi) return oggi.tappa;
+  if(MOTORE === 'google' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return tappaVicina(c.lat(), c.lng()); }
+  return (tappeNotte()[0] || {}).id || '';
+}
+function doveChips(){
+  const d = S.sheet.dove, T = tappeNotte().filter(t => tappaConPos(t.id));
+  if(!GKEY || !T.length) return '';
+  return `<div class="etichetta" style="margin-top:12px">Dove</div><div class="chips dove">${mappaVicina() ? `<button class="${d === 'qui' ? 'on' : ''}" data-a="dove" data-v="qui">${ic('pin')}Qui sulla mappa</button>` : ''}${T.map(t => `<button class="${d === t.id ? 'on' : ''}" data-a="dove" data-v="${t.id}">${esc(t.citta)}</button>`).join('')}</div>`;
+}
 function centroRicerca(){
-  if(MOTORE === 'google' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return [c.lat(), c.lng()]; }
-  const g = S.sheet && S.sheet.g && trova('giorni', S.sheet.g), t = g ? trova('tappe', g.tappa) : null;
-  if(t && isFinite(t.lat) && t.lat !== '') return [+t.lat, +t.lon];
-  const c = (D.viaggio || {}).centro; return c ? c[0] : null;
+  const d = S.sheet && S.sheet.dove;
+  if(d === 'qui' && MAPPA && MAPPA.getCenter){ const c = MAPPA.getCenter(); return [c.lat(), c.lng(), 8000]; }
+  const t = tappaConPos(d);
+  if(t) return [+t.lat, +t.lon, 25000];
+  const c = (D.viaggio || {}).centro; return c ? [c[0][0], c[0][1], 50000] : null;
 }
 async function librerieGoogle(){
   if(!GKEY || !navigator.onLine) return null;
@@ -1757,7 +1776,8 @@ async function suggerimentiGoogle(q){
   try{
     GSESS = GSESS || new lib.AutocompleteSessionToken();
     const opz = { input:q, sessionToken:GSESS, language:'it' }, c = centroRicerca();
-    if(c) opz.locationBias = { center:{ lat:c[0], lng:c[1] }, radius:30000 };
+    if(c) opz.locationBias = { center:{ lat:c[0], lng:c[1] }, radius:c[2] };
+    opz.origin = c ? { lat:c[0], lng:c[1] } : undefined; if(!opz.origin) delete opz.origin;
     const { suggestions } = await lib.AutocompleteSuggestion.fetchAutocompleteSuggestions(opz);
     const el = document.getElementById('cerca-q'); if(!el || el.value.trim() !== q) return;
     SUGG = (suggestions || []).map(s => s.placePrediction).filter(Boolean).slice(0, 6);
@@ -2347,8 +2367,8 @@ const A = {
   giornoSel(d){ S.giornoSel = d.id; render(); },
   mappaGiorno(d){ S.tab = 'luoghi'; S.filtro = 'giorno'; S.giornoMappa = d.id; S.cassetto = false; S.sheet = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   filtroMappa(d){ S.filtro = d.v; if(d.v !== 'giorno') S.giornoMappa = null; S.citta = 'tutte'; render(); },
-  aggiungiGiorno(d){ S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'' }; SUGG = []; render(); },
-  cercaLuogo(){ S.sheet = { tipo:'cerca', q:'' }; SUGG = []; render(); setTimeout(() => { const el = document.getElementById('cerca-q'); if(el) el.focus(); }, 60); },
+  aggiungiGiorno(d){ S.sheet = { tipo:'aggiungi', g:d.id, quando:'', q:'', dove:doveIniziale(trova('giorni', d.id)) }; SUGG = []; render(); },
+  cercaLuogo(){ S.sheet = { tipo:'cerca', q:'', dove:doveIniziale() }; SUGG = []; render(); setTimeout(() => { const el = document.getElementById('cerca-q'); if(el) el.focus(); }, 60); },
   quando(d){ S.sheet.quando = S.sheet.quando === d.v ? '' : d.v; aggiornaQuando(); },
   metti(d){ const sh = S.sheet, r = { ...trova('luoghi', d.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
     salva('luoghi', r); S.giornoSel = sh.g; S.sheet = null; render(); },
@@ -2356,6 +2376,8 @@ const A = {
     const g = JSON.parse(JSON.stringify(trova('giorni', S.sheet.g))), v = { ora:S.sheet.quando || '', t:t.trim() }; if(io()) v.da = io();
     g.voci = [...(g.voci || []), v]; salva('giorni', g); S.giornoSel = g.id; S.sheet = null; render(); },
   daGoogle(d){ daGoogle(+d.i); },
+  dove(d){ S.sheet.dove = d.v; document.querySelectorAll('.chips.dove button').forEach(b => b.classList.toggle('on', b.dataset.v === d.v));
+    GSESS = null; const q = (document.getElementById('cerca-q') || {}).value || ''; if(q.trim()) suggerimentiGoogle(q.trim()); },
   mettiIn(d){ const r = trova('luoghi', d.id); S.sheet = { tipo:'quando', id:d.id, g:r.giorno || primoGiornoDi(r), quando:r.giorno ? r.ora || '' : '' }; render(); },
   quandoG(d){ S.sheet.g = d.id; render(); },
   confermaQuando(){ const sh = S.sheet, r = { ...trova('luoghi', sh.id), giorno:sh.g }; if(sh.quando) r.ora = sh.quando; else delete r.ora;
