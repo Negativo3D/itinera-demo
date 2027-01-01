@@ -429,15 +429,24 @@
   .sa-riga.on .sa-spunta{background:var(--teal);border-color:var(--teal);color:#fff}
   .sa-nuova{display:grid;gap:8px;margin-top:8px}
   .sa-nuova input{font-size:1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-  .app-utili{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 10px;margin-bottom:14px}
-  .app-fisse{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px;margin-top:12px;border-radius:calc(var(--r) + 4px);background:var(--surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--teal) 30%,transparent)}
-  .app-u .farn-ic{background:#fff} .app-u .farn-ic svg{width:100%;height:100%;display:block}
-  .app-u.ag-u .au-ic{background:#fff} .app-u.ag-u .au-ic img{padding:6%;object-fit:contain}
-  .foglio .ag-c{margin-top:0}
-  .app-u{aspect-ratio:1;display:block;padding:0;border-radius:22%;background:transparent;overflow:hidden;position:relative;text-decoration:none}
-  .app-u .au-ic{width:100%;height:100%;border-radius:22%;margin:0;font-size:1.3rem;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .app-u .au-ic img{padding:12%}
-  .app-u .sos-ic{width:100%;height:100%;border-radius:22%;background:var(--c-red);color:#fff;font-weight:800;font-size:1.8rem;letter-spacing:.04em}
+  .app-utili{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;padding:4px 4px 0;margin-bottom:14px}
+  .app-u{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:transparent;text-decoration:none;color:var(--ink);min-width:0}
+  .app-u .au-ic{width:min(100%,60px);aspect-ratio:1;height:auto;border-radius:24%;margin:0;font-size:1.15rem;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+  .app-u .au-ic img{padding:14%}
+  .au-n{font-size:.78rem;line-height:1.15;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .app-u .app-piu{box-shadow:none;background:transparent;color:var(--teal);font-size:1.4rem}
+  .farn-ic{background:#fff} .farn-ic svg{width:100%;height:100%;display:block}
+  .sv-ag{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:var(--r);background:var(--surface)}
+  .sv-ag-t{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;background:none;text-align:left;color:var(--ink)}
+  .sv-ag-ic{flex:none;width:50px;height:50px;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)} .sv-ag-ic img{width:100%;height:100%;object-fit:contain;padding:4px;box-sizing:border-box}
+  .sv-ag-n{min-width:0;display:flex;flex-direction:column} .sv-ag-n b{font-weight:500;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .sv-ag-n small{color:var(--muted);font-size:.85rem}
+  .sv-tondo{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:1.25rem}
+  .sv-tondo.wa{background:#25d366}
+  .sv-due{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .sv-b{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r);background:var(--surface);color:var(--ink);text-align:left}
+  .sv-b .au-ic{flex:none;width:42px;height:42px;border-radius:12px;margin:0;overflow:hidden}
+  .sv-b .sos-ic{background:var(--c-red);color:#fff;font-weight:800;font-size:.85rem;letter-spacing:.03em}
+  .sv-b b{font-weight:500}
   .chi-sei{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 4px 40px}
   .cs-logo{max-height:64px;max-width:180px;object-fit:contain;margin:0 auto 18px}
   .chi-sei h1{font-family:var(--disp);font-weight:500;font-size:2rem;margin:0;text-align:center}
@@ -720,7 +729,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"RhdW3GUKf5jOGl2KHtZI0A==","iv":"8dh0nU0xbhofynzO","ct":"/+qLJy4dfDYf3gaP87942A41znOtIH+UCVcglj6acol0ZVD/7SnBRhB1V4X21nfX1/BDLECDGyIMRvjzWVDL1xbb0Y1IlFlWaDk04shNMAAg2ZTzv0EVIyW4XwuBlIrjKRQTS+7IhIBc2hJ/Qx52gMBumsBU5w5jT0c+G2KmVE4eCVOeMNR0d+RoQRpoOGt01BfCmLZGEn5rBPDwgp4id44xqu74bgYzKHn90aR2eqIsHWpG1l/KoQx6fcavMVKinU9FslmPan1ZifFcMKQZUKYVdu8716DPQ+7dxQKcurjQaIp8anZlRyRDrVR7Hg8bzHvldxDxe0+6VU7Xmyxc7faaPY/U9D9AtJk3oCLiaoY092A0lU9RNoQJHDUm/uCI62MKg55OGpFIlpeG/jap4GxqNosvaPKP2OfwoxI4BNYdJ4cs+jj7h0Ti7A8sFwVcQLVpXZMVb+h4dDXQcX0p/8bfBL6GLCbfhI2oK1Y0b24TcmaA5Xp8b5xO7Td9I4NEjTI="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"9+1R/3DI14yNWkViZb4Vew==","iv":"mbp1Mg0q8kN/QpSB","ct":"vjo+fZMoJYEC5lcBYjk5gYuz33vwVqS6CeTn+QI1OxlDhAGG2CYPLOI8qi80Ymu1qir3NGQcgVnm6QF7luJdAMlsYoTAbIA1jgDxDcdBvH6QoK1QcljApeqJNNTJIFLGu6zBdObRMIOh7JTllUJUBUjIziRHnQCsNQVri0V85wogWUTtqTMfJmtEZWLMtCy7EFl5gJgGTmS+YDHjII/PgFR3pV1pQ1XrAXnNay8Quy4WC8JCkJv4ZwFcQIlYOmo6lNdddyYagw4yCM03QQ6IvKT62pG22rCmyCMO8Spz3lTvt82ZBfGuzirIrVDJVWvEDV7NWNW0WclLm8CDIM7DGZvET6vvIEDDebCVjcsBtywZAqi4B9b/76o2CbbUO73i4m/vrRU06UPzMrkRhKjUvwQqOzsmVEATFVjeMVmrJOMN2V2xbSDDlGLcOv2ZFn3KuOaueSFqTds47msVFZJlWCgeaBznjtYKDW9z4Si+nl4JlMNVzN7NdlKMpKB7k8GPrfg="}</script>
 
 <script>
 'use strict';
@@ -731,7 +740,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.9.202701010958';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.9.202701011006';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1554,7 +1563,7 @@ function vistaViaggio(){
 // Un'app web non può sapere quali app sono installate sul telefono: per questo si sceglie da un elenco.
 const APP_UTILI = [
   { id:'uber', n:'Uber', s:'Taxi e auto', u:'https://m.uber.com/ul/', c:'#000', l:'U', base:1 },
-  { id:'maps', n:'Google Maps', s:'Strade e mezzi', u:'https://www.google.com/maps', c:'#1a73e8', l:'M', base:1 },
+  { id:'maps', n:'Maps', s:'Strade e mezzi', u:'https://www.google.com/maps', c:'#1a73e8', l:'M', base:1 },
   { id:'traduttore', n:'Traduttore', s:'Google Traduttore', u:'https://translate.google.com', c:'#4285f4', l:'文', base:1 },
   { id:'go', n:'GO Taxi', s:'I taxi in Giappone', u:'https://go.goinc.jp/', c:'#111', l:'GO', paesi:/giappon/i },
   { id:'japantravel', n:'Japan Travel', s:'Treni e metro', u:'https://japantravel.navitime.com/', c:'#00a0e9', l:'JT', paesi:/giappon/i },
@@ -1601,30 +1610,43 @@ function foglioApp(){
 }
 const EMERGENZE = [[/giappon/i, [['Polizia', '110'], ['Ambulanza e pompieri', '119']]], [/stati uniti|usa|canad/i, [['Emergenze', '911']]], [/regno unito/i, [['Emergenze', '999']]],
   [/australi/i, [['Emergenze', '000']]], [/thailand/i, [['Polizia turistica', '1155'], ['Ambulanza', '1669']]], [/./, [['Emergenze', '112']]]];
-// Servizi: in alto un riquadro con le app fisse (la tua agenzia, SOS, Farnesina), sotto le app scelte dal viaggiatore; tre per riga, icone grandi.
-// Le righe di app si calcolano dall'altezza dello schermo: la pagina non deve mai scorrere.
+// Servizi (proposta A scelta dall'utente): carta dell'agenzia in testa con Chiama e WhatsApp, SOS e Farnesina affiancati,
+// poi "Le tue app" quattro per riga con il nome sotto. Le righe si calcolano dall'altezza dello schermo: la pagina non deve mai scorrere.
 const FARNESINA_IC = `<span class="au-ic farn-ic"><svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;fill:none"><path d="M50 14l7.6 15.4 17 2.5-12.3 12 2.9 16.9L50 52.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#0b3d91"/><text x="50" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0b3d91" style="stroke:none;font-family:system-ui,sans-serif">Farnesina</text><rect x="0" y="88" width="33.4" height="12" fill="#009246"/><rect x="33.3" y="88" width="33.4" height="12" fill="#f4f5f0"/><rect x="66.6" y="88" width="33.4" height="12" fill="#ce2b37"/></svg></span>`;
 function righeApp(){
-  const lato = (Math.min(innerWidth, 520) - 32 - 20 - 28) / 3;           // lato di un'icona: margini della pagina, del riquadro e spazi
-  return Math.max(1, Math.min(4, Math.floor((innerHeight - 300 - lato + 14) / (lato + 14))));
+  const lato = (Math.min(innerWidth, 520) - 32 - 20 - 36) / 4;           // lato di un'icona: margini della pagina e spazi
+  const sopra = AGENZIA.nome ? 330 : 250;                                // barra in alto, agenzia, SOS e Farnesina, titolo, pillola
+  return Math.max(1, Math.min(4, Math.floor((innerHeight - sopra + 16) / (Math.min(lato, 60) + 38))));
+}
+function contattiAg(){
+  const a = AGENZIA, c = MARCHIO.consulente || {};
+  const tel = n => String(n || '').replace(/[^+\d]/g, '');
+  const wa = n => { if(linkOk(n)) return linkOk(n); let d = String(n || '').replace(/\D/g, ''); if(/^3\d{8,9}$/.test(d)) d = '39' + d; return d ? 'https://wa.me/' + d : ''; };
+  const num = c.telefono || a.telefono;
+  return { tel: tel(num) ? 'tel:' + tel(num) : '', wa: wa(c.whatsapp || a.whatsapp || (/^\s*(\+39\s*)?3\d/.test(num || '') ? num : '')), c };
 }
 function vistaAgenzia(){
   const paese = (D.viaggio || {}).paese || '';
   const { scelte, mie } = appScelte();
   const app = [...APP_UTILI.filter(a => scelte.includes(a.id)).sort((a, b) => scelte.indexOf(a.id) - scelte.indexOf(b.id)),
     ...mie.map(m => ({ n:m.n, u:m.u, c:'var(--teal)', l:m.n.slice(0, 2).toUpperCase() }))];
-  const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = Math.min(MAX_APP, righeApp() * 3 - 1);
-  const ag = AGENZIA.nome ? `<button class="app-u fisso ag-u" data-a="foglioAg" aria-label="${esc(AGENZIA.nome)}: chiama, WhatsApp, email">
-      <span class="au-ic"><img src="icona-192.png" alt=""></span></button>` : '';
-  return `<div class="app-fisse">
-      ${ag}
-      <button class="app-u fisso" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"><span class="au-ic sos-ic">SOS</span></button>
-      <button class="app-u fisso" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">${FARNESINA_IC}</button>
+  const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = Math.min(MAX_APP, righeApp() * 4 - 1);
+  const k = contattiAg();
+  const ag = AGENZIA.nome ? `<div class="sv-ag">
+      <button class="sv-ag-t" data-a="foglioAg"><span class="sv-ag-ic"><img src="icona-192.png" alt=""></span>
+        <span class="sv-ag-n"><b>${esc(AGENZIA.nome)}</b><small>${k.c.nome ? 'Il tuo consulente: ' + esc(k.c.nome) : 'La tua agenzia'}</small></span></button>
+      ${k.tel ? `<a class="sv-tondo" href="${esc(k.tel)}" aria-label="Chiama">${ic('telefono')}</a>` : ''}
+      ${k.wa ? `<a class="sv-tondo wa" href="${esc(k.wa)}" target="_blank" rel="noopener" aria-label="WhatsApp">${ic('invia')}</a>` : ''}
+    </div>` : '';
+  return `${ag}
+    <div class="sv-due">
+      <button class="sv-b" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"><span class="au-ic sos-ic">SOS</span><b>Emergenze</b></button>
+      <button class="sv-b" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">${FARNESINA_IC}<b>Farnesina</b></button>
     </div>
     <div class="v-titolo sv-t">${ic('link')}Le tue app<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
     <div class="app-utili">
-      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}</a>`).join('')}
-      <button class="app-u app-piu" data-a="appModifica" aria-label="Aggiungi un'app">${app.length > n ? '+' + (app.length - n) : ic('piu')}</button></div>`;
+      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}<span class="au-n">${esc(a.n)}</span></a>`).join('')}
+      <button class="app-u" data-a="appModifica" aria-label="Aggiungi un'app"><span class="au-ic app-piu">${app.length > n ? '+' + (app.length - n) : ic('piu')}</span><span class="au-n">${app.length > n ? 'Altre' : 'Aggiungi'}</span></button></div>`;
 }
 function foglioAg(){ return `${testaFoglio(AGENZIA.nome || 'La tua agenzia')}${agenziaCompatta()}`; }
 /* la tua agenzia in poco spazio: logo, nome e quattro pulsanti tondi */
