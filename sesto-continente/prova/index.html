@@ -553,6 +553,13 @@
   .t-badge{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:8px 14px;border-radius:999px;background:var(--teal);color:#fff;
     font-family:var(--sans);font-size:1rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .t-badge b{font-weight:700}
+  .t-testo{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center;font-family:var(--sans)}
+  .t-num{font-size:2rem;font-weight:600;color:var(--teal);letter-spacing:-.02em}
+  .t-testo small{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap}
+  .t-pagina{font-size:1.2rem;font-weight:500;color:var(--ink);white-space:nowrap} .t-pagina b{color:var(--teal);font-weight:600}
+  .topbar .t-centro{flex:1 1 auto;max-width:none}
+  .t-io{flex:none;width:46px;height:46px;margin:0 4px 0 auto;display:grid;place-items:center;background:none;border:0;padding:0}
+  .t-io .av{width:42px;height:42px;font-size:1.1rem;box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--teal) 55%,transparent)}
   .home{padding-top:4px}
   .btn.wa{background:#25d366;border-color:#25d366;color:#fff}
   /* Home: tutto in una schermata */
@@ -918,7 +925,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"uqNJBZMnqu8ZAhh3TBVN6A==","iv":"yWI0i51Hn+67tL0I","ct":"ymp/cwOppvble/m3POQNXi49i0vcOb2HN6J/MTk36T/k61KKN63KXTOsrjovhOI6zGHJmddX0NM9hVGeeQoEAq28GDKRJTc/BVnngb5gv2jzQWeumfGegnJrwhRAaxDElmuQARJgZ/1SYCSi+bZTsgmTx3QZ9ZT0PbVMrtbdM+CRlV9LwQP2E6Eo4hKJvKOigLRc+V+Mu/wDgwG8rvug3HtYuxRA6SdJSPWCYs8vMWYNgZc529BBVCiAaphTpAfdmxk+v9//wzlS5FHBxKJzm0gPVUKmfoHLEbE1MWqo+3LdqDruAeEnCszOjVZhb6f/6xx+MZYUHtZUVnVRleVydOxftWH9SG9fLjMzMhJbKlijKdn/kO3xnGiw0z2BQ+qpTrtFgKgKf60leuJmCzAlHDGBTbSk24SFjX4iC01D0TuI/1ZIQQAwl+OLTj9hJqSdGJQ5l4yAJg+inv2NXRBggCmn1NMHtj6SvI0xveo8qysBFWFnyB/wP8X/KHS/K9+o+LQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"vaDk060AEWHzMwwrBaJb7w==","iv":"URXCVx3ri4BOB//s","ct":"xPKT1ghp8fmpIk1C7ghM1W9dIA/DlSDdIdb0wgZbiTern5zYd1em9ssNZBObydzdM3Yq4qKjOECTtM/AkbR87Ka06TQG3y2s318SF7V6IhzIWvECqriUTbBc41fTQxqp9pnq0ciAJSfke+GSoV/qTa2Pi/i80nn8URuYn4dcEpTV28KizFmvizgCe5ff4DllSnt+tG1LTnoXmWweJInjnlxCDVeHEkHKdbwbGDck+eC27glGk453ErbJhuQOIfsnSX8vffw+ZjIhvM2CIaYy5In9RtIGqUVZHbMHlXkwshU97m7tbkX0DO3vB4twT49uDzgMM2pU45BQp3tuecVdOEv1kn3gCaQKDRNXyYTtAATKX/9tp85Sk9VBlpZ5CUt6Db94Ju8eTO99Gw20ndwMV8VYFqWd/rDOhw2s4ZHDa/ix98ar2JpVF4AKWDc8x9e/5BQxhR5XANTWipiNLo2WRw4zq5i05+6A2GknIVizDU841PRegoFwzDjoo2ocuy06ViE="}</script>
 
 <script>
 'use strict';
@@ -929,7 +936,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.17.202701011750';
+const VERSIONE = '4.18.202701011754';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1287,7 +1294,7 @@ function render(){
     <header class="topbar ${S.tab === 'luoghi' ? 'sopra-mappa' : ''}"><div class="wrap">
       ${testataHome()}
       <span id="pill">${pillHTML()}</span>
-      <button class="iconbtn" data-a="impostazioni" aria-label="Impostazioni">${ic('gear')}</button>
+      ${AGENZIA.nome ? `<button class="t-io" data-a="impostazioni" aria-label="Il tuo profilo e le impostazioni">${avatar(io())}</button>` : `<button class="iconbtn" data-a="impostazioni" aria-label="Impostazioni">${ic('gear')}</button>`}
     </div></header>
     <main class="wrap ${S.anim ? 'anim' : ''} ${S.scorri ? 'scorri-' + S.scorri : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''} ${S.tab === 'oggi' ? 'home' : ''}">${corpo}</main>
     <nav class="tabbar"><div class="wrap">${schede().map(([k, i, n, c]) =>
@@ -1806,12 +1813,13 @@ function testataHome(){
   const v = D.viaggio || {}, oggi = oggiISO(), totale = giorniTra(v.partenza, v.ritorno) + 1, notte = tappaDellaNotte(oggi);
   let b;
   const NOMI = { programma:'Programma', luoghi:'Mappa', viaggio:'Voli e hotel', agenzia:'Servizi' };
-  if(NOMI[S.tab]) b = NOMI[S.tab];
-  else if(oggi < v.partenza){ const n = giorniTra(oggi, v.partenza); b = n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`; }
-  else if(oggi <= v.ritorno) b = `Giorno <b>${giorniTra(v.partenza, oggi) + 1}</b> di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}`;
-  else b = 'Bentornati!';
+  // niente pillola (bocciata): testo semplice; in Home il numero grande nel colore dell'agenzia e sotto una riga piccola
+  if(NOMI[S.tab]) b = `<span class="t-pagina">${NOMI[S.tab]}</span>`;
+  else if(oggi < v.partenza){ const n = giorniTra(oggi, v.partenza); b = n === 0 ? `<span class="t-pagina">Si parte oggi!</span>` : `<b class="t-num">${n}</b><small>${n === 1 ? 'giorno' : 'giorni'} alla partenza</small>`; }
+  else if(oggi <= v.ritorno) b = `<span class="t-pagina">Giorno <b>${giorniTra(v.partenza, oggi) + 1}</b> di ${totale}</span>${notte ? `<small>${esc(notte.citta)}</small>` : ''}`;
+  else b = '<span class="t-pagina">Bentornati!</span>';
   return `${AGENZIA.logo ? `<img class="t-logo" src="${esc(AGENZIA.logo)}" alt="${esc(AGENZIA.nome || '')}">` : '<span class="dot"></span>'}
-    <div class="brand t-centro"><span class="t-badge">${b}</span></div>`;
+    <div class="brand t-centro"><div class="t-testo">${b}</div></div>`;
 }
 /* ---------- programma: tutti i giorni ---------- */
 /* ---------- programma: giorni, tappe del giorno e minimappa ----------
