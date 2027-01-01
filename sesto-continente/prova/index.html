@@ -429,11 +429,15 @@
   .sa-riga.on .sa-spunta{background:var(--teal);border-color:var(--teal);color:#fff}
   .sa-nuova{display:grid;gap:8px;margin-top:8px}
   .sa-nuova input{font-size:1rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink)}
-  .app-utili{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+  .app-utili{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0 10px;margin-bottom:14px}
+  .app-fisse{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:10px;margin-top:12px;border-radius:calc(var(--r) + 4px);background:var(--surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--teal) 30%,transparent)}
+  .app-u .farn-ic{background:#fff} .app-u .farn-ic svg{width:100%;height:100%;display:block}
+  .app-u.ag-u .au-ic{background:#fff} .app-u.ag-u .au-ic img{padding:6%;object-fit:contain}
+  .foglio .ag-c{margin-top:0}
   .app-u{aspect-ratio:1;display:block;padding:0;border-radius:22%;background:transparent;overflow:hidden;position:relative;text-decoration:none}
   .app-u .au-ic{width:100%;height:100%;border-radius:22%;margin:0;font-size:1.3rem;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .app-u .au-ic img{padding:12%}
-  .app-u .sos-ic{width:100%;height:100%;border-radius:22%;background:var(--c-red);color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:.04em}
+  .app-u .sos-ic{width:100%;height:100%;border-radius:22%;background:var(--c-red);color:#fff;font-weight:800;font-size:1.8rem;letter-spacing:.04em}
   .chi-sei{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 4px 40px}
   .cs-logo{max-height:64px;max-width:180px;object-fit:contain;margin:0 auto 18px}
   .chi-sei h1{font-family:var(--disp);font-weight:500;font-size:2rem;margin:0;text-align:center}
@@ -628,7 +632,8 @@
     .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 8vw}
     .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
     .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
-    .dc-scia{-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+    #alba{animation-delay:6.3s}
+    .dc-logo>canvas{position:absolute;inset:0;width:100%;height:100%}
     .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43));pointer-events:none}
     .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;transform-origin:147px 64px;opacity:0}
     .dc-volo img{display:block;width:100%;height:100%}
@@ -639,21 +644,38 @@
     @keyframes dc-testo{to{opacity:1;transform:none}}
   </style>
   <div class="dc">
-    <div class="dc-logo"><img src="decollo-logo.png" alt=""><img class="dc-scia" src="decollo-scia.png" alt="">
+    <div class="dc-logo"><img src="decollo-logo.png" alt=""><canvas class="dc-scia"></canvas>
       <div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
     <div class="dc-testo"><b>Prova</b><span>Il tuo viaggio</span></div>
   </div>
   <svg width="0" height="0" style="position:absolute"><path id="dc-percorso" d="M 315.7 500.9 C 311.5 501.0, 298.7 502.0, 290.3 501.2 C 281.9 500.4, 273.3 498.5, 265.3 495.9 C 257.2 493.3, 249.2 489.7, 241.9 485.5 C 234.5 481.3, 227.5 475.5, 221.2 470.6 C 214.9 465.6, 209.4 460.3, 204.3 455.7 C 199.3 451.1, 194.9 446.8, 190.8 442.8 C 186.7 438.7, 183.1 434.9, 179.6 431.4 C 176.2 427.9, 173.1 424.7, 170.2 421.5 C 167.3 418.4, 164.6 415.4, 162.1 412.5 C 159.5 409.6, 157.2 406.8, 155.0 404.1 C 152.7 401.4, 150.6 398.8, 148.6 396.3 C 146.5 393.8, 144.6 391.3, 142.8 388.8 C 140.9 386.4, 139.1 384.1, 137.3 381.7 C 135.6 379.3, 133.9 377.0, 132.3 374.6 C 130.7 372.2, 129.1 369.9, 127.6 367.5 C 126.0 365.1, 124.4 362.8, 122.8 360.4 C 121.2 358.0, 119.7 355.6, 118.1 353.1 C 116.5 350.6, 114.9 348.1, 113.4 345.4 C 111.8 342.8, 110.2 340.1, 108.6 337.2 C 107.1 334.4, 105.5 331.5, 104.0 328.4 C 102.4 325.3, 100.9 322.1, 99.3 318.7 C 97.8 315.2, 96.2 311.7, 94.6 307.9 C 93.0 304.1, 91.5 300.1, 90.0 295.8 C 88.5 291.5, 86.9 287.0, 85.5 282.1 C 84.0 277.3, 82.7 272.1, 81.4 266.6 C 80.2 261.1, 79.0 255.2, 78.1 248.9 C 77.1 242.6, 76.3 236.0, 75.8 228.9 C 75.4 221.8, 75.1 214.3, 75.4 206.5 C 75.6 198.6, 76.1 190.2, 77.3 181.7 C 78.4 173.1, 80.1 164.2, 82.5 155.2 C 84.8 146.1, 87.8 136.7, 91.6 127.5 C 95.4 118.2, 99.8 108.7, 105.2 99.7 C 110.6 90.7, 116.8 81.7, 123.8 73.6 C 130.8 65.4, 138.7 57.5, 147.2 50.8 C 155.7 44.0, 165.1 37.9, 174.8 32.9 C 184.5 28.0, 195.0 23.9, 205.5 21.0 C 216.1 18.2, 227.1 16.4, 238.1 15.7 C 249.0 15.0, 260.2 15.4, 271.1 16.8 C 282.0 18.2, 292.9 20.7, 303.5 23.9 C 314.0 27.2, 324.4 31.4, 334.4 36.1 C 344.5 40.8, 354.2 46.3, 363.6 52.2 C 372.9 58.1, 382.1 64.2, 390.6 71.6 C 399.2 79.1, 410.9 92.8, 415.0 97.0"/></svg>
   <script>(() => {
-    const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), scia = document.querySelector('.dc-scia'), via = document.getElementById('dc-percorso');
-    if(!logo || !volo || !via) return;
+    const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), tela = document.querySelector('.dc-scia'), via = document.getElementById('dc-percorso');
+    if(!logo || !volo || !via || !tela) return;
+    // le scie si disegnano su un canvas (una maschera che cambia a ogni fotogramma, su iPhone, a volte non si ridisegna fino alla fine)
+    const scia = new Image(); scia.src = 'decollo-scia.png';
+    window.albaDurata = 7000;   // circa 3 secondi sul logo completo prima di entrare nell'app
     // tutto fermo finché le tre immagini non sono caricate e decodificate: niente scie in ritardo o mancanti
     const alba = document.getElementById('alba'); if(alba) alba.classList.add('attesa');
-    const pronte = Promise.all([...logo.querySelectorAll('img')].map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode ? i.decode().catch(() => {}) : null)));
+    const pronte = Promise.all([...logo.querySelectorAll('img'), scia].map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode ? i.decode().catch(() => {}) : null)));
     window.albaPronta = pronte;
-    logo.style.setProperty('--k', logo.getBoundingClientRect().width / 900 / .92);
+    const lw = logo.getBoundingClientRect().width / .92, lh = lw * 531 / 900, dpr = Math.min(3, window.devicePixelRatio || 1);
+    logo.style.setProperty('--k', lw / 900);
+    tela.width = Math.round(lw * dpr); tela.height = Math.round(lh * dpr);
+    const g2 = tela.getContext('2d'), GX = 195 / 900 * tela.width, GY = 322 / 531 * tela.height, RR = Math.hypot(tela.width, tela.height);
+    let ultimaA = -1;
+    // a = gradi percorsi dall'aereo attorno al globo, da DA (0° = in alto, in senso orario); null = scia intera
+    const maschera = a => {
+      if(!scia.naturalWidth) return;
+      g2.clearRect(0, 0, tela.width, tela.height);
+      if(a === null){ g2.drawImage(scia, 0, 0, tela.width, tela.height); return; }
+      if(a <= 0) return;
+      const a0 = (DA - 90) * Math.PI / 180, a1 = a0 + Math.min(360, a) * Math.PI / 180;
+      g2.save(); g2.beginPath(); g2.moveTo(GX, GY); g2.arc(GX, GY, RR, a0, a1); g2.closePath(); g2.clip();
+      g2.drawImage(scia, 0, 0, tela.width, tela.height); g2.restore();
+    };
+    scia.addEventListener('load', () => { if(ultimaA >= 0) maschera(ultimaA); });
     const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 140, N = 720;
-    const cx = '21.67%', cy = '60.64%';
     // campioni del percorso calcolati una volta: posizione, direzione lisciata e angolo attorno al globo
     const C = [];
     for(let i = 0; i <= N; i++){ const q = via.getPointAtLength(L * i / N); C.push({ x:q.x, y:q.y }); }
@@ -668,7 +690,7 @@
     }
     const rFin = C[N].r - Math.round(C[N].r / (2 * Math.PI)) * 2 * Math.PI;   // a fine corsa l'aereo torna dritto come nel logo
     const facile = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    volo.style.willChange = 'transform'; let t0 = null, ultimaA = -1;
+    volo.style.willChange = 'transform'; let t0 = null;
     function passo(ora){
       if(t0 === null) t0 = ora;
       const e = Math.min(1, Math.max(0, (ora - t0 - T0) / T)), f = facile(e), u = f * N, i = Math.min(N - 1, Math.floor(u)), k = u - i;
@@ -681,10 +703,9 @@
       volo.style.transform = 'translate3d(' + (x - 147).toFixed(2) + 'px,' + (y - 64).toFixed(2) + 'px,0) rotate(' + ang.toFixed(4) + 'rad) scale(' + sc.toFixed(3) + ',' + (dir * sc).toFixed(3) + ')';
       if(e > 0){ const gA = Math.max(0, (A.g + (B.g - A.g) * k) - DA - 2); if(Math.abs(gA - ultimaA) > .4){ ultimaA = gA; maschera(gA); } }
       if(e < 1) requestAnimationFrame(passo);
-      else scia.style.webkitMaskImage = scia.style.maskImage = 'none';
+      else { ultimaA = 9999; maschera(null); }
     }
-    const maschera = a => { const m = 'conic-gradient(from ' + DA + 'deg at ' + cx + ' ' + cy + ',#000 ' + a.toFixed(1) + 'deg,transparent ' + (a + .6).toFixed(1) + 'deg)'; scia.style.webkitMaskImage = scia.style.maskImage = m; };
-    Promise.race([pronte, new Promise(r => setTimeout(r, 2500))]).then(() => requestAnimationFrame(passo));
+    Promise.race([pronte, new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(passo));
   })();</script>
   <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Prova</b><span>Il tuo viaggio</span></div>
 </div>
@@ -699,7 +720,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Ux25rRkyG/M4QQXMORhrBA==","iv":"L7d/VTFzqig02Oqb","ct":"uyy9wXlvWsm6eEZ14zs5p//8okiiWOiE/95T7rBGUWEvmFcmAGG3Y/2TcHkCqPuskpjQOXfBok1GW7PNLwdlFKQiNhQK/KD/W24r+El9RJEDgTkv/GR30UnikvWezL2PQzJgQftGhoNiQK9Wew9LWL1H+lCxlG6+2i3yVSFZDb1XAW7+Mcva0YKQgeXMpRKjUWZIsZouPGFMSUi/7TKN/3n4MZ5jq/YwnXOBnpK4UpNtPlW9qzY16QD1Cs6FuKdshXVYa2cLsaDYZ+bZDBfXuPrtROwUSFDsUBcPx8syS/ALFtegt23kM3tU3fD+4zOauQIdyaLl/hmGA/5qKffwkHkDwLGFkn5EQGYC1WM2XgkaV/Bc8ch0Or/JRflOV6kLAmTpYSj8w1DcUpSHgdv1U4bJ7iDV9tKhvqoH0rfE+EQbxTkF4r0BOnwTkAinemxZbvVm5iLBmHLflLhhjbESXUvwAEzZpn0pmdetebvKIwqLdWul7H4NsQHTbFQ6V1DqbvM="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"RhdW3GUKf5jOGl2KHtZI0A==","iv":"8dh0nU0xbhofynzO","ct":"/+qLJy4dfDYf3gaP87942A41znOtIH+UCVcglj6acol0ZVD/7SnBRhB1V4X21nfX1/BDLECDGyIMRvjzWVDL1xbb0Y1IlFlWaDk04shNMAAg2ZTzv0EVIyW4XwuBlIrjKRQTS+7IhIBc2hJ/Qx52gMBumsBU5w5jT0c+G2KmVE4eCVOeMNR0d+RoQRpoOGt01BfCmLZGEn5rBPDwgp4id44xqu74bgYzKHn90aR2eqIsHWpG1l/KoQx6fcavMVKinU9FslmPan1ZifFcMKQZUKYVdu8716DPQ+7dxQKcurjQaIp8anZlRyRDrVR7Hg8bzHvldxDxe0+6VU7Xmyxc7faaPY/U9D9AtJk3oCLiaoY092A0lU9RNoQJHDUm/uCI62MKg55OGpFIlpeG/jap4GxqNosvaPKP2OfwoxI4BNYdJ4cs+jj7h0Ti7A8sFwVcQLVpXZMVb+h4dDXQcX0p/8bfBL6GLCbfhI2oK1Y0b24TcmaA5Xp8b5xO7Td9I4NEjTI="}</script>
 
 <script>
 'use strict';
@@ -710,7 +731,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010950';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.9.202701010958';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1556,7 +1577,7 @@ const APP_UTILI = [
   { id:'whatsapp', n:'WhatsApp', s:'Messaggi', u:'https://wa.me/', c:'#25d366', l:'W' },
   { id:'instagram', n:'Instagram', s:'Foto', u:'https://www.instagram.com/', c:'#d62976', l:'IG' }
 ];
-const APP_KEY = APP_ID + '-app', MAX_APP = 9;   // con SOS e Farnesina fissi in testa   // quattro per riga, tre righe con il tasto + (due sui telefoni piccoli): la pagina Servizi non deve mai scorrere
+const APP_KEY = APP_ID + '-app', MAX_APP = 11;   // con SOS e Farnesina fissi in testa   // quattro per riga, tre righe con il tasto + (due sui telefoni piccoli): la pagina Servizi non deve mai scorrere
 // icona di ogni servizio: quella del suo sito (come nei segnalibri del browser); senza rete resta la sigla colorata
 const dominioDi = u => { try{ return new URL(u).hostname.replace(/^(www|m|app)\./, ''); }catch(e){ return ''; } };
 const iconaApp = (u, c, l, cls = 'au-ic') => `<span class="${cls}" style="background:${c}">${esc(l)}${dominioDi(u) ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(dominioDi(u))}&sz=128" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
@@ -1580,20 +1601,32 @@ function foglioApp(){
 }
 const EMERGENZE = [[/giappon/i, [['Polizia', '110'], ['Ambulanza e pompieri', '119']]], [/stati uniti|usa|canad/i, [['Emergenze', '911']]], [/regno unito/i, [['Emergenze', '999']]],
   [/australi/i, [['Emergenze', '000']]], [/thailand/i, [['Polizia turistica', '1155'], ['Ambulanza', '1669']]], [/./, [['Emergenze', '112']]]];
+// Servizi: in alto un riquadro con le app fisse (la tua agenzia, SOS, Farnesina), sotto le app scelte dal viaggiatore; tre per riga, icone grandi.
+// Le righe di app si calcolano dall'altezza dello schermo: la pagina non deve mai scorrere.
+const FARNESINA_IC = `<span class="au-ic farn-ic"><svg viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;fill:none"><path d="M50 14l7.6 15.4 17 2.5-12.3 12 2.9 16.9L50 52.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="#0b3d91"/><text x="50" y="78" text-anchor="middle" font-size="16" font-weight="700" fill="#0b3d91" style="stroke:none;font-family:system-ui,sans-serif">Farnesina</text><rect x="0" y="88" width="33.4" height="12" fill="#009246"/><rect x="33.3" y="88" width="33.4" height="12" fill="#f4f5f0"/><rect x="66.6" y="88" width="33.4" height="12" fill="#ce2b37"/></svg></span>`;
+function righeApp(){
+  const lato = (Math.min(innerWidth, 520) - 32 - 20 - 28) / 3;           // lato di un'icona: margini della pagina, del riquadro e spazi
+  return Math.max(1, Math.min(4, Math.floor((innerHeight - 300 - lato + 14) / (lato + 14))));
+}
 function vistaAgenzia(){
   const paese = (D.viaggio || {}).paese || '';
   const { scelte, mie } = appScelte();
   const app = [...APP_UTILI.filter(a => scelte.includes(a.id)).sort((a, b) => scelte.indexOf(a.id) - scelte.indexOf(b.id)),
     ...mie.map(m => ({ n:m.n, u:m.u, c:'var(--teal)', l:m.n.slice(0, 2).toUpperCase() }))];
-  return `${agenziaCompatta()}
-    <div class="v-titolo sv-t">${ic('link')}App utili<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
-    ${(() => { const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = innerHeight < 720 ? 5 : MAX_APP;
-      return `<div class="app-utili">
-        <button class="app-u fisso" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"><span class="au-ic sos-ic">SOS</span></button>
-        <button class="app-u fisso" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">${iconaApp('https://www.esteri.it', '#0b3d91', 'IT')}</button>
-        ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}</a>`).join('')}
-        <button class="app-u app-piu" data-a="appModifica" aria-label="Aggiungi un'app">${app.length > n ? '+' + (app.length - n) : ic('piu')}</button></div>`; })()}`;
+  const em = (EMERGENZE.find(([r]) => r.test(paese)) || [, []])[1], n = Math.min(MAX_APP, righeApp() * 3 - 1);
+  const ag = AGENZIA.nome ? `<button class="app-u fisso ag-u" data-a="foglioAg" aria-label="${esc(AGENZIA.nome)}: chiama, WhatsApp, email">
+      <span class="au-ic"><img src="icona-192.png" alt=""></span></button>` : '';
+  return `<div class="app-fisse">
+      ${ag}
+      <button class="app-u fisso" data-a="emergenze" aria-label="Emergenze${paese ? ' in ' + esc(paese) : ''}: ${em.map(([x, num]) => esc(x) + ' ' + num).join(', ')}"><span class="au-ic sos-ic">SOS</span></button>
+      <button class="app-u fisso" data-a="farnesina" aria-label="Farnesina: numeri per gli italiani all'estero">${FARNESINA_IC}</button>
+    </div>
+    <div class="v-titolo sv-t">${ic('link')}Le tue app<button class="agg" data-a="appModifica" style="margin-left:auto">${ic('edit')}Scegli</button></div>
+    <div class="app-utili">
+      ${app.slice(0, n).map(a => `<a class="app-u" href="${esc(a.u)}" target="_blank" rel="noopener" aria-label="${esc(a.n)}" title="${esc(a.n)}">${iconaApp(a.u, a.c, a.l)}</a>`).join('')}
+      <button class="app-u app-piu" data-a="appModifica" aria-label="Aggiungi un'app">${app.length > n ? '+' + (app.length - n) : ic('piu')}</button></div>`;
 }
+function foglioAg(){ return `${testaFoglio(AGENZIA.nome || 'La tua agenzia')}${agenziaCompatta()}`; }
 /* la tua agenzia in poco spazio: logo, nome e quattro pulsanti tondi */
 function agenziaCompatta(){
   const a = AGENZIA; if(!a.nome) return '';
@@ -1749,6 +1782,7 @@ function vistaFoglio(){
   else if(sh.tipo === 'app') dentro = foglioApp();
   else if(sh.tipo === 'emergenze') dentro = foglioEmergenze();
   else if(sh.tipo === 'farnesina') dentro = foglioFarnesina();
+  else if(sh.tipo === 'agenzia-c') dentro = foglioAg();
   else if(sh.tipo === 'dett') dentro = foglioDettaglio();
   else if(sh.tipo === 'chiSei') dentro = `${testaFoglio('Chi sei?')}<p class="sottotitolo" style="margin-top:-6px">Serve solo a far vedere agli altri i tuoi preferiti. Lo chiedo una volta.</p>` +
     vis('viaggiatori').map(p => `<button class="btn full" style="margin-bottom:10px;font-size:1.1rem" data-a="sonoIo" data-id="${p.id}">${esc(p.nome)}</button>`).join('') +
@@ -1942,6 +1976,7 @@ const A = {
   appModifica(){ S.sheet = { tipo:'app' }; render(); },
   emergenze(){ S.sheet = { tipo:'emergenze' }; render(); },
   farnesina(){ S.sheet = { tipo:'farnesina' }; render(); },
+  foglioAg(){ S.sheet = { tipo:'agenzia-c' }; render(); },
   appScegli(d){ const o = appScelte(); if(!o.scelte.includes(d.v) && o.scelte.length + o.mie.length >= MAX_APP){ alertaApp(); return; } o.scelte = o.scelte.includes(d.v) ? o.scelte.filter(x => x !== d.v) : [...o.scelte, d.v]; salvaApp(o); render(); },
   appTogli(d){ const o = appScelte(); o.mie.splice(+d.v, 1); salvaApp(o); render(); },
   appAggiungi(){
@@ -2137,16 +2172,18 @@ setInterval(() => { if(document.visibilityState === 'visible' && cfg.codice && D
 
 (async function avvio(){
   const alba = document.getElementById('alba');
-  // se la scena deve prima caricare le sue immagini (window.albaPronta), i tempi dell'apertura partono quando è pronta (al più 2,5 s)
-  if(alba){ const via = () => alba.remove(); alba.addEventListener('click', via);
-    Promise.race([window.albaPronta || Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => { alba.classList.remove('attesa'); setTimeout(via, 4300); }); }
+  // se la scena deve prima caricare le sue immagini (window.albaPronta), i tempi dell'apertura partono quando è pronta (al più 4 s);
+  // window.albaDurata (ms) allunga l'apertura per le scene che vogliono lasciare il tempo di guardare il logo
+  let albaFinita = Promise.resolve();
+  if(alba){ albaFinita = new Promise(fine => { const via = () => { alba.remove(); fine(); }; alba.addEventListener('click', via);
+    Promise.race([window.albaPronta || Promise.resolve(), new Promise(r => setTimeout(r, 4000))]).then(() => { alba.classList.remove('attesa'); setTimeout(via, window.albaDurata || 4300); }); }); }
   leggiInvito();
   if(cfg.codice){
     try{ await applicaSeme(cfg.codice); }
     catch(e){ if(!D){ S.erroreBlocco = 'Il codice salvato non apre i dati: inseriscilo di nuovo.'; cfg.codice = ''; salvaCfg(); } }
   }
   render();
-  if(cfg.codice && D){ syncOra(); setTimeout(() => mostraInstalla(), alba ? 4400 : 600); }
+  if(cfg.codice && D){ syncOra(); albaFinita.then(() => setTimeout(() => mostraInstalla(), alba ? 150 : 600)); }
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   setTimeout(controllaVersione, 2500);
   setInterval(controllaVersione, 10 * 60 * 1000);
