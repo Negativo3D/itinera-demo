@@ -634,16 +634,23 @@
 <body>
 <!-- Animazione d'apertura: il tramonto dell'icona prende vita. Si salta con un tocco. -->
 <div id="alba" aria-hidden="true">
-<!-- scena "orbita": compaiono globo e nome, poi l'aereo gira intorno al globo seguendo le scie, che escono dietro di lui, e si posa al suo posto nel logo -->
+<!-- scena "orbita": compaiono globo e nome, poi l'aereo gira intorno al globo seguendo le scie, che escono dietro di lui, e si posa al suo posto nel logo.
+  Tutto il movimento è calcolato prima e affidato al compositore del browser (Web Animations su transform e opacity): resta fluido anche mentre l'app si prepara.
+  Le scie si svelano con due "ventagli" di mezzo cerchio che ruotano attorno al globo (ognuno copre 180°), senza ridisegnare nulla. -->
   <style>
-    #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%)}
+    #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%);animation-delay:6.3s}
     #alba .a-titolo{display:none}
     .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 8vw}
     .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
     .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
-    #alba{animation-delay:6.3s}
-    .dc-logo>canvas{position:absolute;inset:0;width:100%;height:100%}
     .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43));pointer-events:none}
+    .dc-fetta{position:absolute;left:195px;top:-458px;width:780px;height:1560px;overflow:hidden;transform-origin:0 50%}
+    #dc-f1{transform:rotate(140deg)} #dc-f2{transform:rotate(319.7deg)}
+    .dc-fm{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;transform:rotate(-180deg)}
+    .dc-fi{position:absolute;left:0;top:780px;width:0;height:0;transform-origin:0 0}
+    .dc-fi img,.dc-tutta{position:absolute;width:900px;height:531px;max-width:none}
+    .dc-fi img{left:-195px;top:-322px}
+    .dc-tutta{left:0;top:0;opacity:0}
     .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;transform-origin:147px 64px;opacity:0}
     .dc-volo img{display:block;width:100%;height:100%}
     .dc-testo{text-align:center;color:#1f1f1f;opacity:0;transform:translateY(10px);animation:dc-testo .6s ease 2.9s forwards;font-family:var(--disp)}
@@ -653,39 +660,25 @@
     @keyframes dc-testo{to{opacity:1;transform:none}}
   </style>
   <div class="dc">
-    <div class="dc-logo"><img src="decollo-logo.png" alt=""><canvas class="dc-scia"></canvas>
-      <div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
+    <div class="dc-logo"><img src="decollo-logo.png" alt="">
+      <div class="dc-spazio"><div class="dc-fetta" id="dc-f1"><div class="dc-fm"><div class="dc-fi"><img src="decollo-scia.png" alt=""></div></div></div><div class="dc-fetta" id="dc-f2"><div class="dc-fm"><div class="dc-fi"><img src="decollo-scia.png" alt=""></div></div></div><img class="dc-tutta" src="decollo-scia.png" alt=""><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
     <div class="dc-testo"><b>Prova</b><span>Il tuo viaggio</span></div>
   </div>
   <svg width="0" height="0" style="position:absolute"><path id="dc-percorso" d="M 315.7 500.9 C 311.5 501.0, 298.7 502.0, 290.3 501.2 C 281.9 500.4, 273.3 498.5, 265.3 495.9 C 257.2 493.3, 249.2 489.7, 241.9 485.5 C 234.5 481.3, 227.5 475.5, 221.2 470.6 C 214.9 465.6, 209.4 460.3, 204.3 455.7 C 199.3 451.1, 194.9 446.8, 190.8 442.8 C 186.7 438.7, 183.1 434.9, 179.6 431.4 C 176.2 427.9, 173.1 424.7, 170.2 421.5 C 167.3 418.4, 164.6 415.4, 162.1 412.5 C 159.5 409.6, 157.2 406.8, 155.0 404.1 C 152.7 401.4, 150.6 398.8, 148.6 396.3 C 146.5 393.8, 144.6 391.3, 142.8 388.8 C 140.9 386.4, 139.1 384.1, 137.3 381.7 C 135.6 379.3, 133.9 377.0, 132.3 374.6 C 130.7 372.2, 129.1 369.9, 127.6 367.5 C 126.0 365.1, 124.4 362.8, 122.8 360.4 C 121.2 358.0, 119.7 355.6, 118.1 353.1 C 116.5 350.6, 114.9 348.1, 113.4 345.4 C 111.8 342.8, 110.2 340.1, 108.6 337.2 C 107.1 334.4, 105.5 331.5, 104.0 328.4 C 102.4 325.3, 100.9 322.1, 99.3 318.7 C 97.8 315.2, 96.2 311.7, 94.6 307.9 C 93.0 304.1, 91.5 300.1, 90.0 295.8 C 88.5 291.5, 86.9 287.0, 85.5 282.1 C 84.0 277.3, 82.7 272.1, 81.4 266.6 C 80.2 261.1, 79.0 255.2, 78.1 248.9 C 77.1 242.6, 76.3 236.0, 75.8 228.9 C 75.4 221.8, 75.1 214.3, 75.4 206.5 C 75.6 198.6, 76.1 190.2, 77.3 181.7 C 78.4 173.1, 80.1 164.2, 82.5 155.2 C 84.8 146.1, 87.8 136.7, 91.6 127.5 C 95.4 118.2, 99.8 108.7, 105.2 99.7 C 110.6 90.7, 116.8 81.7, 123.8 73.6 C 130.8 65.4, 138.7 57.5, 147.2 50.8 C 155.7 44.0, 165.1 37.9, 174.8 32.9 C 184.5 28.0, 195.0 23.9, 205.5 21.0 C 216.1 18.2, 227.1 16.4, 238.1 15.7 C 249.0 15.0, 260.2 15.4, 271.1 16.8 C 282.0 18.2, 292.9 20.7, 303.5 23.9 C 314.0 27.2, 324.4 31.4, 334.4 36.1 C 344.5 40.8, 354.2 46.3, 363.6 52.2 C 372.9 58.1, 382.1 64.2, 390.6 71.6 C 399.2 79.1, 410.9 92.8, 415.0 97.0"/></svg>
   <script>(() => {
-    const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), tela = document.querySelector('.dc-scia'), via = document.getElementById('dc-percorso');
-    if(!logo || !volo || !via || !tela) return;
-    // le scie si disegnano su un canvas (una maschera che cambia a ogni fotogramma, su iPhone, a volte non si ridisegna fino alla fine)
-    const scia = new Image(); scia.src = 'decollo-scia.png';
+    const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), via = document.getElementById('dc-percorso');
+    if(!logo || !volo || !via) return;
     window.albaDurata = 7000;   // circa 3 secondi sul logo completo prima di entrare nell'app
-    // tutto fermo finché le tre immagini non sono caricate e decodificate: niente scie in ritardo o mancanti
+    // tutto fermo finché le immagini non sono caricate e decodificate: niente scie in ritardo o mancanti
     const alba = document.getElementById('alba'); if(alba) alba.classList.add('attesa');
-    const pronte = Promise.all([...logo.querySelectorAll('img'), scia].map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode ? i.decode().catch(() => {}) : null)));
+    const imgs = [...logo.querySelectorAll('img')];
+    const pronte = Promise.all(imgs.map(i => (i.complete && i.naturalWidth ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })).then(() => i.decode ? i.decode().catch(() => {}) : null)));
     window.albaPronta = pronte;
-    const lw = logo.getBoundingClientRect().width / .92, lh = lw * 531 / 900, dpr = Math.min(3, window.devicePixelRatio || 1);
-    logo.style.setProperty('--k', lw / 900);
-    tela.width = Math.round(lw * dpr); tela.height = Math.round(lh * dpr);
-    const g2 = tela.getContext('2d'), GX = 195 / 900 * tela.width, GY = 322 / 531 * tela.height, RR = Math.hypot(tela.width, tela.height);
-    let ultimaA = -1;
-    // a = gradi percorsi dall'aereo attorno al globo, da DA (0° = in alto, in senso orario); null = scia intera
-    const maschera = a => {
-      if(!scia.naturalWidth) return;
-      g2.clearRect(0, 0, tela.width, tela.height);
-      if(a === null){ g2.drawImage(scia, 0, 0, tela.width, tela.height); return; }
-      if(a <= 0) return;
-      const a0 = (DA - 90) * Math.PI / 180, a1 = a0 + Math.min(360, a) * Math.PI / 180;
-      g2.save(); g2.beginPath(); g2.moveTo(GX, GY); g2.arc(GX, GY, RR, a0, a1); g2.closePath(); g2.clip();
-      g2.drawImage(scia, 0, 0, tela.width, tela.height); g2.restore();
-    };
-    scia.addEventListener('load', () => { if(ultimaA >= 0) maschera(ultimaA); });
-    const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 140, N = 720;
-    // campioni del percorso calcolati una volta: posizione, direzione lisciata e angolo attorno al globo
+    logo.style.setProperty('--k', logo.getBoundingClientRect().width / .92 / 900);
+    const tutta = logo.querySelector('.dc-tutta'), fm = [...logo.querySelectorAll('.dc-fm')], fi = [...logo.querySelectorAll('.dc-fi')];
+    if(!Element.prototype.animate){ tutta.style.opacity = 1; logo.querySelectorAll('.dc-fetta').forEach(f => f.remove()); return; }
+    // percorso campionato una volta: posizione, direzione lisciata, angolo attorno al globo
+    const L = via.getTotalLength(), T = 2400, T0 = 600, DA = 140, N = 720, K = 160;
     const C = [];
     for(let i = 0; i <= N; i++){ const q = via.getPointAtLength(L * i / N); C.push({ x:q.x, y:q.y }); }
     const W = 18;
@@ -699,22 +692,37 @@
     }
     const rFin = C[N].r - Math.round(C[N].r / (2 * Math.PI)) * 2 * Math.PI;   // a fine corsa l'aereo torna dritto come nel logo
     const facile = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    volo.style.willChange = 'transform'; let t0 = null;
-    function passo(ora){
-      if(t0 === null) t0 = ora;
-      const e = Math.min(1, Math.max(0, (ora - t0 - T0) / T)), f = facile(e), u = f * N, i = Math.min(N - 1, Math.floor(u)), k = u - i;
+    // fotogrammi chiave, a tempi uguali: l'accelerazione è già dentro le posizioni
+    const kv = [], km = [[], []], ki = [[], []], TC = 450;   // TC: dopo l'arrivo la scia finisce di chiudersi (il tratto oltre l'aereo) invece di comparire di colpo
+    const ventagli = (th, off) => [Math.min(180, th), Math.min(180, Math.max(0, th - 179.7))].forEach((v, n) => {
+      km[n].push({ offset:off, transform:'rotate(' + (v - 180).toFixed(3) + 'deg)' });
+      ki[n].push({ offset:off, transform:'rotate(' + (180 - v - DA - (n ? 179.7 : 0)).toFixed(3) + 'deg)' });
+    });
+    let thFin = 0;
+    for(let j = 0; j <= K; j++){
+      const f = facile(j / K), u = f * N, i = Math.min(N - 1, Math.floor(u)), k = u - i;
       const A = C[i], B = C[i + 1], x = A.x + (B.x - A.x) * k, y = A.y + (B.y - A.y) * k;
       let ang = A.r + (B.r - A.r) * k;
-      if(f > .8){ const s0 = (f - .8) / .2, s = s0 * s0 * (3 - 2 * s0); ang = (A.r + (B.r - A.r) * k) * (1 - s) + (C[N].r - rFin) * s; }
+      if(f > .8){ const s0 = (f - .8) / .2, s = s0 * s0 * (3 - 2 * s0); ang = ang * (1 - s) + (C[N].r - rFin) * s; }
       const sc = .55 + .45 * (f < .5 ? 0 : Math.pow((f - .5) / .5, 1.5));
       const dir = Math.max(-1, Math.min(1, Math.cos(ang) * 3));   // verso sinistra si gira piano sul fianco, così non vola a pancia in su
-      volo.style.opacity = e > 0 ? 1 : 0;
-      volo.style.transform = 'translate3d(' + (x - 147).toFixed(2) + 'px,' + (y - 64).toFixed(2) + 'px,0) rotate(' + ang.toFixed(4) + 'rad) scale(' + sc.toFixed(3) + ',' + (dir * sc).toFixed(3) + ')';
-      if(e > 0){ const gA = Math.max(0, (A.g + (B.g - A.g) * k) - DA - 2); if(Math.abs(gA - ultimaA) > .4){ ultimaA = gA; maschera(gA); } }
-      if(e < 1) requestAnimationFrame(passo);
-      else { ultimaA = 9999; maschera(null); }
+      kv.push({ opacity:1, transform:'translate(' + (x - 147).toFixed(2) + 'px,' + (y - 64).toFixed(2) + 'px) rotate(' + ang.toFixed(4) + 'rad) scale(' + sc.toFixed(3) + ',' + (dir * sc).toFixed(3) + ')' });
+      // gradi di scia già svelati (2° dietro l'aereo), divisi fra i due ventagli da 180°
+      thFin = Math.max(thFin, (A.g + (B.g - A.g) * k) - DA - 2);
+      ventagli(Math.max(0, thFin), j / K * T / (T + TC));
     }
-    Promise.race([pronte, new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(passo));
+    for(let j = 1; j <= 20; j++){ const e = j / 20; ventagli(thFin + (360 - thFin) * (1 - Math.pow(1 - e, 3)), (T + TC * e) / (T + TC)); }
+    const opz = { duration:T + TC, delay:T0, easing:'linear', fill:'both' };
+    const parti = () => {
+      const anim = [volo.animate(kv, { duration:T, delay:T0, easing:'linear', fill:'forwards' })];
+      for(let n = 0; n < 2; n++){ anim.push(fm[n].animate(km[n], opz), fi[n].animate(ki[n], opz)); }
+      // a fine volo la scia intera prende il posto dei due ventagli (niente cuciture)
+      anim.push(tutta.animate([{ opacity:0 }, { opacity:1 }], { duration:1, delay:T0 + T + TC, fill:'both' }));
+      logo.querySelectorAll('.dc-fetta').forEach(f => anim.push(f.animate([{ opacity:1 }, { opacity:0 }], { duration:1, delay:T0 + T + TC, fill:'forwards' })));
+      const t = document.timeline ? document.timeline.currentTime : null;
+      if(t != null) anim.forEach(a => { a.startTime = t; });   // tutte partono nello stesso istante, sincronizzate
+    };
+    Promise.race([pronte, new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(parti));
   })();</script>
   <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Prova</b><span>Il tuo viaggio</span></div>
 </div>
@@ -729,7 +737,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"9+1R/3DI14yNWkViZb4Vew==","iv":"mbp1Mg0q8kN/QpSB","ct":"vjo+fZMoJYEC5lcBYjk5gYuz33vwVqS6CeTn+QI1OxlDhAGG2CYPLOI8qi80Ymu1qir3NGQcgVnm6QF7luJdAMlsYoTAbIA1jgDxDcdBvH6QoK1QcljApeqJNNTJIFLGu6zBdObRMIOh7JTllUJUBUjIziRHnQCsNQVri0V85wogWUTtqTMfJmtEZWLMtCy7EFl5gJgGTmS+YDHjII/PgFR3pV1pQ1XrAXnNay8Quy4WC8JCkJv4ZwFcQIlYOmo6lNdddyYagw4yCM03QQ6IvKT62pG22rCmyCMO8Spz3lTvt82ZBfGuzirIrVDJVWvEDV7NWNW0WclLm8CDIM7DGZvET6vvIEDDebCVjcsBtywZAqi4B9b/76o2CbbUO73i4m/vrRU06UPzMrkRhKjUvwQqOzsmVEATFVjeMVmrJOMN2V2xbSDDlGLcOv2ZFn3KuOaueSFqTds47msVFZJlWCgeaBznjtYKDW9z4Si+nl4JlMNVzN7NdlKMpKB7k8GPrfg="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"iLzN7EfVBT/9dcpw0d3Q6Q==","iv":"jy4zCH+cnwlmkYdV","ct":"/485j87FbHK9qPjSJHpY4hl+J3Jv4Q1qdE8FPsrlWRQ/Vx62V06Hy3zy688yraXsYixUp28b9hiUZiuPcSGfDzb4JBzy2M/TxyDi2Asg1EjkTOX2MMk2fDdR4lmsKhBYSfRcvjm2xafxQ7j6F3N1TH2dSulrAzHvB1ure4vwgPgFSAS6ZSzXSBaXKauEG6v4W7qMwt/Srlb9RUIvTwgttyeXWMyFGGWj63n3tkasu3iat1GGdiVMSH6OU8ORX7EnN/G5MaCAcfdEY2lSVJqFNgaEe6Ey4NAoV+KRwZUaoD+WZ0Je1+we06VaAaU7uc45Jokj2YG+fyK3YBAkBWKyyUdbBShl82KiK3UpSxEJvMEFQppmVgt572CbvXv1vvnsldgKSBT0M1xVvrc/GFEU5m0HDwVdLIy2kKfaUg4nZszDD4ZkT54QmUVaib/rJmZcegnMBDlltbkH/dEPatDSuskO0aVhDqEa8XAaIRr8qTdfEk1hcIOz8PK+FSgkm0fsF48="}</script>
 
 <script>
 'use strict';
@@ -740,7 +748,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.9.202701011006';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.10.202701011013';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
