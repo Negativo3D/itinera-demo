@@ -685,9 +685,9 @@
 </div>
 
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
-<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
+<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"waNmKfdrd5j/EYBSJ6r7Kw==","iv":"r51SPCIMggY5gjz5","ct":"pOvI5alLdZdFXvLZPUnBEpzn1eGsJRCDw0CFZUJtxQbKt/h6QE1e1oOBbDcDpGr6nIAjXOd35i2v0PxX9fzs9h+nd6r58fFM10OmCSpOv91s+jdPdf0WY5p/ZBhdmgQrj5qF6VTj9LnJvMbuQU6YudoizlubP9rpWXMoH8YfHpEostS43lvRcsseszHvb5qcDog5pJG7OMjPkXvPALiPMAfjFD2Rn804Qx7ca5KoV+NCJvgEj+z1EXrrYbBWaVxlTBBpbHMRLr7ZLBZugm7I9OoN3BWhQWvxYw/y7lg085fRH0OMC2ta7nNcVydrLQRZbHGN5nBxA26okNylBUkMrINTJLSFBE9JP4EVBQVbQG2zO051BQAnlOoUOp9N8mXMr3jRtCtcACpWArKNzAIgACWA4m/5SRo2Amc+jxO62JihtptZFlBRfpsPIzGc8+3XL7vGWnemry31Jg+wsx+veI+ZSMJcEsTXDrnXpwAZ1XgOVkBkkEfx2tll2zKlMq0YSJQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"LNXrrrVRqeRYOObi7W3a1g==","iv":"mh976EOW94cuLLRB","ct":"McsNT0fC9d4UHDXb6vsVUGJb4euNue+OO5vtZokYC5m8NWsePnbTiVqOeloUJA3MV5Ltj+E+qhZdnxdQz2+pJElP12+SnvrkKHLl9ryX8IpAlEWU+ElnB/eyW4XEyOJyYwaNhgFo7c3u+fpjzAF/tNbSVlgBB+x/cVP4gwBGzcnMEI5z2KYLyWd54QSV3IyY7QNd1QrIqOyzWmNPUpdFUCL1M6UWF8vy/Bdj1auVxwIDYYxCMeoBP7S2rpVg25iI5d6Nq6NQX9KuMHFY/NEtjRxQUiEiaX7Er7XXRqGhYL3x3JEluy9+IizAoKRhx7e7T/A0jib2FobeubxVnCYE9YlYy3civbhoN8tM/IMiTDoygDkS5l/wt0aKilMI/6GHO0WDl9F30zpmF76TlBabPP8IjS11xVyRvRUmxoNhxW3GKbkThRHkOe6hRfbOpTvjTfVW+oe9b5hqqDoLGukoU21NLF8ZGX34hQENUSrSDQk1zcuU7pVFVBk8nSytjOJkqoU="}</script>
 
 <script>
 'use strict';
@@ -698,7 +698,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010805';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010900';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -718,6 +718,8 @@ const SEME = (() => { try{ return JSON.parse(document.getElementById('seme').tex
 function leggiJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
 function scriviJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 let cfg = leggiJSON(CFG_KEY) || {};
+// nelle app delle agenzie il cloud è già impostato dal generatore: il viaggio si allinea da solo con lo Studio dell'agenzia
+if(MARCHIO.cloud && MARCHIO.cloud.url && !cfg.url){ cfg.url = MARCHIO.cloud.url; cfg.key = MARCHIO.cloud.key; cfg.tabella = MARCHIO.cloud.tabella; }
 let D = leggiJSON(DATI_KEY);
 let S = { animProssimo:true, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
   sync:{ stato:'', ora:null, errore:'' }, erroreBlocco:'', attesa:false, esitoImp:'' };
