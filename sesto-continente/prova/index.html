@@ -395,6 +395,22 @@
   .ts-t b{font-size:1.15rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ts-t span{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ts-mm{font-style:normal;font-size:.8rem;color:var(--muted);font-weight:400}
+  .cm,.cc{padding:12px 14px}
+  .cm-ora,.cc-testa{display:flex;align-items:center;gap:12px}
+  .cm-t{font-size:1.6rem !important}
+  .cm-giorni{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .cm-giorni div{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;background:#fff}
+  .cm-giorni small{font-size:.78rem;color:var(--muted);text-transform:capitalize}
+  .cm-giorni svg{font-size:1.3rem;color:var(--teal)}
+  .cm-giorni b{font-weight:500} .cm-giorni span{font-size:.8rem;color:var(--muted)}
+  .cc-conv{grid-template-columns:1fr auto 1fr !important;align-items:end;margin-top:10px}
+  .cc-conv input{font-size:1.3rem;padding:8px 10px}
+  .cc-freccia{padding-bottom:12px;color:var(--teal);font-size:1.2rem}
+  .cc-mini{padding:8px 12px}
+  .cc-riga{display:flex;align-items:center;gap:6px;margin-top:4px}
+  .cc-riga input{width:64px;font-size:1rem;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .cc-riga span{font-size:.9rem;color:var(--muted)}
+  #cv-ris{font-size:1rem}
   .conv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .conv label{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--muted)}
   .conv input{font-size:1.5rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
@@ -434,7 +450,7 @@
   .h-ok{color:var(--c-green);font-weight:500}
   .h-vuoto{margin:6px 0 0;color:var(--muted)}
   .topbar .iconbtn{width:42px;height:42px;margin-right:4px;border-radius:50%;border:0;background:var(--teal);color:#fff;
-    box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 28%,#151515),0 4px 12px rgba(0,0,0,.2)}
+    box-shadow:0 4px 12px color-mix(in srgb,var(--teal) 35%,transparent)}
   .topbar .iconbtn svg{font-size:1.3rem}
   .topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
   .topbar .wrap>:first-child{justify-self:start}
@@ -601,7 +617,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"rHGlXUE2imiMnHRyXo+GSA==","iv":"I7xEzNg2MBzkrKF4","ct":"+/deNZt9bC3A8j53EmF4HoUVlHd1y8d4smIEIuaW2F09/4X607M3Nm+RwkJBq/YrkEqwD8E8gQJmjgLbu+SCIkexR5t1urLpVYdqtew95i5tu0IYt2e7sWK7ko/auRDAgAoN5dL5Y/Lg0FC0MGR28vUTmDdlOvlkRRdzQL28HlUqrbKnwOy9Ym9QhfDuKNHAhOrNpmJkyFTKwvNHgAQN5q+19OV5TybbYmHDkDpDTgA4Ho2PNsr0SrnEPV8dKn+QR3d4oTpQU1SvkX3hMGa7OVXxGltcqh4ooEe2SitSf/lgl9CNwQcNwQUiLnRcDb0tsPMmhy+oVOaqe8GXgancH2A6CudWXMEdLYfjmKopPkUdtH58y3U4T2WLzUK6Fm/kaaWATkD49Fem5r54agSenEe6VvUwfgCq2ynhqEkx33KcchK+ZAANCYfJ8/LuqaKdwmShQTIESmjFHOFHz/TrRkZp8itzZFhOXJB39ex7FFUqPQLVcrH8Nj3Xs4gPx6IIm54="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"p2p1zK30Rop9mEfGlBjc6g==","iv":"5UeIXt0IwgWm3kto","ct":"/7ZV93mBzdp5zIVIOVfGdnkgE6ibumluysUAuLsTy99v6DnAcY23DNuXT0jSxgRmyHev+gA2fXxZSb1VzTMsvHicRJ62PNW2F1sVWuE8ROqcslVFyhdykTMwWPRtUSDrNfnmerOF4iqo1DXA86TSo/wWDrN+hnRK4nfq1Ogo9b7uAedc+p/Uv+hU4FhtpBMiqxkGPRUdBtWN0ARQavfoSdjiVxNp+cjb6pA7Vgn1kHEi3hpG8OIjWjAGeLXuXl/J+AIO83FNsZzTUnimFi1lEpznopy6Z8CLywiW2FZ5apbfHM1z7iUHskgk4Mt6x1ajdgmI/1PO+PVzPbuDTQvUfPiKcDez06r9IC5dxpbrKNwkLaAd2Ois61RNGa4A1A+L1Zc0Uj/ACd4s5IOtJfsEYA4Y6OYrqgQZwkB6h9ZYhonb4n6VNRkiSEXkZAGfXxLRnNeYqz8ixChE160jujCQq/dFdqBYCs9kccxYrS0aOOZ7T/1Wh83t/y4w3bDUvp4IJIM="}</script>
 
 <script>
 'use strict';
@@ -612,7 +628,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010129';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010132';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1108,7 +1124,8 @@ function vistaOggi(){
     ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--teal)']] : [])
   ];
   return `    ${!dopo ? orologiHTML() : ''}
-    ${!dopo ? `<div class="meteo-cambio">${tesseraMeteo(prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]), prima)}${tesseraCambio()}</div>` : ''}
+    ${!dopo ? (() => { const tm = prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]), grande = prima;
+      return grande ? cartaMeteo(tm, prima) + cartaCambio() : `<div class="meteo-cambio">${tesseraMeteo(tm, prima)}${tesseraCambio()}</div>`; })() : ''}
     ${voloAndata}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
@@ -1135,12 +1152,36 @@ function tesseraMeteo(t, prima){
   return `<div class="tessera"><span class="ts-ic">${ic(w ? w[1] : 'nuvola')}</span><div class="ts-t"><small>${prima ? 'Adesso a ' : 'Oggi a '}${esc(t.citta)}</small>
     ${d ? `<b>${Math.round(d.temp)}°${d.max != null ? `<i class="ts-mm"> ${Math.round(d.min)}°/${Math.round(d.max)}°</i>` : ''}</b><span>${esc(w[0])}</span>` : '<b>—</b><span>Meteo in arrivo</span>'}</div></div>`;
 }
+/* versioni grandi per la Home quando c'è spazio: meteo con i prossimi giorni, cambio con il convertitore già pronto */
+function cartaMeteo(t, prima){
+  if(!t || t.lat == null) return '';
+  const m = leggiJSON(METEO_KEY), ok = m && m.tappa === t.id && Date.now() - m.ora < 30 * 60e3 && m.giorni;
+  if(!ok) caricaMeteo(t);
+  const d = m && m.tappa === t.id ? m : null, w = d && (METEO[d.codice] || ['', 'nuvola']);
+  const giorni = (d && d.giorni || []).slice(1, 4);
+  return `<div class="carta-o cm"><div class="cm-ora"><span class="ts-ic">${ic(w ? w[1] : 'nuvola')}</span>
+      <div class="ts-t"><small>${prima ? 'Adesso a ' : 'Oggi a '}${esc(t.citta)}</small>${d ? `<b class="cm-t">${Math.round(d.temp)}°<i class="ts-mm"> ${Math.round(d.min)}°/${Math.round(d.max)}°</i></b><span>${esc(w[0])}</span>` : '<b>—</b><span>Meteo in arrivo</span>'}</div></div>
+    ${giorni.length ? `<div class="cm-giorni">${giorni.map(x => { const ww = METEO[x.codice] || ['', 'nuvola'];
+      return `<div><small>${new Date(x.g + 'T12:00:00').toLocaleDateString('it-IT', { weekday:'short' })}</small>${ic(ww[1])}<b>${Math.round(x.max)}°</b><span>${Math.round(x.min)}°</span></div>`; }).join('')}</div>` : ''}</div>`;
+}
+function cartaCambio(){
+  const val = valutaViaggio(); if(!val) return '';
+  const c = leggiJSON(CAMBIO_KEY), ok = c && c.valuta === val[0] && Date.now() - c.ora < 12 * 3600e3;
+  if(!ok) caricaCambio(val[0]);
+  const x = c && c.valuta === val[0] ? c.tasso : null;
+  if(!x) return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div></div>`;
+  const eur = S.cv ? S.cv.eur : 10, v = S.cv ? S.cv.val : Math.round(10 * x * 100) / 100;
+  return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>1 € = ${fmtCambio(x)} ${esc(val[1])}</b></div></div>
+    <div class="conv cc-conv"><label>€<input id="cv-eur" type="number" inputmode="decimal" value="${eur}"></label><span class="cc-freccia">⇄</span>
+      <label>${esc(val[1])}<input id="cv-val" type="number" inputmode="decimal" value="${v}"></label></div></div>`;
+}
 let meteoInCorso = false;
 async function caricaMeteo(t){
   if(meteoInCorso || !navigator.onLine) return; meteoInCorso = true;
   try{
-    const r = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`)).json();
-    localStorage.setItem(METEO_KEY, JSON.stringify({ tappa:t.id, ora:Date.now(), temp:r.current.temperature_2m, codice:r.current.weather_code, max:r.daily?.temperature_2m_max?.[0], min:r.daily?.temperature_2m_min?.[0] }));
+    const r = await (await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${t.lat}&longitude=${t.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=4`)).json();
+    localStorage.setItem(METEO_KEY, JSON.stringify({ tappa:t.id, ora:Date.now(), temp:r.current.temperature_2m, codice:r.current.weather_code, max:r.daily?.temperature_2m_max?.[0], min:r.daily?.temperature_2m_min?.[0],
+      giorni:(r.daily?.time || []).map((g, i) => ({ g, max:r.daily.temperature_2m_max[i], min:r.daily.temperature_2m_min[i], codice:r.daily.weather_code?.[i] })) }));
     if(S.tab === 'oggi' && !S.sheet) render();
   }catch(e){} finally{ meteoInCorso = false; }
 }
@@ -1149,8 +1190,10 @@ function tesseraCambio(){
   const c = leggiJSON(CAMBIO_KEY), ok = c && c.valuta === val[0] && Date.now() - c.ora < 12 * 3600e3;
   if(!ok) caricaCambio(val[0]);
   const x = c && c.valuta === val[0] ? c.tasso : null;
-  return `<button class="tessera" data-a="cambio"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small>
-    ${x ? `<b>1 € = ${fmtCambio(x)} ${esc(val[1])}</b><span>Convertitore</span>` : `<b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span>`}</div></button>`;
+  if(!x) return `<div class="tessera"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div>`;
+  const eur = S.cv ? S.cv.eur : 10;
+  return `<div class="tessera cc-mini"><div class="ts-t"><small>Cambio · 1 € = ${fmtCambio(x)} ${esc(val[1])}</small>
+    <label class="cc-riga"><input id="cv-eur" type="number" inputmode="decimal" value="${eur}"><span>€ =</span></label><b id="cv-ris">${fmtCambio((parseFloat(eur) || 0) * x)} ${esc(val[1])}</b></div></div>`;
 }
 const fmtCambio = x => x >= 100 ? Math.round(x).toLocaleString('it-IT') : x.toLocaleString('it-IT', { maximumFractionDigits: x >= 10 ? 1 : 3 });
 let cambioInCorso = false;
@@ -1174,8 +1217,11 @@ document.addEventListener('input', e => {
   if(e.target.id !== 'cv-eur' && e.target.id !== 'cv-val') return;
   const c = leggiJSON(CAMBIO_KEY); if(!c) return;
   const v = parseFloat(String(e.target.value).replace(',', '.')) || 0;
-  if(e.target.id === 'cv-eur') document.getElementById('cv-val').value = Math.round(v * c.tasso * 100) / 100;
-  else document.getElementById('cv-eur').value = Math.round(v / c.tasso * 100) / 100;
+  const val = document.getElementById('cv-val'), eur = document.getElementById('cv-eur'), ris = document.getElementById('cv-ris');
+  if(ris){ const vv = valutaViaggio(); ris.textContent = fmtCambio(v * c.tasso) + ' ' + (vv ? vv[1] : ''); S.cv = { eur:eur.value, val:Math.round(v * c.tasso * 100) / 100 }; return; }
+  if(e.target.id === 'cv-eur') val.value = Math.round(v * c.tasso * 100) / 100;
+  else eur.value = Math.round(v / c.tasso * 100) / 100;
+  S.cv = { eur:eur.value, val:val.value };
 });
 /* in Home la barra in alto mostra il logo dell'agenzia e un badge: quanti giorni mancano, o a che giorno del viaggio siamo */
 function testataHome(){
