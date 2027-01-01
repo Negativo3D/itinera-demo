@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prova</title>
-<meta name="theme-color" content="#eef4f9">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,29 +13,37 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" sizes="180x180" href="icona-180.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="icona-192.png?v=3">
-<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // su iPhone e iPad niente manifest: così "Aggiungi alla schermata Home" conserva il link con il codice del viaggio
+  // (l'app installata su iOS ha una memoria separata da Safari e il codice deve arrivarle dal link)
+  if(!/iPad|iPhone|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    document.write('<link rel="manifest" href="manifest.webmanifest">');
+</script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
 <style>
-  /* Stile Odoo, versione grande e ariosa: sempre chiaro, testi leggibili,
-     poche informazioni per schermata, dettagli in una scheda a parte. */
+  /* Stile Play Store (Material 3): fondo bianco, contenitori grigio-azzurri senza bordi e ben arrotondati,
+     pulsanti a pillola, barra in basso con la pillola sull'icona attiva, Google Sans / Roboto con pesi leggeri.
+     Pensato per il telefono in viaggio: pochi elementi grandi, tutto a portata di pollice. */
   :root{
     color-scheme:light;
-    --bg:#eef4f9; --surface:#ffffff; --surface-2:#f4f8fc; --sunken:#e7eef6;
-    --line:#e4ebf3; --line-2:#eef2f7; --ink:#132133; --muted:#4f5f75; --faint:#8494a8;
-    --teal:#0f8f9a; --teal-2:#0c6f79; --teal-soft:#dcf1f3;
-    --c-blue:#2f77d6; --c-orange:#e07a1a; --c-purple:#7c3aed; --c-red:#dc2626; --c-green:#2e9e5b; --c-cyan:#0891b2; --c-amber:#d69412;
-    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --disp:"Archivo",var(--sans); --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-    --shadow:0 1px 2px rgba(19,33,51,.04),0 8px 24px rgba(19,33,51,.06);
+    --bg:#ffffff; --surface:#f0f4f9; --surface-2:#e9eef6; --sunken:#dde3ea;
+    --line:#c4c7c5; --line-2:#e3e7ec; --ink:#1f1f1f; --muted:#444746; --faint:#747775;
+    --bar:#ffffff; --bar-ink:#1f1f1f;
+    --teal:#01875f; --teal-2:#00704f; --teal-soft:#c4eed0;
+    --c-blue:#0b57d0; --c-orange:#c2610c; --c-purple:#7b4bc9; --c-red:#b3261e; --c-green:#01875f; --c-cyan:#00799c; --c-amber:#a05f00;
+    --sans:"Google Sans Flex","Google Sans Text","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --disp:"Google Sans Flex","Google Sans","Product Sans",Roboto,system-ui,sans-serif; --mono:var(--sans);
+    --r:20px; --shadow:none;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;
-    -webkit-text-size-adjust:100%;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+    -webkit-text-size-adjust:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;transition:transform .12s ease}
   button:active{transform:scale(.98)}
@@ -46,13 +54,13 @@
   .wrap{max-width:680px;margin:0 auto;padding:0 18px}
 
   /* barra in alto */
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(238,244,249,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-  .topbar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+  .topbar{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-ink);padding-top:env(safe-area-inset-top)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+  .topbar .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
   /* nella scheda Map la barra in alto galleggia sopra la mappa, che arriva fino in cima */
-  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:linear-gradient(rgba(238,244,249,.94),rgba(238,244,249,.72));border-bottom:0;box-shadow:0 2px 12px rgba(19,33,51,.10)}
-  .dot{width:38px;height:38px;border-radius:11px;flex:none;background:#2a2263 url(icona-180.png) center/cover;box-shadow:0 1px 3px rgba(19,33,51,.18)}
-  .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:color-mix(in srgb,var(--bar) 92%,transparent);box-shadow:0 2px 12px rgba(24,40,56,.18)}
+  .dot{width:36px;height:36px;border-radius:10px;flex:none;background:#2a2263 url(icona-180.png) center/cover;box-shadow:0 1px 3px rgba(19,33,51,.18)}
+  .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stato-sync{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:none}
   .stato-sync.ok{background:var(--c-green)} .stato-sync.err{background:var(--c-red)} .stato-sync.corso{background:var(--c-amber)}
   .iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted);flex:none;font-size:1.3rem}
@@ -63,25 +71,74 @@
   .sec{font-family:var(--disp);font-weight:700;font-size:1.2rem;margin:30px 2px 12px;display:flex;align-items:center;gap:10px}
   .sec .agg{margin-left:auto;font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--teal-2);display:inline-flex;align-items:center;gap:6px;padding:8px 4px}
 
+  /* Oggi */
+  .eyebrow{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .o-testa{margin:22px 2px 16px}
+  .o-grande{font-family:var(--disp);font-weight:800;font-size:2.15rem;line-height:1.08;letter-spacing:-.02em;margin-top:4px}
+  .o-grande b{color:var(--teal)}
+  .o-sotto{color:var(--muted);margin-top:6px;text-transform:none}
+  .o-testa .o-sotto::first-letter{text-transform:uppercase}
+  .carta-o{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .co-testa{display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:left}
+  .co-ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .co-nome{font-family:var(--disp);font-weight:800;font-size:1.22rem;line-height:1.2;margin-top:2px}
+  .co-info{color:var(--muted);font-size:.95rem;margin-top:2px}
+  .carta-o .vai{color:var(--faint);font-size:1.3rem}
+  .co-azioni{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+  .co-azioni .btn{flex:1 1 0;min-width:0}
+  .co-azioni .btn.primary{flex:1.6 1 0}
+  .co-libero{margin:0;padding:0 16px 12px;color:var(--muted)}
+  .co-altro{display:block;width:100%;padding:12px 16px;border-top:1px solid var(--line-2);color:var(--teal-2);font-weight:600;text-align:left}
+  .linea{list-style:none;margin:0;padding:0 16px 10px;border-top:1px solid var(--line-2)}
+  .linea li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+  .linea li:last-child{border-bottom:0}
+  .l-ora{flex:none;width:52px;font-family:var(--mono);font-weight:600;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .l-cosa{flex:1;line-height:1.35}
+  .linea li.passata{opacity:.5}
+  .linea li.ora-adesso .l-ora{color:var(--teal)}
+  .linea li.ora-adesso .l-cosa{font-weight:700}
+  .rapide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .rapida{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:108px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-align:left;box-shadow:var(--shadow)}
+  .r-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.25rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);margin-bottom:8px}
+  .rapida b{font-size:1.02rem}
+  .rapida small{color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .assistenza{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:var(--r);background:var(--bar);color:#fff;text-decoration:none}
+  .assistenza>span:first-child{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f8c22a;color:var(--bar);font-size:1.25rem;flex:none}
+  .assistenza b{display:block} .assistenza small{color:#c3cedb}
+  .pallino{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+
   /* scheda grande in testa */
-  .hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow)}
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;box-shadow:var(--shadow)}
   .hero .grande{font-family:var(--disp);font-weight:800;font-size:2.1rem;line-height:1.1;letter-spacing:-.02em}
   .hero .grande b{color:var(--teal)}
   .hero .sotto{color:var(--muted);margin-top:6px;font-size:1rem}
   .orologi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-  .quadrante{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px;text-align:center}
-  .q-nome{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .quadrante{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 12px;text-align:center}
+  .q-nome{font-family:var(--mono);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px}
   .q-nome::before{content:"";width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
   .quadrante.it .q-nome::before{background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)}
   .quadrante.jp .q-nome::before{background:radial-gradient(circle,#bc002d 0 42%,#fff 46%)}
-  .q-schermo{background:linear-gradient(180deg,#16303d,#0f2430);border-radius:13px;padding:14px 4px 12px;
+  .q-schermo{background:var(--bar);border-radius:10px;padding:14px 4px 12px;
     box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 #fff;display:flex;justify-content:center}
   .q-ora{white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,10.4vw,2.6rem);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;
-    color:#8ff5ea;text-shadow:0 0 10px rgba(80,230,215,.55)}
+    color:#fff;text-shadow:none}
   .q-ora b{font-weight:800}
   .q-analogico{display:none}
+  /* invito a installare l'app (solo nel browser) */
+  #installa{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:su .3s ease both}
+  .in-carta{width:min(480px,100%);background:var(--surface);color:var(--ink);border-radius:26px;padding:26px 22px calc(14px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  .in-icona{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .in-carta h2{font-family:var(--disp);font-weight:800;font-size:1.5rem;margin:12px 0 4px}
+  .in-carta p{color:var(--muted);margin:0 0 16px}
+  .in-grande{width:100%;min-height:54px;font-size:1.08rem}
+  .in-passi{text-align:left;margin:0 0 4px;padding-left:22px;line-height:1.5}
+  .in-passi li{margin-bottom:10px}
+  .in-ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--teal-soft);color:var(--teal-2);vertical-align:middle;font-size:1.1rem}
+  .in-nota{text-align:left}
+  .in-dopo{margin-top:12px;min-height:46px;color:var(--muted);font-weight:600;width:100%}
+  .in-fatto{color:var(--teal-2)} .in-fatto svg{font-size:2.4rem} .in-fatto b{display:block;font-size:1.3rem;margin:6px 0}
   .q-punti{font-style:normal;display:inline-block;margin:0 1px;position:relative;top:-.06em}
-  .quadrante.dest .q-ora{color:#ffc9a3;text-shadow:0 0 10px rgba(255,150,100,.5)}
+  .quadrante.dest .q-ora{color:#f8c22a;text-shadow:none}
   .q-giorno{margin-top:8px;color:var(--muted);font-size:.92rem;text-transform:capitalize}
   .tappe{display:flex;gap:6px;margin-top:18px}
   .tappe div{flex:1 1 0;min-width:0;border-radius:10px;padding:8px 9px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}
@@ -89,11 +146,11 @@
   .tappe span{font-size:.78rem;color:var(--muted);white-space:nowrap}
 
   /* righe grandi (elenco) */
-  #nuova{position:fixed;left:12px;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:18px;
+  #nuova{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:18px;
     padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
   #nuova span{flex:1;line-height:1.3} #nuova small{color:#b9c6d6}
   #nuova button{background:var(--teal);color:#fff;font-weight:700;border-radius:12px;padding:0 18px;min-height:46px}
-  .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+  .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
   .vv-testa{display:flex;align-items:center;gap:14px;padding:14px 16px 10px}
   .vv-testa .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
   .viaggio-volo.ritorno .vv-testa svg{transform:scaleX(-1)}
@@ -105,10 +162,10 @@
   .tratta .nome{font-weight:600}
   .tratta .info{color:var(--muted);font-size:.92rem}
   .tratta .vai{color:var(--faint);font-size:1.2rem}
-  .riga{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  .riga{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
     padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);text-align:left;text-decoration:none;color:inherit}
-  .riga.oggi{border:2px solid var(--teal)}
-  .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;font-size:1.45rem;
+  .riga.oggi{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;font-size:1.45rem;
     background:color-mix(in srgb,var(--c,var(--teal)) 14%,var(--surface));color:var(--c,var(--teal))}
   .ic.data{flex-direction:column;line-height:1}
   .ic.data b{font-family:var(--disp);font-size:1.3rem;font-weight:800}
@@ -125,7 +182,7 @@
   .prezzo{font-family:var(--disp);font-weight:800;font-size:1.15rem;white-space:nowrap;text-align:right}
 
   /* pulsanti */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;white-space:nowrap;padding:10px 16px;border-radius:14px;font-size:1rem;font-weight:600;
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;white-space:nowrap;padding:10px 16px;border-radius:12px;font-size:1rem;font-weight:600;
     border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
   .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
   .btn.maps{background:var(--teal-soft);border-color:transparent;color:var(--teal-2)}
@@ -161,12 +218,14 @@
   .nota-pie{font-size:.88rem;color:var(--muted);line-height:1.5;margin:10px 2px 0}
 
   /* menu in basso */
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar .wrap{display:flex;padding:0 4px}
-  .tabbar button{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;height:48px;padding:0;font-size:.92rem;font-weight:600;color:var(--faint);text-align:center}
-  .tabbar button svg{font-size:1.3rem}
-  .tabbar button.on{color:var(--teal-2)}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;padding:0;font-size:.76rem;font-weight:600;color:var(--faint);text-align:center;position:relative}
+  .tabbar button svg{font-size:1.45rem}
+  .tabbar button.on{color:var(--ink)}
+  .tabbar button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+  .tabbar button.on svg{stroke-width:2.3;color:var(--teal)}
   .tabbar button.on svg{stroke-width:2.3}
 
   /* scheda di dettaglio / modulo */
@@ -177,7 +236,7 @@
   @keyframes sale{from{transform:translateY(30px)}to{transform:none}}
   .foglio-h{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:16px 0 12px;z-index:2}
   .foglio-h h2{font-family:var(--disp);font-weight:800;font-size:1.35rem;margin:0;flex:1;line-height:1.2}
-  .blocco{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  .blocco{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
   .blocco p{margin:0;line-height:1.55}
   .etichetta{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:4px}
   .avviso{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:16px;margin-bottom:12px;line-height:1.5;
@@ -220,7 +279,7 @@
 
 
   /* mappa a tutto schermo nella scheda Luoghi */
-  #mappa-box{position:fixed;left:0;right:0;top:0;bottom:calc(49px + env(safe-area-inset-bottom));z-index:15;background:#e9eef3;--chiuso:150px}
+  #mappa-box{position:fixed;left:0;right:0;top:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:15;background:#e9eef3;--chiuso:150px}
   #mappa .leaflet-bottom{bottom:calc(var(--chiuso) - 8px)}
   #mappa{position:absolute;inset:0}
   #mappa-filtri{position:absolute;top:calc(70px + env(safe-area-inset-top));left:10px;right:10px;z-index:500;padding:0}
@@ -233,9 +292,9 @@
   #mappa-aiuto span{flex:1} #mappa-aiuto button{color:#7fe3ea;font-weight:700;padding:8px}
   main.con-mappa{padding:0;min-height:0}
   /* elenco dei luoghi: pannello sopra la mappa, chiuso in basso, trascinato su arriva a metà schermo */
-  .cassetto{position:fixed;left:0;right:0;bottom:calc(49px + env(safe-area-inset-bottom));z-index:20;height:150px;background:var(--bg);
+  .cassetto{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(150px + 76px + env(safe-area-inset-bottom));padding-bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg);
     border-radius:22px 22px 0 0;box-shadow:0 -6px 22px rgba(19,33,51,.16);display:flex;flex-direction:column;transition:height .28s cubic-bezier(.2,.8,.2,1);touch-action:none}
-  .cassetto.aperto{height:56vh}
+  .cassetto.aperto{height:calc(56vh + 76px)}
   .maniglia{display:block;width:100%;padding:10px 0 4px;background:none;border:0}
   .maniglia::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:#c3cfdc;margin:0 auto}
   .c-testa{padding:0 16px;touch-action:none}
@@ -260,6 +319,76 @@
   .segno.luogo .segno-in{background:#fff;color:var(--ink);border-color:var(--c)}
   .segno.luogo .segno-in::after{background:#fff;border-color:var(--c)}
   .segno.luogo .segno-in svg{color:var(--c)}
+
+  /* ===== Play Store: ritocchi sopra le regole comuni ===== */
+  body{font-size:16px;letter-spacing:.01em}
+  .topbar{background:var(--bg);color:var(--ink);box-shadow:none}
+  .topbar .wrap{height:64px}
+  .topbar .iconbtn,.iconbtn{background:transparent;border:0;color:var(--muted);border-radius:50%;width:48px;height:48px}
+  .topbar.sopra-mappa{background:color-mix(in srgb,#fff 94%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .dot{border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .brand{font-weight:500;font-size:1.3rem;letter-spacing:0}
+  .titolo{font-weight:400;font-size:1.9rem;letter-spacing:0;margin:18px 0 4px}
+  .sottotitolo{color:var(--muted)}
+  .sec{font-weight:500;font-size:1.25rem;margin:28px 2px 12px}
+  .sec .agg{color:var(--teal-2);font-weight:500}
+  .eyebrow{font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--muted)}
+  .o-testa{margin:14px 2px 18px}
+  .o-grande{font-weight:400;font-size:2.2rem;letter-spacing:0;line-height:1.15}
+  .o-grande b{font-weight:500}
+  .hero,.carta-o,.rapida,.riga,.viaggio-volo,.blocco,.quadrante{background:var(--surface);border:0;border-radius:var(--r);box-shadow:none}
+  .riga.oggi{background:var(--teal-soft);box-shadow:none}
+  .riga .nome,.vv-testa .nome{font-weight:500}
+  .co-nome{font-weight:500;font-size:1.25rem}
+  .ic,.co-ic,.vv-testa .ic{border-radius:14px;background:#fff;color:var(--c,var(--teal))}
+  .r-ic{border-radius:12px;background:#fff}
+  .rapida b{font-weight:500}
+  .rapida{min-height:104px}
+  .linea,.linea li,.co-altro,.tratta{border-color:#dde3ea}
+  .l-ora{font-family:var(--sans);font-weight:500}
+  .linea li.ora-adesso .l-cosa{font-weight:500}
+  .co-altro{color:var(--teal-2);font-weight:500}
+  .btn{border-radius:999px;font-weight:500;min-height:48px;background:transparent;border:1px solid var(--faint);color:var(--teal-2)}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.maps{background:var(--teal-soft);border-color:transparent;color:color-mix(in srgb,var(--teal) 55%,#000)}
+  .chips button{border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:500;padding:8px 14px;font-size:.92rem}
+  .chips button.on{background:var(--teal-soft);border-color:transparent;color:color-mix(in srgb,var(--teal) 50%,#000)}
+  .badge{font-weight:500;border-radius:8px}
+  .assistenza{background:var(--teal-soft);color:var(--ink);border-radius:var(--r)}
+  .assistenza>span:first-child{background:var(--teal);color:#fff}
+  .assistenza small{color:var(--muted)}
+  .quadrante{padding:12px 10px 12px}
+  .q-nome{font-family:var(--sans);font-size:.86rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:2px}
+  .q-schermo{background:transparent;box-shadow:none;padding:2px 0}
+  .q-ora{color:var(--ink);font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,11vw,2.8rem)}
+  .q-ora b{font-weight:400}
+  .quadrante.dest .q-ora{color:var(--teal)}
+  .q-giorno{margin-top:2px}
+  .tappe div{border-radius:12px}
+  .tappe b{font-weight:500}
+  /* barra delle schede: pillola scura galleggiante, la scheda attiva si allarga e mostra il nome */
+  .tabbar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:0;border:0;border-radius:999px;
+    background:#1f1f1f;box-shadow:0 8px 24px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tabbar .wrap{display:flex;gap:4px;padding:6px;max-width:none}
+  .tabbar button{flex:1 1 0;height:52px;min-width:0;flex-direction:row;gap:8px;border-radius:999px;color:#b8bcc2;font-size:.95rem;font-weight:500;
+    transition:flex-grow .25s ease,background .25s ease,color .2s}
+  .tabbar button svg{font-size:1.45rem;width:1em;height:1em;padding:0;background:none}
+  .tabbar button span{display:none;white-space:nowrap}
+  .tabbar button.on{flex-grow:2.3;background:var(--teal);color:#fff}
+  .tabbar button.on span{display:inline}
+  .tabbar button.on::before{display:none}
+  .tabbar button.on svg{background:none;color:#fff;stroke-width:2.2}
+  .foglio{background:#fff;border-radius:28px 28px 0 0}
+  .foglio-h{background:#fff}
+  .foglio-h h2{font-weight:400;font-size:1.5rem}
+  .maniglia::before{width:32px;height:4px;background:var(--faint);opacity:.5}
+  .cassetto{background:#fff;border-radius:28px 28px 0 0}
+  .c-titolo button.t{font-weight:500}
+  .ag-nome{font-weight:500}
+  .ag-emergenza{border-radius:16px}
+  #nuova button{border-radius:999px}
+  .segno-in{font-weight:500}
+  .riga .mini{border-radius:50%;border:0;background:#fff}
 
 
   /* animazione d'apertura: il tramonto dell'icona prende vita (circa 3,3 s, si salta con un tocco) */
@@ -415,7 +544,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"BYMH4yLBk+c53oAJy5pdbg==","iv":"e1F7PYXXDXmyKrhe","ct":"heeNU7I0LLzJwky111IpaxyzUqywIRO8EZbojkLGS3jZvyIH5hmfmC5uzQp6SZVqPgZPnCZtWfCbn3GuLf4h+lPCyHGNy8pMhJdHjm6TLqaFwkWiifs2N6GsJiBcC3NEEWn+9/ONBSCkoVrOO5AU+x1zShV0YL9E2mzuKAEjEUco9LG0P9wm4gdNuFrkVo4BYpRE/x3gvQVeNxQkGUMfC6UdwfI9rrQNE4M+RA7Cdm0SIpElid33x+2fQ96eoIWX3coa6pcXvuvTKyCgh5DTuIokJ3oM6wZvjgmAJahShktce0WeZ1zSC/H5Cj/di0ayB5zkrbRO+60c3BvrdjOXuVpD3XMPM/V+Q1gPeu9rQ08IZ+ivL+oq7vNruM/AF2hd/On1Bon6/BSFrv8j4jwIO9L9LLHR+Kv/pZNR9lkSAev92RqYibsVaVkpHIAn4FgBeh5a+hoz1hktsE52l5VOjxMsGLh+rYVfNslJCS7N+MNQLwRnoc8VkFnLlylJmg8duIM="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"MoDQMZTmuCScinROtbmRZw==","iv":"cwD+Jz6omaQwbPnC","ct":"M5JuHQW4KCZTRGV9a6r7HqB8VLyemrx1xu4Au/34oyEtBZWUCQPCXt+eP86MFvNVD0LD87wDmwO9oZYT/gUH4Tdsow/Qn0OajRqtgndzh7cVWDMU4N+dxFrPWs9Xc9RZhb8SJzH1/R9tjgECt5YvlmBnf22dxzLl53goFU47HLfTVaGCDzo8nNhc/mC1BUiUyoZyYbnzZ6SgVVsj9YvTXGYGjmNP7KkwzuGw6AP94xGIq9dVOgz3vsCAwWLZSH/SpCrJoRBdR5Vu7W2JR7wU7aXYk1VZl+AjSjo3Ywb8rvZRRQbrngvDBq1lxr4Tks1d/HTZClM+x2bEsPqfaogZoYNX1gENwmh5CmJ7eNuhr0nJhLZGDjRytu6I/BXCPTflE1aanP3+BReWwXax+7O7E6uhojTnjbdsVOUi97BURTf6iDtvMw88fTGBowqlBCURGgAVbuPH/kK1easVk13BEO2FzxSGQHaVn5/rNNPMm7v1ZA877O3uTLv+xcPxglWRlwo="}</script>
 
 <script>
 'use strict';
@@ -426,7 +555,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.3.202610180748';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.7.202701010019';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -447,7 +576,7 @@ function leggiJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e
 function scriviJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 let cfg = leggiJSON(CFG_KEY) || {};
 let D = leggiJSON(DATI_KEY);
-let S = { animProssimo:true, altre:{}, sel:null, tab:'programma', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
+let S = { animProssimo:true, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
   sync:{ stato:'', ora:null, errore:'' }, erroreBlocco:'', attesa:false, esitoImp:'' };
 function salvaCfg(){ scriviJSON(CFG_KEY, cfg); }
 function salvaLocale(){ if(!scriviJSON(DATI_KEY, D)) alert('Memoria del telefono piena: non riesco a salvare.'); }
@@ -583,7 +712,32 @@ function leggiInvito(){
     if(p.get('t')) cfg.tabella = p.get('t');
     salvaCfg();
   }
-  history.replaceState(null, '', location.pathname + location.search);
+  // nel browser il link resta com'è, perché chi aggiunge l'app alla schermata Home se lo porti dietro
+  if(INSTALLATA) history.replaceState(null, '', location.pathname + location.search);
+}
+
+/* ---------- installazione: dal browser si invita ad aggiungere l'app alla schermata Home ---------- */
+const INSTALLATA = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const SAFARI_IOS = IOS && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line\/|WhatsApp/i.test(navigator.userAgent);
+const NO_INSTALLA = APP_ID + '-installa-no';
+let promptInstalla = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalla = e; if(document.getElementById('installa')) mostraInstalla(); });
+window.addEventListener('appinstalled', () => { const el = document.getElementById('installa'); if(el) el.querySelector('.in-corpo').innerHTML = `<div class="in-fatto">${ic('ok')}<b>Fatto!</b><p>Ora apri il viaggio dall'icona sulla schermata Home: si apre a tutto schermo, come un'app.</p></div>`; });
+const icoCondividi = '<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+function mostraInstalla(forza){
+  if(INSTALLATA) return;
+  let no = false; try{ no = localStorage.getItem(NO_INSTALLA) === '1'; }catch(e){}
+  if(no && !forza) return;
+  let el = document.getElementById('installa');
+  if(!el){ el = document.createElement('div'); el.id = 'installa'; document.body.appendChild(el); }
+  const passi = promptInstalla ? `<button class="btn primary in-grande" data-a="installaApp">${ic('ok')} Installa l'app</button>`
+    : SAFARI_IOS ? `<ol class="in-passi"><li>Tocca <span class="in-ic">${icoCondividi}</span> <b>Condividi</b> nella barra in basso.</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>, poi apri il viaggio dalla sua icona.</li></ol>`
+    : IOS ? `<p class="in-nota">Per installarla serve <b>Safari</b>: copia il link e aprilo in Safari, poi segui i passaggi.</p><button class="btn primary in-grande" data-a="copiaLinkInstalla">${ic('link')} Copia il link</button>`
+    : `<ol class="in-passi"><li>Apri il menu del browser <b>⋮</b> in alto a destra.</li><li>Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</li><li>Apri il viaggio dalla sua icona.</li></ol>`;
+  el.innerHTML = `<div class="in-carta"><img class="in-icona" src="icona-192.png" alt="">
+    <h2>${esc(MARCHIO.app.nome)}</h2><div class="in-corpo"><p>Installa l'app sul telefono: si apre a tutto schermo, come un'app vera, e funziona anche senza rete.</p>${passi}</div>
+    <button class="in-dopo" data-a="installaDopo">Continua nel browser</button></div>`;
 }
 function linkInvito(){
   const p = new URLSearchParams({ c:cfg.codice });
@@ -633,7 +787,7 @@ const ICO = {
 const ic = (n, cls) => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''}>${ICO[n] || ''}</svg>`;
 
 const TABS = [
-  ['programma','casa','Home'], ['luoghi','pin','Map'], ['viaggio','aereo','Voli e hotel']
+  ['oggi','casa','Oggi'], ['programma','cal','Programma'], ['luoghi','pin','Mappa'], ['viaggio','aereo','Viaggio']
 ];
 const sezione = (titolo, azione) => `<div class="sec">${titolo}${azione || ''}</div>`;
 const piu = (a, k, t) => `<button class="agg" data-a="${a}"${k ? ` data-k="${k}"` : ''}>${ic('piu')}${t}</button>`;
@@ -660,7 +814,7 @@ function render(){
   S.anim = S.animProssimo; S.animProssimo = false;
   const app = document.getElementById('app');
   if(!cfg.codice || !D){ app.innerHTML = vistaBlocco(); return; }
-  const corpo = ({ programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio }[S.tab] || vistaProgramma)();
+  const corpo = ({ oggi:vistaOggi, programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio }[S.tab] || vistaOggi)();
   app.innerHTML = `
     <header class="topbar ${S.tab === 'luoghi' ? 'sopra-mappa' : ''}"><div class="wrap">
       <span class="dot"></span><div class="brand">${esc((D.viaggio && D.viaggio.titolo) || MARCHIO.app.nome)}</div>
@@ -669,7 +823,7 @@ function render(){
     </div></header>
     <main class="wrap ${S.anim ? 'anim' : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''}">${corpo}</main>
     <nav class="tabbar"><div class="wrap">${TABS.map(([k, i, n]) =>
-      `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div></nav>
+      `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}<span>${n}</span></button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
   aggiornaMappa();
 }
@@ -846,27 +1000,80 @@ function aggiornaOrologi(){
 }
 setInterval(aggiornaOrologi, 5000);
 
-/* ---------- programma ---------- */
-function vistaProgramma(){
+/* ---------- Oggi: la schermata d'apertura, pensata per il telefono in viaggio ---------- */
+// cosa serve adesso: prima della partenza il volo; durante il viaggio il programma di oggi, l'hotel della notte
+// e cosa c'è domani; sempre a un tocco mappa, voli e hotel, agenzia e assistenza
+const oraLocale = () => { const tz = (D.viaggio || {}).fuso; const o = tz ? oraIn(tz) : null; const d = new Date();
+  return o ? (+o.h) * 60 + (+o.m) : d.getHours() * 60 + d.getMinutes(); };
+const minuti = s => { const m = String(s || '').match(/(\d{1,2})[:.](\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+function saluto(){ const h = new Date().getHours(); return h < 5 ? 'Buonanotte' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'; }
+function navigaA(h, citta){ return h.lat && h.lon ? `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}` : maps(h.indirizzo || (h.nome + ' ' + (citta || ''))); }
+function schedaHotel(h, titolo){
+  const t = tappa(h.tappa), sito = linkOk(h.link);
+  return `<div class="carta-o" style="--c:var(--c-green)"><div class="co-testa"><span class="co-ic">${ic('letto')}</span>
+      <div><div class="eyebrow">${titolo}</div><div class="co-nome">${esc(h.nome)}</div>${h.indirizzo ? `<div class="co-info">${esc(h.indirizzo)}</div>` : `<div class="co-info">${esc(t.citta)}</div>`}</div></div>
+    <div class="co-azioni">${ext(navigaA(h, t.citta), 'primary', ic('mappa') + 'Portami lì')}${sito ? ext(sito, '', ic('link') + 'Sito') : ''}<button class="btn" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('info')}Dettagli</button></div></div>`;
+}
+function schedaGiornoOggi(g, titolo, conOra){
+  const t = tappa(g.tappa), voci = g.voci || [], adesso = oraLocale();
+  const prossima = conOra ? voci.findIndex(x => minuti(x.ora) != null && minuti(x.ora) >= adesso - 20) : -1;
+  return `<div class="carta-o" style="--c:${esc(t.colore)}"><button class="co-testa" data-a="apriGiorno" data-id="${g.id}"><span class="co-ic">${ic('cal')}</span>
+      <div style="flex:1;min-width:0"><div class="eyebrow">${titolo}</div><div class="co-nome">${esc(g.titolo || 'Giornata libera')}</div><div class="co-info">${esc(t.citta)}</div></div><span class="vai">${ic('chev-r')}</span></button>
+    ${voci.length ? `<ol class="linea">${voci.slice(0, 6).map((x, i) => `<li class="${i === prossima ? 'ora-adesso' : i < prossima ? 'passata' : ''}"><span class="l-ora">${esc(x.ora || '')}</span><span class="l-cosa">${esc(x.t)}</span></li>`).join('')}</ol>
+      ${voci.length > 6 ? `<button class="co-altro" data-a="apriGiorno" data-id="${g.id}">Altri ${voci.length - 6} passaggi</button>` : ''}`
+      : `<p class="co-libero">Giornata libera: scegli cosa vedere sulla mappa.</p><div class="co-azioni"><button class="btn primary" data-a="mappaCitta" data-v="${esc(g.tappa)}">${ic('pin')}Luoghi a ${esc(t.citta)}</button></div>`}</div>`;
+}
+function vistaOggi(){
   const v = D.viaggio || {}, oggi = oggiISO();
   const giorni = vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
   const prima = oggi < v.partenza, dopo = oggi > v.ritorno;
-  let grande, sotto;
-  if(prima){ const n = giorniTra(oggi, v.partenza); grande = `Mancano <b>${n}</b> ${n === 1 ? 'giorno' : 'giorni'}`;
-    sotto = `Si parte ${fmtD(v.partenza, { weekday:'long', day:'numeric', month:'long' })}`; }
-  else if(!dopo){ const i = giorni.findIndex(g => g.data === oggi); grande = `Giorno <b>${i + 1}</b> di ${giorni.length}`;
-    sotto = fmtD(oggi, { weekday:'long', day:'numeric', month:'long' }); }
-  else{ grande = 'Bentornati!'; sotto = `${giorni.length} giorni di viaggio`; }
-  const tappe = tappeNotte().map(t => { const n = giorniTra(t.dal, t.al);
-    return `<div style="--n:${n};--c:${esc(t.colore)}"><b>${esc(t.citta)}</b><span>${n} ${n === 1 ? 'notte' : 'notti'}</span></div>`; }).join('');
-  const gOggi = giorni.find(g => g.data === oggi);
-  return `<div class="titolo">Il viaggio</div>
-    <div class="hero"><div class="grande">${grande}</div><div class="sotto">${sotto}</div>${orologiHTML()}<div class="tappe">${tappe}</div></div>
-    ${gOggi ? sezione('Oggi') + rigaGiorno(gOggi, giorni.indexOf(gOggi), oggi) : ''}
-    ${sezione('Giorno per giorno', piu('nuovoGiorno', '', 'Aggiungi'))}
-    ${giorni.map((g, i) => rigaGiorno(g, i, oggi)).join('')}
-    ${schedaAgenzia()}
-    <p class="nota-pie" style="text-align:center;margin-top:18px">Versione ${VERSIONE}${AGENZIA.nome ? ' · realizzata con Itinera' : ''}</p>`;
+  const domaniISO = new Date(Date.parse(oggi + 'T12:00:00') + 864e5).toISOString().slice(0, 10);
+  const notte = tappaDellaNotte(oggi), hotel = notte && alloggioDiTappa(notte.id);
+  const gOggi = giorni.find(g => g.data === oggi), gDomani = giorni.find(g => g.data === domaniISO);
+  const totale = giorniTra(v.partenza, v.ritorno) + 1;
+  let testa;
+  if(prima){ const n = giorniTra(oggi, v.partenza);
+    testa = `<div class="eyebrow">${n <= 1 ? 'Ci siamo' : 'Conto alla rovescia'}</div><div class="o-grande">${n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`}</div>
+      <div class="o-sotto">${fmtD(v.partenza, { weekday:'long', day:'numeric', month:'long' })} → ${fmtD(v.ritorno, { day:'numeric', month:'long' })}</div>`; }
+  else if(!dopo){ const n = giorniTra(v.partenza, oggi) + 1;
+    testa = `<div class="eyebrow">Giorno ${n} di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}</div><div class="o-grande">${saluto()}</div>
+      <div class="o-sotto">${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</div>`; }
+  else testa = `<div class="eyebrow">Viaggio concluso</div><div class="o-grande">Bentornati!</div><div class="o-sotto">${totale} giorni di viaggio, ${tappeNotte().length} città.</div>`;
+  // prima di partire: il volo d'andata in evidenza
+  const andata = vis('voli').filter(x => x.tipo === 'andata').sort(ordineTratte)[0];
+  const ora = s => s ? s.slice(11, 16) : '';
+  const voloAndata = prima && andata ? `<button class="carta-o" style="--c:var(--c-blue)" data-a="dett" data-k="voli" data-id="${andata.id}"><div class="co-testa"><span class="co-ic">${ic('aereo')}</span>
+      <div style="flex:1;min-width:0"><div class="eyebrow">Volo d'andata · ${fmtD(andata.data, { day:'numeric', month:'short' })}</div><div class="co-nome">${esc(corto(andata.origine))} → ${esc(corto(andata.destinazione))}</div>
+      <div class="co-info">${esc([andata.numero, ora(andata.partenza) && 'parte alle ' + ora(andata.partenza)].filter(Boolean).join(' · '))}</div></div><span class="vai">${ic('chev-r')}</span></div></button>` : '';
+  const tel = n => String(n || '').replace(/[^+\d]/g, '');
+  const rapide = [
+    ['mappaCitta', 'pin', 'Mappa', notte ? notte.citta : 'Luoghi', notte ? notte.id : 'tutte', 'var(--c-blue)'],
+    ['tab', 'aereo', 'Voli e hotel', 'Biglietti e alloggi', 'viaggio', 'var(--c-purple)'],
+    ['tab', 'cal', 'Programma', `${giorni.length} giorni`, 'programma', 'var(--c-amber)'],
+    ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--c-green)']] : [])
+  ];
+  return `<div class="o-testa">${testa}</div>
+    ${!dopo ? orologiHTML() : ''}
+    ${voloAndata}
+    ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
+    ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
+    ${!prima && !dopo && gDomani ? schedaGiornoOggi(gDomani, 'Domani', false) : ''}
+    <div class="rapide">${rapide.map(([a, i, n, s, val, c]) => `<button class="rapida" style="--c:${c}" data-a="${a}" data-v="${esc(val)}"><span class="r-ic">${ic(i)}</span><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join('')}</div>
+    ${AGENZIA.nome && tel(AGENZIA.emergenza) ? `<a class="assistenza" href="tel:${esc(tel(AGENZIA.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio</b><small>${esc(AGENZIA.emergenza)}${AGENZIA.emergenzaOrari ? ' · ' + esc(AGENZIA.emergenzaOrari) : ''}</small></span></a>` : ''}
+    <div class="tappe" style="margin-top:22px">${tappeNotte().map(t => { const n = giorniTra(t.dal, t.al);
+      return `<div style="--n:${n};--c:${esc(t.colore)}"><b>${esc(t.citta)}</b><span>${n} ${n === 1 ? 'notte' : 'notti'}</span></div>`; }).join('')}</div>
+    <p class="nota-pie" style="text-align:center;margin-top:22px">Versione ${VERSIONE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
+}
+/* ---------- programma: tutti i giorni ---------- */
+function vistaProgramma(){
+  const oggi = oggiISO();
+  const giorni = vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
+  // giorni raggruppati per città, nell'ordine del viaggio
+  const gruppi = [];
+  for(const g of giorni){ const ult = gruppi[gruppi.length - 1]; if(ult && ult.tappa === g.tappa) ult.giorni.push(g); else gruppi.push({ tappa:g.tappa, giorni:[g] }); }
+  return `<div class="titolo">Programma</div><p class="sottotitolo">${giorni.length} giorni · tocca un giorno per orari e mappa.</p>
+    ${gruppi.map(gr => sezione(`<span class="pallino" style="--c:${esc(tappa(gr.tappa).colore)}"></span>${esc(tappa(gr.tappa).citta || 'Altro')}`) + gr.giorni.map(g => rigaGiorno(g, giorni.indexOf(g), oggi)).join('')).join('')}
+    <div style="margin-top:14px">${piu('nuovoGiorno', '', 'Aggiungi un giorno')}</div>`;
 }
 /* la tua agenzia: sempre a portata di tocco, durante e dopo il viaggio */
 function schedaAgenzia(){
@@ -945,14 +1152,15 @@ function vistaViaggio(){
     return sezione(`${esc(t.citta)} <span style="font-family:var(--sans);font-weight:500;font-size:.92rem;color:var(--muted)">${fmtD(t.dal, { day:'numeric', month:'short' })} → ${fmtD(t.al, { day:'numeric', month:'short' })} · ${n} ${n === 1 ? 'notte' : 'notti'}</span>`) +
       (scelti.map(rigaAlloggio).join('') || '<div class="vuoto">Hotel non ancora scelto.</div>');
   }).join('');
-  return `<div class="titolo">Voli e hotel</div><p class="sottotitolo">Tocca un hotel per aprire il suo sito. La freccia a destra apre i dettagli.</p>
+  return `<div class="titolo">Il viaggio</div><p class="sottotitolo">Voli, hotel, informazioni utili e la tua agenzia.</p>
     ${sezione('Voli', piu('nuovo', 'voli', 'Aggiungi'))}
     ${gruppiVoli(voli) || '<div class="vuoto">Nessun volo inserito.</div>'}
     ${sezione('Hotel', piu('nuovo', 'alloggi', 'Aggiungi'))}
     ${hotel}
     ${sezione('Info utili', piu('nuovo', 'info', 'Aggiungi'))}
     ${vis('info').map(x => `<button class="riga" style="--c:var(--c-cyan)" data-a="dett" data-k="info" data-id="${x.id}">
-      <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('')}`;
+      <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('')}
+    <div id="agenzia">${schedaAgenzia()}</div>`;
 }
 /* andata e ritorno sono viaggi con più tratte: ogni tratta è un volo a sé (campo tratta: 1, 2, …) */
 const ordineTratte = (a, b) => (+a.tratta || 1) - (+b.tratta || 1) || (a.partenza || a.data || '').localeCompare(b.partenza || b.data || '');
@@ -1207,6 +1415,8 @@ function foglioImpostazioni(){
 /* =========================== AZIONI =========================== */
 const A = {
   tab(d){ S.tab = d.v; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  mappaCitta(d){ S.tab = 'luoghi'; S.citta = d.v && trova('tappe', d.v) ? d.v : 'tutte'; S.cat = 'tutti'; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  agenzia(){ S.tab = 'viaggio'; render(); requestAnimationFrame(() => document.getElementById('agenzia')?.scrollIntoView({ behavior:'smooth', block:'start' })); },
   sync(){ syncOra(true); },
   async sblocca(){
     const c = normCodice(document.getElementById('codice-in').value);
@@ -1232,6 +1442,7 @@ const A = {
   tipo(d){ S.cat = d.v; render(); },
   cassetto(){ S.cassetto = !S.cassetto; render(); },
   aggiornaApp(){ aggiornaApp(); },
+  installaApp(){ installaApp(); }, installaDopo(){ installaDopo(); }, copiaLinkInstalla(){ copiaLinkInstalla(); },
   vediLuogo(d){
     const k = d.k || 'luoghi', r = trova(k, d.id);
     if(r && conPos(r) && MAPPA){ MAPPA.flyTo([r.lat, r.lon], Math.max(MAPPA.getZoom(), 15), { duration:.6 }); window.scrollTo({ top:0, behavior:'smooth' }); }
@@ -1390,7 +1601,7 @@ setInterval(() => { if(document.visibilityState === 'visible' && cfg.codice && D
     catch(e){ if(!D){ S.erroreBlocco = 'Il codice salvato non apre i dati: inseriscilo di nuovo.'; cfg.codice = ''; salvaCfg(); } }
   }
   render();
-  if(cfg.codice && D) syncOra();
+  if(cfg.codice && D){ syncOra(); setTimeout(() => mostraInstalla(), alba ? 3700 : 600); }
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   setTimeout(controllaVersione, 2500);
   setInterval(controllaVersione, 10 * 60 * 1000);
@@ -1406,6 +1617,15 @@ async function controllaVersione(){
     if(m && m[1] !== VERSIONE) avvisoVersione(m[1]);
   }catch(e){}
 }
+async function installaApp(){
+  if(!promptInstalla) return;
+  promptInstalla.prompt();
+  const r = await promptInstalla.userChoice.catch(() => ({}));
+  promptInstalla = null;
+  if(r.outcome !== 'accepted') mostraInstalla(true);
+}
+function installaDopo(){ try{ localStorage.setItem(NO_INSTALLA, '1'); }catch(e){} document.getElementById('installa')?.remove(); }
+async function copiaLinkInstalla(){ try{ await navigator.clipboard.writeText(linkInvito()); const b = document.querySelector('[data-a=copiaLinkInstalla]'); if(b) b.textContent = 'Link copiato: incollalo in Safari'; }catch(e){ prompt('Copia questo link e aprilo in Safari', linkInvito()); } }
 function avvisoVersione(v){
   let el = document.getElementById('nuova');
   if(!el){ el = document.createElement('div'); el.id = 'nuova'; document.body.appendChild(el); }

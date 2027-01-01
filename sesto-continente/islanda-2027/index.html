@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islanda 2027</title>
-<meta name="theme-color" content="#eef4f9">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -13,29 +13,37 @@
 <meta name="robots" content="noindex">
 <link rel="apple-touch-icon" sizes="180x180" href="icona-180.png?v=3">
 <link rel="icon" type="image/png" sizes="192x192" href="icona-192.png?v=3">
-<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // su iPhone e iPad niente manifest: così "Aggiungi alla schermata Home" conserva il link con il codice del viaggio
+  // (l'app installata su iOS ha una memoria separata da Safari e il codice deve arrivarle dal link)
+  if(!/iPad|iPhone|iPod/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    document.write('<link rel="manifest" href="manifest.webmanifest">');
+</script>
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <script src="vendor/leaflet/leaflet.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap">
 <style>
-  /* Stile Odoo, versione grande e ariosa: sempre chiaro, testi leggibili,
-     poche informazioni per schermata, dettagli in una scheda a parte. */
+  /* Stile Play Store (Material 3): fondo bianco, contenitori grigio-azzurri senza bordi e ben arrotondati,
+     pulsanti a pillola, barra in basso con la pillola sull'icona attiva, Google Sans / Roboto con pesi leggeri.
+     Pensato per il telefono in viaggio: pochi elementi grandi, tutto a portata di pollice. */
   :root{
     color-scheme:light;
-    --bg:#eef4f9; --surface:#ffffff; --surface-2:#f4f8fc; --sunken:#e7eef6;
-    --line:#e4ebf3; --line-2:#eef2f7; --ink:#132133; --muted:#4f5f75; --faint:#8494a8;
-    --teal:#0f8f9a; --teal-2:#0c6f79; --teal-soft:#dcf1f3;
-    --c-blue:#2f77d6; --c-orange:#e07a1a; --c-purple:#7c3aed; --c-red:#dc2626; --c-green:#2e9e5b; --c-cyan:#0891b2; --c-amber:#d69412;
-    --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-    --disp:"Archivo",var(--sans); --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
-    --shadow:0 1px 2px rgba(19,33,51,.04),0 8px 24px rgba(19,33,51,.06);
+    --bg:#ffffff; --surface:#f0f4f9; --surface-2:#e9eef6; --sunken:#dde3ea;
+    --line:#c4c7c5; --line-2:#e3e7ec; --ink:#1f1f1f; --muted:#444746; --faint:#747775;
+    --bar:#ffffff; --bar-ink:#1f1f1f;
+    --teal:#01875f; --teal-2:#00704f; --teal-soft:#c4eed0;
+    --c-blue:#0b57d0; --c-orange:#c2610c; --c-purple:#7b4bc9; --c-red:#b3261e; --c-green:#01875f; --c-cyan:#00799c; --c-amber:#a05f00;
+    --sans:"Google Sans Flex","Google Sans Text","Google Sans",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+    --disp:"Google Sans Flex","Google Sans","Product Sans",Roboto,system-ui,sans-serif; --mono:var(--sans);
+    --r:20px; --shadow:none;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;
-    -webkit-text-size-adjust:100%;padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+    -webkit-text-size-adjust:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit;transition:transform .12s ease}
   button:active{transform:scale(.98)}
@@ -46,13 +54,13 @@
   .wrap{max-width:680px;margin:0 auto;padding:0 18px}
 
   /* barra in alto */
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(238,244,249,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
-  .topbar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+  .topbar{position:sticky;top:0;z-index:20;background:var(--bar);color:var(--bar-ink);padding-top:env(safe-area-inset-top)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;height:58px}
+  .topbar .iconbtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:#fff}
   /* nella scheda Map la barra in alto galleggia sopra la mappa, che arriva fino in cima */
-  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:linear-gradient(rgba(238,244,249,.94),rgba(238,244,249,.72));border-bottom:0;box-shadow:0 2px 12px rgba(19,33,51,.10)}
-  .dot{width:38px;height:38px;border-radius:11px;flex:none;background:#2a2263 url(icona-180.png) center/cover;box-shadow:0 1px 3px rgba(19,33,51,.18)}
-  .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+  .topbar.sopra-mappa{position:fixed;left:0;right:0;background:color-mix(in srgb,var(--bar) 92%,transparent);box-shadow:0 2px 12px rgba(24,40,56,.18)}
+  .dot{width:36px;height:36px;border-radius:10px;flex:none;background:#2a2263 url(icona-180.png) center/cover;box-shadow:0 1px 3px rgba(19,33,51,.18)}
+  .brand{flex:1;min-width:0;font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .stato-sync{width:12px;height:12px;border-radius:50%;background:var(--faint);flex:none}
   .stato-sync.ok{background:var(--c-green)} .stato-sync.err{background:var(--c-red)} .stato-sync.corso{background:var(--c-amber)}
   .iconbtn{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--muted);flex:none;font-size:1.3rem}
@@ -63,24 +71,74 @@
   .sec{font-family:var(--disp);font-weight:700;font-size:1.2rem;margin:30px 2px 12px;display:flex;align-items:center;gap:10px}
   .sec .agg{margin-left:auto;font-family:var(--sans);font-size:.95rem;font-weight:600;color:var(--teal-2);display:inline-flex;align-items:center;gap:6px;padding:8px 4px}
 
+  /* Oggi */
+  .eyebrow{font-family:var(--mono);font-size:.74rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .o-testa{margin:22px 2px 16px}
+  .o-grande{font-family:var(--disp);font-weight:800;font-size:2.15rem;line-height:1.08;letter-spacing:-.02em;margin-top:4px}
+  .o-grande b{color:var(--teal)}
+  .o-sotto{color:var(--muted);margin-top:6px;text-transform:none}
+  .o-testa .o-sotto::first-letter{text-transform:uppercase}
+  .carta-o{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:12px;overflow:hidden;box-shadow:var(--shadow)}
+  .co-testa{display:flex;align-items:center;gap:14px;width:100%;padding:16px;text-align:left}
+  .co-ic{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+  .co-nome{font-family:var(--disp);font-weight:800;font-size:1.22rem;line-height:1.2;margin-top:2px}
+  .co-info{color:var(--muted);font-size:.95rem;margin-top:2px}
+  .carta-o .vai{color:var(--faint);font-size:1.3rem}
+  .co-azioni{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+  .co-azioni .btn{flex:1 1 0;min-width:0}
+  .co-azioni .btn.primary{flex:1.6 1 0}
+  .co-libero{margin:0;padding:0 16px 12px;color:var(--muted)}
+  .co-altro{display:block;width:100%;padding:12px 16px;border-top:1px solid var(--line-2);color:var(--teal-2);font-weight:600;text-align:left}
+  .linea{list-style:none;margin:0;padding:0 16px 10px;border-top:1px solid var(--line-2)}
+  .linea li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+  .linea li:last-child{border-bottom:0}
+  .l-ora{flex:none;width:52px;font-family:var(--mono);font-weight:600;font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .l-cosa{flex:1;line-height:1.35}
+  .linea li.passata{opacity:.5}
+  .linea li.ora-adesso .l-ora{color:var(--teal)}
+  .linea li.ora-adesso .l-cosa{font-weight:700}
+  .rapide{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .rapida{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:108px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);text-align:left;box-shadow:var(--shadow)}
+  .r-ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:1.25rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);margin-bottom:8px}
+  .rapida b{font-size:1.02rem}
+  .rapida small{color:var(--muted);font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .assistenza{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;border-radius:var(--r);background:var(--bar);color:#fff;text-decoration:none}
+  .assistenza>span:first-child{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f8c22a;color:var(--bar);font-size:1.25rem;flex:none}
+  .assistenza b{display:block} .assistenza small{color:#c3cedb}
+  .pallino{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+
   /* scheda grande in testa */
-  .hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow)}
+  .hero{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;box-shadow:var(--shadow)}
   .hero .grande{font-family:var(--disp);font-weight:800;font-size:2.1rem;line-height:1.1;letter-spacing:-.02em}
   .hero .grande b{color:var(--teal)}
   .hero .sotto{color:var(--muted);margin-top:6px;font-size:1rem}
   .orologi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-  .quadrante{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:10px 10px 12px;text-align:center}
-  .q-nome{font-family:var(--disp);font-weight:800;font-size:1rem;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .quadrante{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 12px;text-align:center}
+  .q-nome{font-family:var(--mono);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:7px}
   .q-nome::before{content:"";width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--line)}
   .quadrante.it .q-nome::before{background:linear-gradient(90deg,#009246 33%,#fff 33% 66%,#ce2b37 66%)}
   .quadrante.jp .q-nome::before{background:radial-gradient(circle,#bc002d 0 42%,#fff 46%)}
-  .q-schermo{background:linear-gradient(180deg,#16303d,#0f2430);border-radius:13px;padding:14px 4px 12px;
+  .q-schermo{background:var(--bar);border-radius:10px;padding:14px 4px 12px;
     box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 #fff;display:flex;justify-content:center}
   .q-ora{white-space:nowrap;font-family:var(--disp);font-weight:800;font-size:clamp(1.8rem,10.4vw,2.6rem);line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;
-    color:#8ff5ea;text-shadow:0 0 10px rgba(80,230,215,.55)}
+    color:#fff;text-shadow:none}
   .q-ora b{font-weight:800}
+  .q-analogico{display:none}
+  /* invito a installare l'app (solo nel browser) */
+  #installa{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:su .3s ease both}
+  .in-carta{width:min(480px,100%);background:var(--surface);color:var(--ink);border-radius:26px;padding:26px 22px calc(14px + env(safe-area-inset-bottom));text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+  .in-icona{width:76px;height:76px;border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .in-carta h2{font-family:var(--disp);font-weight:800;font-size:1.5rem;margin:12px 0 4px}
+  .in-carta p{color:var(--muted);margin:0 0 16px}
+  .in-grande{width:100%;min-height:54px;font-size:1.08rem}
+  .in-passi{text-align:left;margin:0 0 4px;padding-left:22px;line-height:1.5}
+  .in-passi li{margin-bottom:10px}
+  .in-ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--teal-soft);color:var(--teal-2);vertical-align:middle;font-size:1.1rem}
+  .in-nota{text-align:left}
+  .in-dopo{margin-top:12px;min-height:46px;color:var(--muted);font-weight:600;width:100%}
+  .in-fatto{color:var(--teal-2)} .in-fatto svg{font-size:2.4rem} .in-fatto b{display:block;font-size:1.3rem;margin:6px 0}
   .q-punti{font-style:normal;display:inline-block;margin:0 1px;position:relative;top:-.06em}
-  .quadrante.dest .q-ora{color:#ffc9a3;text-shadow:0 0 10px rgba(255,150,100,.5)}
+  .quadrante.dest .q-ora{color:#f8c22a;text-shadow:none}
   .q-giorno{margin-top:8px;color:var(--muted);font-size:.92rem;text-transform:capitalize}
   .tappe{display:flex;gap:6px;margin-top:18px}
   .tappe div{flex:1 1 0;min-width:0;border-radius:10px;padding:8px 9px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}
@@ -88,11 +146,11 @@
   .tappe span{font-size:.78rem;color:var(--muted);white-space:nowrap}
 
   /* righe grandi (elenco) */
-  #nuova{position:fixed;left:12px;right:12px;bottom:calc(60px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:18px;
+  #nuova{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;background:var(--ink);color:#fff;border-radius:18px;
     padding:12px 12px 12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
   #nuova span{flex:1;line-height:1.3} #nuova small{color:#b9c6d6}
   #nuova button{background:var(--teal);color:#fff;font-weight:700;border-radius:12px;padding:0 18px;min-height:46px}
-  .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+  .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
   .vv-testa{display:flex;align-items:center;gap:14px;padding:14px 16px 10px}
   .vv-testa .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;font-size:1.4rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
   .viaggio-volo.ritorno .vv-testa svg{transform:scaleX(-1)}
@@ -104,10 +162,10 @@
   .tratta .nome{font-weight:600}
   .tratta .info{color:var(--muted);font-size:.92rem}
   .tratta .vai{color:var(--faint);font-size:1.2rem}
-  .riga{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  .riga{display:flex;align-items:center;gap:14px;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
     padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow);text-align:left;text-decoration:none;color:inherit}
-  .riga.oggi{border:2px solid var(--teal)}
-  .ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;font-size:1.45rem;
+  .riga.oggi{border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+  .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;font-size:1.45rem;
     background:color-mix(in srgb,var(--c,var(--teal)) 14%,var(--surface));color:var(--c,var(--teal))}
   .ic.data{flex-direction:column;line-height:1}
   .ic.data b{font-family:var(--disp);font-size:1.3rem;font-weight:800}
@@ -124,7 +182,7 @@
   .prezzo{font-family:var(--disp);font-weight:800;font-size:1.15rem;white-space:nowrap;text-align:right}
 
   /* pulsanti */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;white-space:nowrap;padding:10px 16px;border-radius:14px;font-size:1rem;font-weight:600;
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;white-space:nowrap;padding:10px 16px;border-radius:12px;font-size:1rem;font-weight:600;
     border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
   .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
   .btn.maps{background:var(--teal-soft);border-color:transparent;color:var(--teal-2)}
@@ -160,12 +218,14 @@
   .nota-pie{font-size:.88rem;color:var(--muted);line-height:1.5;margin:10px 2px 0}
 
   /* menu in basso */
-  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
   .tabbar .wrap{display:flex;padding:0 4px}
-  .tabbar button{flex:1;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;height:48px;padding:0;font-size:.92rem;font-weight:600;color:var(--faint);text-align:center}
-  .tabbar button svg{font-size:1.3rem}
-  .tabbar button.on{color:var(--teal-2)}
+  .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:60px;padding:0;font-size:.76rem;font-weight:600;color:var(--faint);text-align:center;position:relative}
+  .tabbar button svg{font-size:1.45rem}
+  .tabbar button.on{color:var(--ink)}
+  .tabbar button.on::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--teal)}
+  .tabbar button.on svg{stroke-width:2.3;color:var(--teal)}
   .tabbar button.on svg{stroke-width:2.3}
 
   /* scheda di dettaglio / modulo */
@@ -176,7 +236,7 @@
   @keyframes sale{from{transform:translateY(30px)}to{transform:none}}
   .foglio-h{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:12px;padding:16px 0 12px;z-index:2}
   .foglio-h h2{font-family:var(--disp);font-weight:800;font-size:1.35rem;margin:0;flex:1;line-height:1.2}
-  .blocco{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+  .blocco{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
   .blocco p{margin:0;line-height:1.55}
   .etichetta{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:4px}
   .avviso{display:flex;gap:10px;align-items:flex-start;padding:14px;border-radius:16px;margin-bottom:12px;line-height:1.5;
@@ -219,7 +279,7 @@
 
 
   /* mappa a tutto schermo nella scheda Luoghi */
-  #mappa-box{position:fixed;left:0;right:0;top:0;bottom:calc(49px + env(safe-area-inset-bottom));z-index:15;background:#e9eef3;--chiuso:150px}
+  #mappa-box{position:fixed;left:0;right:0;top:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:15;background:#e9eef3;--chiuso:150px}
   #mappa .leaflet-bottom{bottom:calc(var(--chiuso) - 8px)}
   #mappa{position:absolute;inset:0}
   #mappa-filtri{position:absolute;top:calc(70px + env(safe-area-inset-top));left:10px;right:10px;z-index:500;padding:0}
@@ -232,9 +292,9 @@
   #mappa-aiuto span{flex:1} #mappa-aiuto button{color:#7fe3ea;font-weight:700;padding:8px}
   main.con-mappa{padding:0;min-height:0}
   /* elenco dei luoghi: pannello sopra la mappa, chiuso in basso, trascinato su arriva a metà schermo */
-  .cassetto{position:fixed;left:0;right:0;bottom:calc(49px + env(safe-area-inset-bottom));z-index:20;height:150px;background:var(--bg);
+  .cassetto{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(150px + 76px + env(safe-area-inset-bottom));padding-bottom:calc(76px + env(safe-area-inset-bottom));background:var(--bg);
     border-radius:22px 22px 0 0;box-shadow:0 -6px 22px rgba(19,33,51,.16);display:flex;flex-direction:column;transition:height .28s cubic-bezier(.2,.8,.2,1);touch-action:none}
-  .cassetto.aperto{height:56vh}
+  .cassetto.aperto{height:calc(56vh + 76px)}
   .maniglia{display:block;width:100%;padding:10px 0 4px;background:none;border:0}
   .maniglia::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:#c3cfdc;margin:0 auto}
   .c-testa{padding:0 16px;touch-action:none}
@@ -260,6 +320,76 @@
   .segno.luogo .segno-in::after{background:#fff;border-color:var(--c)}
   .segno.luogo .segno-in svg{color:var(--c)}
 
+  /* ===== Play Store: ritocchi sopra le regole comuni ===== */
+  body{font-size:16px;letter-spacing:.01em}
+  .topbar{background:var(--bg);color:var(--ink);box-shadow:none}
+  .topbar .wrap{height:64px}
+  .topbar .iconbtn,.iconbtn{background:transparent;border:0;color:var(--muted);border-radius:50%;width:48px;height:48px}
+  .topbar.sopra-mappa{background:color-mix(in srgb,#fff 94%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .dot{border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .brand{font-weight:500;font-size:1.3rem;letter-spacing:0}
+  .titolo{font-weight:400;font-size:1.9rem;letter-spacing:0;margin:18px 0 4px}
+  .sottotitolo{color:var(--muted)}
+  .sec{font-weight:500;font-size:1.25rem;margin:28px 2px 12px}
+  .sec .agg{color:var(--teal-2);font-weight:500}
+  .eyebrow{font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--muted)}
+  .o-testa{margin:14px 2px 18px}
+  .o-grande{font-weight:400;font-size:2.2rem;letter-spacing:0;line-height:1.15}
+  .o-grande b{font-weight:500}
+  .hero,.carta-o,.rapida,.riga,.viaggio-volo,.blocco,.quadrante{background:var(--surface);border:0;border-radius:var(--r);box-shadow:none}
+  .riga.oggi{background:var(--teal-soft);box-shadow:none}
+  .riga .nome,.vv-testa .nome{font-weight:500}
+  .co-nome{font-weight:500;font-size:1.25rem}
+  .ic,.co-ic,.vv-testa .ic{border-radius:14px;background:#fff;color:var(--c,var(--teal))}
+  .r-ic{border-radius:12px;background:#fff}
+  .rapida b{font-weight:500}
+  .rapida{min-height:104px}
+  .linea,.linea li,.co-altro,.tratta{border-color:#dde3ea}
+  .l-ora{font-family:var(--sans);font-weight:500}
+  .linea li.ora-adesso .l-cosa{font-weight:500}
+  .co-altro{color:var(--teal-2);font-weight:500}
+  .btn{border-radius:999px;font-weight:500;min-height:48px;background:transparent;border:1px solid var(--faint);color:var(--teal-2)}
+  .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.maps{background:var(--teal-soft);border-color:transparent;color:color-mix(in srgb,var(--teal) 55%,#000)}
+  .chips button{border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:500;padding:8px 14px;font-size:.92rem}
+  .chips button.on{background:var(--teal-soft);border-color:transparent;color:color-mix(in srgb,var(--teal) 50%,#000)}
+  .badge{font-weight:500;border-radius:8px}
+  .assistenza{background:var(--teal-soft);color:var(--ink);border-radius:var(--r)}
+  .assistenza>span:first-child{background:var(--teal);color:#fff}
+  .assistenza small{color:var(--muted)}
+  .quadrante{padding:12px 10px 12px}
+  .q-nome{font-family:var(--sans);font-size:.86rem;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted);margin-bottom:2px}
+  .q-schermo{background:transparent;box-shadow:none;padding:2px 0}
+  .q-ora{color:var(--ink);font-family:var(--disp);font-weight:400;font-size:clamp(2.2rem,11vw,2.8rem)}
+  .q-ora b{font-weight:400}
+  .quadrante.dest .q-ora{color:var(--teal)}
+  .q-giorno{margin-top:2px}
+  .tappe div{border-radius:12px}
+  .tappe b{font-weight:500}
+  /* barra delle schede: pillola scura galleggiante, la scheda attiva si allarga e mostra il nome */
+  .tabbar{left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;padding:0;border:0;border-radius:999px;
+    background:#1f1f1f;box-shadow:0 8px 24px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tabbar .wrap{display:flex;gap:4px;padding:6px;max-width:none}
+  .tabbar button{flex:1 1 0;height:52px;min-width:0;flex-direction:row;gap:8px;border-radius:999px;color:#b8bcc2;font-size:.95rem;font-weight:500;
+    transition:flex-grow .25s ease,background .25s ease,color .2s}
+  .tabbar button svg{font-size:1.45rem;width:1em;height:1em;padding:0;background:none}
+  .tabbar button span{display:none;white-space:nowrap}
+  .tabbar button.on{flex-grow:2.3;background:var(--teal);color:#fff}
+  .tabbar button.on span{display:inline}
+  .tabbar button.on::before{display:none}
+  .tabbar button.on svg{background:none;color:#fff;stroke-width:2.2}
+  .foglio{background:#fff;border-radius:28px 28px 0 0}
+  .foglio-h{background:#fff}
+  .foglio-h h2{font-weight:400;font-size:1.5rem}
+  .maniglia::before{width:32px;height:4px;background:var(--faint);opacity:.5}
+  .cassetto{background:#fff;border-radius:28px 28px 0 0}
+  .c-titolo button.t{font-weight:500}
+  .ag-nome{font-weight:500}
+  .ag-emergenza{border-radius:16px}
+  #nuova button{border-radius:999px}
+  .segno-in{font-weight:500}
+  .riga .mini{border-radius:50%;border:0;background:#fff}
+
 
   /* animazione d'apertura: il tramonto dell'icona prende vita (circa 3,3 s, si salta con un tocco) */
   #alba{position:fixed;inset:0;z-index:100;background:#070a24;cursor:pointer;animation:a-via .6s ease 2.9s forwards}
@@ -273,6 +403,15 @@
   #alba .a-nuvole{opacity:0;animation:a-nuvole 2.4s ease .8s forwards}
   #alba .a-ramo{transform-box:fill-box;transform-origin:0 0;animation:a-ondeggia 2.6s ease-in-out infinite alternate}
   #alba .a-petalo{opacity:0;transform:translate(var(--x),-40px) scale(var(--s));animation:a-cade var(--t) linear var(--d) forwards}
+  .blocco.agenzia .ag-testa{display:flex;align-items:center;gap:14px}
+  .ag-logo{max-height:56px;max-width:120px;object-fit:contain;border-radius:10px;background:#fff}
+  .ag-nome{font-family:var(--disp);font-weight:800;font-size:1.2rem}
+  .ag-slogan{color:var(--muted);margin-top:2px}
+  .ag-consulente{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .ag-emergenza{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--teal-soft);color:var(--teal-2);text-decoration:none}
+  .ag-emergenza span:first-child{font-size:1.4rem;display:grid}
+  .ag-dove{color:var(--muted);font-size:.92rem;margin-top:12px}
+  #alba .a-logo{display:block;margin:0 auto 14px;max-height:72px;max-width:180px;background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   #alba .a-titolo{position:absolute;left:0;right:0;top:24%;text-align:center;color:#fff;opacity:0;transform:translateY(12px);
     animation:a-titolo .9s ease 1.3s forwards;text-shadow:0 2px 18px rgba(20,10,60,.45)}
   #alba .a-titolo b{display:block;font-family:var(--disp);font-weight:800;font-size:2.4rem;letter-spacing:-.01em}
@@ -289,109 +428,46 @@
   @keyframes a-via{to{opacity:0;visibility:hidden}}
   @media (prefers-reduced-motion:reduce){ #alba{display:none} }
 </style>
+
 </head>
 <body>
 <!-- Animazione d'apertura: il tramonto dell'icona prende vita. Si salta con un tocco. -->
 <div id="alba" aria-hidden="true">
-<!-- scena generica: notte che diventa tramonto, sole che sorge dietro le colline -->
-  <svg viewBox="0 0 512 1110" preserveAspectRatio="xMidYMax slice">
-    <defs>
-    <linearGradient id="a-cielo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f2461"/>
-      <stop offset=".34" stop-color="#5a2f86"/>
-      <stop offset=".58" stop-color="#d1477a"/>
-      <stop offset=".78" stop-color="#ff8f5e"/>
-      <stop offset="1" stop-color="#ffd59a"/>
-    </linearGradient>
-    <radialGradient id="a-alone" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/>
-      <stop offset=".45" stop-color="#ffb36b" stop-opacity=".45"/>
-      <stop offset="1" stop-color="#ff7a59" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="a-sole" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff6c9"/>
-      <stop offset="1" stop-color="#ffb259"/>
-    </linearGradient>
-    <linearGradient id="a-monte" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#4b3f9e"/>
-      <stop offset=".5" stop-color="#3a2f80"/>
-      <stop offset="1" stop-color="#2a2263"/>
-    </linearGradient>
-    <linearGradient id="a-neve" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".55" stop-color="#f3e9ff"/>
-      <stop offset="1" stop-color="#c9b8f0"/>
-    </linearGradient>
-    <linearGradient id="a-colle" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1c3f5c"/>
-      <stop offset="1" stop-color="#0d2236"/>
-    </linearGradient>
-    <linearGradient id="a-colle2" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#123049"/>
-      <stop offset="1" stop-color="#081726"/>
-    </linearGradient>
-    <clipPath id="a-disco"><circle cx="256" cy="268" r="92"/></clipPath>
-    <g id="a-fiore">
-      <g fill="#ffc6d9">
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9"/>
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(72)"/>
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(144)"/>
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(216)"/>
-        <ellipse cx="0" cy="-9" rx="6.5" ry="9" transform="rotate(288)"/>
-      </g>
-      <circle r="4.2" fill="#ff7aa5"/>
-      <circle r="1.8" fill="#ffe08a"/>
-    </g>
-    <path id="a-petalo" d="M0 -7 C5 -5 6 3 0 7 C-6 3 -5 -5 0 -7 Z" fill="#ffd3e2"/>
-    <path id="a-scintilla" d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#fff"/>
-  
-      <linearGradient id="a-notte" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#070a24"/><stop offset=".55" stop-color="#151a4a"/><stop offset="1" stop-color="#2a2a63"/>
-      </linearGradient>
-      <linearGradient id="a-tramonto" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#151a4f"/><stop offset=".35" stop-color="#2a2a6e"/><stop offset=".55" stop-color="#5a2f86"/>
-        <stop offset=".72" stop-color="#d1477a"/><stop offset=".86" stop-color="#ff8f5e"/><stop offset="1" stop-color="#ffd59a"/>
-      </linearGradient>
-    </defs>
-    <rect width="512" height="1110" fill="url(#a-notte)"/>
-    <rect class="a-tramonto" width="512" height="1110" fill="url(#a-tramonto)"/>
-    <g class="a-stelle" fill="#fff"><circle cx="175" cy="164" r="1.8" style="animation-delay:0.98s"/><circle cx="47" cy="558" r="1" style="animation-delay:0.55s"/><circle cx="39" cy="529" r="1.2" style="animation-delay:0.06s"/><circle cx="232" cy="438" r="1" style="animation-delay:0.36s"/><circle cx="292" cy="444" r="1" style="animation-delay:1.24s"/><circle cx="73" cy="238" r="2.2" style="animation-delay:1.42s"/><circle cx="305" cy="416" r="1" style="animation-delay:1.46s"/><circle cx="33" cy="146" r="1.5" style="animation-delay:0.63s"/><circle cx="286" cy="130" r="2.2" style="animation-delay:0.46s"/><circle cx="427" cy="195" r="1" style="animation-delay:0.87s"/><circle cx="337" cy="202" r="1.5" style="animation-delay:0.15s"/><circle cx="374" cy="74" r="2.2" style="animation-delay:0.09s"/><circle cx="115" cy="518" r="2.2" style="animation-delay:0.64s"/><circle cx="170" cy="486" r="2.2" style="animation-delay:1.39s"/><circle cx="195" cy="316" r="1.2" style="animation-delay:1.19s"/><circle cx="367" cy="259" r="1" style="animation-delay:0.86s"/><circle cx="278" cy="516" r="1.5" style="animation-delay:1.09s"/><circle cx="157" cy="84" r="1" style="animation-delay:0.77s"/><circle cx="94" cy="360" r="1.2" style="animation-delay:1.40s"/><circle cx="225" cy="50" r="1" style="animation-delay:1.15s"/><circle cx="303" cy="331" r="1.5" style="animation-delay:1.04s"/><circle cx="314" cy="518" r="2.2" style="animation-delay:1.20s"/><circle cx="45" cy="105" r="1.5" style="animation-delay:0.71s"/><circle cx="350" cy="76" r="1" style="animation-delay:1.10s"/><circle cx="168" cy="466" r="1.5" style="animation-delay:1.07s"/><circle cx="464" cy="365" r="1" style="animation-delay:1.41s"/><circle cx="191" cy="182" r="2.2" style="animation-delay:0.18s"/><circle cx="40" cy="233" r="1.5" style="animation-delay:0.19s"/><circle cx="136" cy="417" r="1.8" style="animation-delay:1.38s"/><circle cx="264" cy="92" r="1.2" style="animation-delay:0.67s"/><circle cx="291" cy="294" r="1.2" style="animation-delay:1.23s"/><circle cx="452" cy="295" r="1.8" style="animation-delay:1.48s"/><circle cx="359" cy="399" r="1.2" style="animation-delay:0.23s"/><circle cx="100" cy="164" r="1.2" style="animation-delay:0.99s"/><circle cx="16" cy="506" r="2.2" style="animation-delay:0.27s"/><circle cx="154" cy="14" r="1.2" style="animation-delay:0.63s"/><circle cx="199" cy="336" r="1.2" style="animation-delay:1.04s"/><circle cx="273" cy="65" r="1.8" style="animation-delay:1.35s"/><circle cx="409" cy="411" r="1.8" style="animation-delay:0.60s"/><circle cx="63" cy="503" r="1.8" style="animation-delay:0.09s"/><circle cx="44" cy="223" r="1.8" style="animation-delay:0.24s"/><circle cx="184" cy="63" r="1" style="animation-delay:0.00s"/></g>
-    <g transform="translate(0 520)">
-      <g class="a-sole">  <!-- sole con alone e fasce di luce -->
-  <circle class="a-alone" cx="256" cy="268" r="170" fill="url(#a-alone)"/>
-  <g clip-path="url(#a-disco)">
-    <rect x="150" y="170" width="212" height="200" fill="url(#a-sole)"/>
-    <g fill="#ff9a62" opacity=".55">
-      <rect x="150" y="300" width="212" height="5"/>
-      <rect x="150" y="315" width="212" height="7"/>
-      <rect x="150" y="332" width="212" height="9"/>
-      <rect x="150" y="351" width="212" height="12"/>
-    </g>
+<!-- scena nord: notte artica con aurora boreale che ondeggia sopra montagne innevate -->
+<style>
+  #alba .n-aurora{opacity:0;animation:n-appare 1.6s ease .2s forwards}
+  #alba .n-aurora path{transform-box:fill-box;transform-origin:50% 100%;animation:n-danza 3.2s ease-in-out infinite alternate}
+  #alba .n-aurora path:nth-child(2){animation-duration:2.6s;animation-delay:-.8s}
+  #alba .n-aurora path:nth-child(3){animation-duration:3.8s;animation-delay:-1.4s}
+  #alba .n-luna{opacity:0;animation:n-appare 1.2s ease .6s forwards}
+  #alba .n-neve circle{animation:n-neve linear infinite}
+  @keyframes n-appare{to{opacity:1}}
+  @keyframes n-danza{from{transform:skewX(-8deg) scaleY(.92)}to{transform:skewX(8deg) scaleY(1.06)}}
+  @keyframes n-neve{from{transform:translateY(-40px)}to{transform:translateY(1120px)}}
+</style>
+<svg viewBox="0 0 512 1110" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="n-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030816"/><stop offset=".6" stop-color="#0b1f3a"/><stop offset="1" stop-color="#173659"/></linearGradient>
+    <linearGradient id="n-a1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cffc4" stop-opacity="0"/><stop offset=".5" stop-color="#5dffb0" stop-opacity=".55"/><stop offset="1" stop-color="#2fd6a0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="n-a2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c58bff" stop-opacity="0"/><stop offset=".5" stop-color="#a77bff" stop-opacity=".45"/><stop offset="1" stop-color="#5dffb0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="n-monte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf7"/><stop offset=".35" stop-color="#8fa6c2"/><stop offset="1" stop-color="#2b3f5c"/></linearGradient>
+    <linearGradient id="n-monte2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5578"/><stop offset="1" stop-color="#14243a"/></linearGradient>
+  </defs>
+  <rect width="512" height="1110" fill="url(#n-cielo)"/>
+  <g class="a-stelle" fill="#fff"><circle cx="424" cy="450" r="2.2" style="animation-delay:0.42s"/><circle cx="217" cy="377" r="1.8" style="animation-delay:1.44s"/><circle cx="82" cy="94" r="1.2" style="animation-delay:0.23s"/><circle cx="342" cy="248" r="1" style="animation-delay:0.73s"/><circle cx="306" cy="196" r="1.5" style="animation-delay:0.42s"/><circle cx="79" cy="439" r="2.2" style="animation-delay:0.55s"/><circle cx="294" cy="336" r="1.2" style="animation-delay:1.04s"/><circle cx="268" cy="642" r="1" style="animation-delay:0.68s"/><circle cx="450" cy="582" r="1.8" style="animation-delay:0.60s"/><circle cx="206" cy="116" r="1.8" style="animation-delay:0.95s"/><circle cx="36" cy="205" r="1" style="animation-delay:1.48s"/><circle cx="230" cy="176" r="1" style="animation-delay:0.51s"/><circle cx="31" cy="114" r="1" style="animation-delay:0.85s"/><circle cx="279" cy="113" r="1.5" style="animation-delay:0.92s"/><circle cx="41" cy="222" r="2.2" style="animation-delay:0.56s"/><circle cx="329" cy="268" r="1.5" style="animation-delay:0.90s"/><circle cx="247" cy="135" r="1" style="animation-delay:1.27s"/><circle cx="505" cy="487" r="1.8" style="animation-delay:0.73s"/><circle cx="48" cy="157" r="1" style="animation-delay:1.12s"/><circle cx="384" cy="281" r="1.8" style="animation-delay:1.24s"/><circle cx="87" cy="538" r="1" style="animation-delay:0.31s"/><circle cx="492" cy="550" r="1.5" style="animation-delay:0.22s"/><circle cx="283" cy="37" r="2.2" style="animation-delay:0.45s"/><circle cx="334" cy="103" r="1.5" style="animation-delay:0.78s"/><circle cx="470" cy="181" r="1.5" style="animation-delay:1.16s"/><circle cx="277" cy="564" r="2.2" style="animation-delay:0.49s"/><circle cx="119" cy="637" r="1.2" style="animation-delay:1.21s"/><circle cx="423" cy="420" r="1.2" style="animation-delay:0.30s"/><circle cx="257" cy="374" r="1" style="animation-delay:1.48s"/><circle cx="409" cy="296" r="1.8" style="animation-delay:0.39s"/><circle cx="359" cy="629" r="1.5" style="animation-delay:0.67s"/><circle cx="484" cy="367" r="1.5" style="animation-delay:0.12s"/><circle cx="57" cy="242" r="1.8" style="animation-delay:0.30s"/><circle cx="109" cy="504" r="2.2" style="animation-delay:1.48s"/><circle cx="317" cy="11" r="1.8" style="animation-delay:1.36s"/><circle cx="181" cy="668" r="1" style="animation-delay:1.25s"/><circle cx="66" cy="407" r="1.2" style="animation-delay:0.72s"/><circle cx="96" cy="454" r="1.5" style="animation-delay:0.13s"/><circle cx="489" cy="415" r="1.8" style="animation-delay:0.60s"/><circle cx="489" cy="96" r="1.2" style="animation-delay:0.26s"/><circle cx="70" cy="38" r="1.2" style="animation-delay:0.89s"/><circle cx="243" cy="681" r="1.2" style="animation-delay:0.92s"/><circle cx="310" cy="495" r="1.5" style="animation-delay:0.23s"/><circle cx="285" cy="144" r="1" style="animation-delay:0.02s"/><circle cx="502" cy="675" r="1" style="animation-delay:0.79s"/><circle cx="483" cy="152" r="1.8" style="animation-delay:1.48s"/><circle cx="104" cy="226" r="1" style="animation-delay:0.38s"/><circle cx="154" cy="523" r="1.2" style="animation-delay:1.15s"/><circle cx="171" cy="275" r="2.2" style="animation-delay:0.63s"/><circle cx="72" cy="72" r="1.5" style="animation-delay:1.35s"/><circle cx="344" cy="607" r="2.2" style="animation-delay:0.63s"/><circle cx="474" cy="523" r="1.2" style="animation-delay:0.80s"/><circle cx="273" cy="532" r="1" style="animation-delay:1.31s"/><circle cx="402" cy="197" r="2.2" style="animation-delay:0.01s"/><circle cx="414" cy="163" r="1.2" style="animation-delay:0.21s"/><circle cx="321" cy="133" r="2.2" style="animation-delay:0.09s"/><circle cx="354" cy="540" r="2.2" style="animation-delay:0.83s"/><circle cx="406" cy="118" r="2.2" style="animation-delay:0.09s"/><circle cx="102" cy="293" r="1" style="animation-delay:1.16s"/><circle cx="264" cy="473" r="2.2" style="animation-delay:0.04s"/></g>
+  <g class="n-aurora">
+    <path d="M-40 520 C60 380 140 460 230 360 C320 260 400 360 560 250 L560 600 L-40 600 Z" fill="url(#n-a1)"/>
+    <path d="M-40 470 C80 330 170 420 260 300 C350 200 430 300 560 200 L560 520 L-40 520 Z" fill="url(#n-a2)"/>
+    <path d="M-40 600 C100 500 180 560 280 470 C380 390 450 470 560 400 L560 680 L-40 680 Z" fill="url(#n-a1)"/>
   </g>
-</g>
-      <g class="a-nuvole">  <!-- nuvole sottili -->
-  <g fill="#ffd0b0" opacity=".55">
-    <rect x="40" y="214" width="150" height="7" rx="3.5"/>
-    <rect x="70" y="228" width="96" height="5" rx="2.5"/>
-    <rect x="330" y="198" width="140" height="7" rx="3.5"/>
-    <rect x="360" y="212" width="80" height="5" rx="2.5"/>
-  </g>
-
-</g>
-        <!-- colline -->
-  <path d="M-10 420 Q90 360 200 400 T420 380 T522 392 L522 522 L-10 522 Z" fill="url(#a-colle)"/>
-  <path d="M-10 460 Q110 420 230 452 T522 436 L522 522 L-10 522 Z" fill="url(#a-colle2)"/>
-
-  
-
-
-    </g>
-    <rect x="0" y="1030" width="512" height="80" fill="#081726"/>
-    
-  </svg>
-  
-
-  <div class="a-titolo"><b>Islanda 2027</b><span>Il giro dell'isola</span></div>
+  <circle class="n-luna" cx="400" cy="200" r="26" fill="#f4f1e6" opacity=".9"/>
+  <path d="M-10 900 L90 720 L150 790 L250 640 L350 780 L410 720 L522 860 L522 1110 L-10 1110 Z" fill="url(#n-monte)"/>
+  <path d="M250 640 L222 690 L240 682 L252 700 L268 684 L282 694 Z M90 720 L72 752 L92 744 L104 758 L114 742 Z" fill="#fff"/>
+  <path d="M-10 960 Q120 900 250 950 T522 930 L522 1110 L-10 1110 Z" fill="url(#n-monte2)"/>
+  <path d="M-10 1020 Q140 990 280 1020 T522 1005 L522 1110 L-10 1110 Z" fill="#eef4fb"/>
+  <g class="n-neve" fill="#fff" opacity=".8"><circle cx="462" cy="-184" r="2" style="animation-duration:5.3s;animation-delay:-5.8s"/><circle cx="315" cy="-69" r="1.5" style="animation-duration:6.8s;animation-delay:-2.7s"/><circle cx="278" cy="-78" r="2.5" style="animation-duration:7.8s;animation-delay:-4.2s"/><circle cx="453" cy="-134" r="2.5" style="animation-duration:7.6s;animation-delay:-1.2s"/><circle cx="234" cy="-165" r="2" style="animation-duration:4.5s;animation-delay:-2.7s"/><circle cx="42" cy="-29" r="1.5" style="animation-duration:5.7s;animation-delay:-1.3s"/><circle cx="160" cy="0" r="1.5" style="animation-duration:7.6s;animation-delay:-0.9s"/><circle cx="371" cy="-36" r="2.5" style="animation-duration:5.5s;animation-delay:-1.5s"/><circle cx="75" cy="-81" r="1.5" style="animation-duration:7.0s;animation-delay:-0.6s"/><circle cx="458" cy="-76" r="1.5" style="animation-duration:8.0s;animation-delay:-5.0s"/><circle cx="87" cy="-20" r="2" style="animation-duration:8.0s;animation-delay:-2.4s"/><circle cx="220" cy="-150" r="2" style="animation-duration:5.3s;animation-delay:-4.3s"/><circle cx="14" cy="-114" r="2.5" style="animation-duration:5.8s;animation-delay:-4.2s"/><circle cx="201" cy="-116" r="2.5" style="animation-duration:6.5s;animation-delay:-3.1s"/><circle cx="37" cy="-172" r="1.5" style="animation-duration:7.9s;animation-delay:-0.6s"/><circle cx="140" cy="-131" r="1.5" style="animation-duration:7.6s;animation-delay:-1.1s"/><circle cx="391" cy="-167" r="2" style="animation-duration:7.4s;animation-delay:-4.1s"/><circle cx="489" cy="-134" r="2" style="animation-duration:4.6s;animation-delay:-5.5s"/><circle cx="297" cy="-74" r="2.5" style="animation-duration:5.3s;animation-delay:-1.7s"/><circle cx="414" cy="-24" r="1.5" style="animation-duration:5.7s;animation-delay:-0.4s"/><circle cx="485" cy="-196" r="2.5" style="animation-duration:4.4s;animation-delay:-1.6s"/><circle cx="316" cy="-144" r="1.5" style="animation-duration:5.1s;animation-delay:-0.7s"/><circle cx="10" cy="-114" r="2.5" style="animation-duration:5.7s;animation-delay:-5.5s"/><circle cx="323" cy="-167" r="1.5" style="animation-duration:6.1s;animation-delay:-1.4s"/><circle cx="61" cy="-159" r="2" style="animation-duration:4.2s;animation-delay:-1.2s"/><circle cx="164" cy="-40" r="2" style="animation-duration:6.1s;animation-delay:-1.2s"/><circle cx="233" cy="-72" r="2.5" style="animation-duration:4.7s;animation-delay:-2.1s"/><circle cx="14" cy="-136" r="1.5" style="animation-duration:4.1s;animation-delay:-4.4s"/><circle cx="287" cy="-152" r="2.5" style="animation-duration:5.9s;animation-delay:-5.6s"/><circle cx="59" cy="-32" r="2.5" style="animation-duration:5.7s;animation-delay:-3.0s"/><circle cx="432" cy="-100" r="2.5" style="animation-duration:5.2s;animation-delay:-1.3s"/><circle cx="122" cy="-113" r="1.5" style="animation-duration:7.3s;animation-delay:-4.2s"/><circle cx="330" cy="-165" r="2" style="animation-duration:8.0s;animation-delay:-5.9s"/><circle cx="433" cy="-167" r="1.5" style="animation-duration:4.3s;animation-delay:-4.4s"/><circle cx="135" cy="-90" r="1.5" style="animation-duration:4.2s;animation-delay:-4.0s"/><circle cx="200" cy="-71" r="2.5" style="animation-duration:7.9s;animation-delay:-3.6s"/><circle cx="359" cy="-125" r="1.5" style="animation-duration:5.8s;animation-delay:-0.9s"/><circle cx="233" cy="-200" r="2" style="animation-duration:5.5s;animation-delay:-2.0s"/><circle cx="285" cy="-118" r="1.5" style="animation-duration:4.1s;animation-delay:-5.3s"/><circle cx="116" cy="-109" r="1.5" style="animation-duration:4.0s;animation-delay:-2.3s"/></g>
+</svg>
+  <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Islanda 2027</b><span>Il giro dell'isola</span></div>
 </div>
 <div id="app"></div>
 <div id="mappa-box" hidden>
@@ -402,9 +478,9 @@
 </div>
 
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
-<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--islanda-2027","nome":"Islanda 2027"},"agenzia":{"nome":"Il Sesto Continente","colore":"#1d6fa5","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19"}}</script>
+<script id="marchio" type="application/json">{"app":{"id":"sesto-continente--islanda-2027","nome":"Islanda 2027"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"rwgqTWmgY5HKmgpRirmMbw==","iv":"ZpbObk0hVlI4x3VD","ct":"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"}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"d9mFADz39mIlgQOZI0Y8gg==","iv":"tipeg6v3DY1cDmKf","ct":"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"}</script>
 
 <script>
 'use strict';
@@ -415,16 +491,18 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.0.202610171206';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.7.202701010019';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
 // il colore dell'agenzia diventa l'accento dell'app (pulsanti, conto alla rovescia, selezioni)
-if(/^#[0-9a-f]{6}$/i.test(AGENZIA.colore || '')){
+// (alcuni stili dell'app hanno un accento proprio, che prevale)
+const ACCENTO = (MARCHIO.stile && MARCHIO.stile.accento) || AGENZIA.colore || '';
+if(/^#[0-9a-f]{6}$/i.test(ACCENTO)){
   const r = document.documentElement.style;
-  r.setProperty('--teal', AGENZIA.colore);
-  r.setProperty('--teal-2', `color-mix(in srgb, ${AGENZIA.colore} 78%, #000)`);
-  r.setProperty('--teal-soft', `color-mix(in srgb, ${AGENZIA.colore} 15%, #fff)`);
+  r.setProperty('--teal', ACCENTO);
+  r.setProperty('--teal-2', `color-mix(in srgb, ${ACCENTO} 78%, #000)`);
+  r.setProperty('--teal-soft', `color-mix(in srgb, ${ACCENTO} 15%, #fff)`);
 }
 const CFG_KEY = APP_ID + '-config', DATI_KEY = APP_ID + '-dati', SEME_KEY = APP_ID + '-seme';
 const COLL = ['viaggiatori','tappe','giorni','alloggi','voli','luoghi','todo','budget','spese','info'];
@@ -434,7 +512,7 @@ function leggiJSON(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e
 function scriviJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 let cfg = leggiJSON(CFG_KEY) || {};
 let D = leggiJSON(DATI_KEY);
-let S = { animProssimo:true, altre:{}, sel:null, tab:'programma', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
+let S = { animProssimo:true, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
   sync:{ stato:'', ora:null, errore:'' }, erroreBlocco:'', attesa:false, esitoImp:'' };
 function salvaCfg(){ scriviJSON(CFG_KEY, cfg); }
 function salvaLocale(){ if(!scriviJSON(DATI_KEY, D)) alert('Memoria del telefono piena: non riesco a salvare.'); }
@@ -570,7 +648,32 @@ function leggiInvito(){
     if(p.get('t')) cfg.tabella = p.get('t');
     salvaCfg();
   }
-  history.replaceState(null, '', location.pathname + location.search);
+  // nel browser il link resta com'è, perché chi aggiunge l'app alla schermata Home se lo porti dietro
+  if(INSTALLATA) history.replaceState(null, '', location.pathname + location.search);
+}
+
+/* ---------- installazione: dal browser si invita ad aggiungere l'app alla schermata Home ---------- */
+const INSTALLATA = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true;
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const SAFARI_IOS = IOS && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|FBAN|FBAV|Instagram|Line\/|WhatsApp/i.test(navigator.userAgent);
+const NO_INSTALLA = APP_ID + '-installa-no';
+let promptInstalla = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstalla = e; if(document.getElementById('installa')) mostraInstalla(); });
+window.addEventListener('appinstalled', () => { const el = document.getElementById('installa'); if(el) el.querySelector('.in-corpo').innerHTML = `<div class="in-fatto">${ic('ok')}<b>Fatto!</b><p>Ora apri il viaggio dall'icona sulla schermata Home: si apre a tutto schermo, come un'app.</p></div>`; });
+const icoCondividi = '<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+function mostraInstalla(forza){
+  if(INSTALLATA) return;
+  let no = false; try{ no = localStorage.getItem(NO_INSTALLA) === '1'; }catch(e){}
+  if(no && !forza) return;
+  let el = document.getElementById('installa');
+  if(!el){ el = document.createElement('div'); el.id = 'installa'; document.body.appendChild(el); }
+  const passi = promptInstalla ? `<button class="btn primary in-grande" data-a="installaApp">${ic('ok')} Installa l'app</button>`
+    : SAFARI_IOS ? `<ol class="in-passi"><li>Tocca <span class="in-ic">${icoCondividi}</span> <b>Condividi</b> nella barra in basso.</li><li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>, poi apri il viaggio dalla sua icona.</li></ol>`
+    : IOS ? `<p class="in-nota">Per installarla serve <b>Safari</b>: copia il link e aprilo in Safari, poi segui i passaggi.</p><button class="btn primary in-grande" data-a="copiaLinkInstalla">${ic('link')} Copia il link</button>`
+    : `<ol class="in-passi"><li>Apri il menu del browser <b>⋮</b> in alto a destra.</li><li>Scegli <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</li><li>Apri il viaggio dalla sua icona.</li></ol>`;
+  el.innerHTML = `<div class="in-carta"><img class="in-icona" src="icona-192.png" alt="">
+    <h2>${esc(MARCHIO.app.nome)}</h2><div class="in-corpo"><p>Installa l'app sul telefono: si apre a tutto schermo, come un'app vera, e funziona anche senza rete.</p>${passi}</div>
+    <button class="in-dopo" data-a="installaDopo">Continua nel browser</button></div>`;
 }
 function linkInvito(){
   const p = new URLSearchParams({ c:cfg.codice });
@@ -620,7 +723,7 @@ const ICO = {
 const ic = (n, cls) => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''}>${ICO[n] || ''}</svg>`;
 
 const TABS = [
-  ['programma','casa','Home'], ['luoghi','pin','Map'], ['viaggio','aereo','Voli e hotel']
+  ['oggi','casa','Oggi'], ['programma','cal','Programma'], ['luoghi','pin','Mappa'], ['viaggio','aereo','Viaggio']
 ];
 const sezione = (titolo, azione) => `<div class="sec">${titolo}${azione || ''}</div>`;
 const piu = (a, k, t) => `<button class="agg" data-a="${a}"${k ? ` data-k="${k}"` : ''}>${ic('piu')}${t}</button>`;
@@ -647,7 +750,7 @@ function render(){
   S.anim = S.animProssimo; S.animProssimo = false;
   const app = document.getElementById('app');
   if(!cfg.codice || !D){ app.innerHTML = vistaBlocco(); return; }
-  const corpo = ({ programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio }[S.tab] || vistaProgramma)();
+  const corpo = ({ oggi:vistaOggi, programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio }[S.tab] || vistaOggi)();
   app.innerHTML = `
     <header class="topbar ${S.tab === 'luoghi' ? 'sopra-mappa' : ''}"><div class="wrap">
       <span class="dot"></span><div class="brand">${esc((D.viaggio && D.viaggio.titolo) || MARCHIO.app.nome)}</div>
@@ -656,7 +759,7 @@ function render(){
     </div></header>
     <main class="wrap ${S.anim ? 'anim' : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''}">${corpo}</main>
     <nav class="tabbar"><div class="wrap">${TABS.map(([k, i, n]) =>
-      `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div></nav>
+      `<button class="${S.tab === k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}<span>${n}</span></button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
   aggiornaMappa();
 }
@@ -813,10 +916,12 @@ function oraIn(tz){
   return { h:p.hour, m:p.minute, s:p.second,
     giorno: d.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'short', timeZone:tz }) };
 }
+// angoli delle lancette per gli stili con l'orologio analogico
+const lancette = o => `--h:${(+o.h % 12) * 30 + +o.m / 2}deg;--m:${+o.m * 6}deg`;
 function orologiHTML(){
   return `<div class="orologi">${fusi().map(([k, nome, tz]) => { const o = oraIn(tz);
     return `<div class="quadrante ${k}"><div class="q-nome">${nome}</div>
-      <div class="q-schermo"><span class="q-ora"><b id="oh-${k.split(' ')[0]}">${o.h}</b><i class="q-punti">:</i><b id="om-${k.split(' ')[0]}">${o.m}</b></span></div>
+      <div class="q-schermo"><span class="q-analogico" id="oa-${k.split(' ')[0]}" style="${lancette(o)}"><i class="q-lan h"></i><i class="q-lan m"></i></span><span class="q-ora"><b id="oh-${k.split(' ')[0]}">${o.h}</b><i class="q-punti">:</i><b id="om-${k.split(' ')[0]}">${o.m}</b></span></div>
       <div class="q-giorno" id="giorno-${k.split(' ')[0]}">${o.giorno}</div></div>`; }).join('')}</div>`;
 }
 function aggiornaOrologi(){
@@ -825,47 +930,112 @@ function aggiornaOrologi(){
     if(!h) return;
     const o = oraIn(tz);
     h.textContent = o.h; document.getElementById('om-' + id).textContent = o.m;
+    document.getElementById('oa-' + id)?.setAttribute('style', lancette(o));
     document.getElementById('giorno-' + id).textContent = o.giorno;
   }
 }
 setInterval(aggiornaOrologi, 5000);
 
-/* ---------- programma ---------- */
-function vistaProgramma(){
+/* ---------- Oggi: la schermata d'apertura, pensata per il telefono in viaggio ---------- */
+// cosa serve adesso: prima della partenza il volo; durante il viaggio il programma di oggi, l'hotel della notte
+// e cosa c'è domani; sempre a un tocco mappa, voli e hotel, agenzia e assistenza
+const oraLocale = () => { const tz = (D.viaggio || {}).fuso; const o = tz ? oraIn(tz) : null; const d = new Date();
+  return o ? (+o.h) * 60 + (+o.m) : d.getHours() * 60 + d.getMinutes(); };
+const minuti = s => { const m = String(s || '').match(/(\d{1,2})[:.](\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+function saluto(){ const h = new Date().getHours(); return h < 5 ? 'Buonanotte' : h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera'; }
+function navigaA(h, citta){ return h.lat && h.lon ? `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}` : maps(h.indirizzo || (h.nome + ' ' + (citta || ''))); }
+function schedaHotel(h, titolo){
+  const t = tappa(h.tappa), sito = linkOk(h.link);
+  return `<div class="carta-o" style="--c:var(--c-green)"><div class="co-testa"><span class="co-ic">${ic('letto')}</span>
+      <div><div class="eyebrow">${titolo}</div><div class="co-nome">${esc(h.nome)}</div>${h.indirizzo ? `<div class="co-info">${esc(h.indirizzo)}</div>` : `<div class="co-info">${esc(t.citta)}</div>`}</div></div>
+    <div class="co-azioni">${ext(navigaA(h, t.citta), 'primary', ic('mappa') + 'Portami lì')}${sito ? ext(sito, '', ic('link') + 'Sito') : ''}<button class="btn" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('info')}Dettagli</button></div></div>`;
+}
+function schedaGiornoOggi(g, titolo, conOra){
+  const t = tappa(g.tappa), voci = g.voci || [], adesso = oraLocale();
+  const prossima = conOra ? voci.findIndex(x => minuti(x.ora) != null && minuti(x.ora) >= adesso - 20) : -1;
+  return `<div class="carta-o" style="--c:${esc(t.colore)}"><button class="co-testa" data-a="apriGiorno" data-id="${g.id}"><span class="co-ic">${ic('cal')}</span>
+      <div style="flex:1;min-width:0"><div class="eyebrow">${titolo}</div><div class="co-nome">${esc(g.titolo || 'Giornata libera')}</div><div class="co-info">${esc(t.citta)}</div></div><span class="vai">${ic('chev-r')}</span></button>
+    ${voci.length ? `<ol class="linea">${voci.slice(0, 6).map((x, i) => `<li class="${i === prossima ? 'ora-adesso' : i < prossima ? 'passata' : ''}"><span class="l-ora">${esc(x.ora || '')}</span><span class="l-cosa">${esc(x.t)}</span></li>`).join('')}</ol>
+      ${voci.length > 6 ? `<button class="co-altro" data-a="apriGiorno" data-id="${g.id}">Altri ${voci.length - 6} passaggi</button>` : ''}`
+      : `<p class="co-libero">Giornata libera: scegli cosa vedere sulla mappa.</p><div class="co-azioni"><button class="btn primary" data-a="mappaCitta" data-v="${esc(g.tappa)}">${ic('pin')}Luoghi a ${esc(t.citta)}</button></div>`}</div>`;
+}
+function vistaOggi(){
   const v = D.viaggio || {}, oggi = oggiISO();
   const giorni = vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
   const prima = oggi < v.partenza, dopo = oggi > v.ritorno;
-  let grande, sotto;
-  if(prima){ const n = giorniTra(oggi, v.partenza); grande = `Mancano <b>${n}</b> ${n === 1 ? 'giorno' : 'giorni'}`;
-    sotto = `Si parte ${fmtD(v.partenza, { weekday:'long', day:'numeric', month:'long' })}`; }
-  else if(!dopo){ const i = giorni.findIndex(g => g.data === oggi); grande = `Giorno <b>${i + 1}</b> di ${giorni.length}`;
-    sotto = fmtD(oggi, { weekday:'long', day:'numeric', month:'long' }); }
-  else{ grande = 'Bentornati!'; sotto = `${giorni.length} giorni di viaggio`; }
-  const tappe = tappeNotte().map(t => { const n = giorniTra(t.dal, t.al);
-    return `<div style="--n:${n};--c:${esc(t.colore)}"><b>${esc(t.citta)}</b><span>${n} ${n === 1 ? 'notte' : 'notti'}</span></div>`; }).join('');
-  const gOggi = giorni.find(g => g.data === oggi);
-  return `<div class="titolo">Il viaggio</div>
-    <div class="hero"><div class="grande">${grande}</div><div class="sotto">${sotto}</div>${orologiHTML()}<div class="tappe">${tappe}</div></div>
-    ${gOggi ? sezione('Oggi') + rigaGiorno(gOggi, giorni.indexOf(gOggi), oggi) : ''}
-    ${sezione('Giorno per giorno', piu('nuovoGiorno', '', 'Aggiungi'))}
-    ${giorni.map((g, i) => rigaGiorno(g, i, oggi)).join('')}
-    ${schedaAgenzia()}
-    <p class="nota-pie" style="text-align:center;margin-top:18px">Versione ${VERSIONE}${AGENZIA.nome ? ' · realizzata con Itinera' : ''}</p>`;
+  const domaniISO = new Date(Date.parse(oggi + 'T12:00:00') + 864e5).toISOString().slice(0, 10);
+  const notte = tappaDellaNotte(oggi), hotel = notte && alloggioDiTappa(notte.id);
+  const gOggi = giorni.find(g => g.data === oggi), gDomani = giorni.find(g => g.data === domaniISO);
+  const totale = giorniTra(v.partenza, v.ritorno) + 1;
+  let testa;
+  if(prima){ const n = giorniTra(oggi, v.partenza);
+    testa = `<div class="eyebrow">${n <= 1 ? 'Ci siamo' : 'Conto alla rovescia'}</div><div class="o-grande">${n === 0 ? 'Si parte <b>oggi</b>' : n === 1 ? 'Si parte <b>domani</b>' : `Mancano <b>${n}</b> giorni`}</div>
+      <div class="o-sotto">${fmtD(v.partenza, { weekday:'long', day:'numeric', month:'long' })} → ${fmtD(v.ritorno, { day:'numeric', month:'long' })}</div>`; }
+  else if(!dopo){ const n = giorniTra(v.partenza, oggi) + 1;
+    testa = `<div class="eyebrow">Giorno ${n} di ${totale}${notte ? ' · ' + esc(notte.citta) : ''}</div><div class="o-grande">${saluto()}</div>
+      <div class="o-sotto">${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</div>`; }
+  else testa = `<div class="eyebrow">Viaggio concluso</div><div class="o-grande">Bentornati!</div><div class="o-sotto">${totale} giorni di viaggio, ${tappeNotte().length} città.</div>`;
+  // prima di partire: il volo d'andata in evidenza
+  const andata = vis('voli').filter(x => x.tipo === 'andata').sort(ordineTratte)[0];
+  const ora = s => s ? s.slice(11, 16) : '';
+  const voloAndata = prima && andata ? `<button class="carta-o" style="--c:var(--c-blue)" data-a="dett" data-k="voli" data-id="${andata.id}"><div class="co-testa"><span class="co-ic">${ic('aereo')}</span>
+      <div style="flex:1;min-width:0"><div class="eyebrow">Volo d'andata · ${fmtD(andata.data, { day:'numeric', month:'short' })}</div><div class="co-nome">${esc(corto(andata.origine))} → ${esc(corto(andata.destinazione))}</div>
+      <div class="co-info">${esc([andata.numero, ora(andata.partenza) && 'parte alle ' + ora(andata.partenza)].filter(Boolean).join(' · '))}</div></div><span class="vai">${ic('chev-r')}</span></div></button>` : '';
+  const tel = n => String(n || '').replace(/[^+\d]/g, '');
+  const rapide = [
+    ['mappaCitta', 'pin', 'Mappa', notte ? notte.citta : 'Luoghi', notte ? notte.id : 'tutte', 'var(--c-blue)'],
+    ['tab', 'aereo', 'Voli e hotel', 'Biglietti e alloggi', 'viaggio', 'var(--c-purple)'],
+    ['tab', 'cal', 'Programma', `${giorni.length} giorni`, 'programma', 'var(--c-amber)'],
+    ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--c-green)']] : [])
+  ];
+  return `<div class="o-testa">${testa}</div>
+    ${!dopo ? orologiHTML() : ''}
+    ${voloAndata}
+    ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
+    ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
+    ${!prima && !dopo && gDomani ? schedaGiornoOggi(gDomani, 'Domani', false) : ''}
+    <div class="rapide">${rapide.map(([a, i, n, s, val, c]) => `<button class="rapida" style="--c:${c}" data-a="${a}" data-v="${esc(val)}"><span class="r-ic">${ic(i)}</span><b>${esc(n)}</b><small>${esc(s)}</small></button>`).join('')}</div>
+    ${AGENZIA.nome && tel(AGENZIA.emergenza) ? `<a class="assistenza" href="tel:${esc(tel(AGENZIA.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio</b><small>${esc(AGENZIA.emergenza)}${AGENZIA.emergenzaOrari ? ' · ' + esc(AGENZIA.emergenzaOrari) : ''}</small></span></a>` : ''}
+    <div class="tappe" style="margin-top:22px">${tappeNotte().map(t => { const n = giorniTra(t.dal, t.al);
+      return `<div style="--n:${n};--c:${esc(t.colore)}"><b>${esc(t.citta)}</b><span>${n} ${n === 1 ? 'notte' : 'notti'}</span></div>`; }).join('')}</div>
+    <p class="nota-pie" style="text-align:center;margin-top:22px">Versione ${VERSIONE}${AGENZIA.nome ? ' · powered by Itinera' : ''}</p>`;
+}
+/* ---------- programma: tutti i giorni ---------- */
+function vistaProgramma(){
+  const oggi = oggiISO();
+  const giorni = vis('giorni').sort((a, b) => a.data.localeCompare(b.data));
+  // giorni raggruppati per città, nell'ordine del viaggio
+  const gruppi = [];
+  for(const g of giorni){ const ult = gruppi[gruppi.length - 1]; if(ult && ult.tappa === g.tappa) ult.giorni.push(g); else gruppi.push({ tappa:g.tappa, giorni:[g] }); }
+  return `<div class="titolo">Programma</div><p class="sottotitolo">${giorni.length} giorni · tocca un giorno per orari e mappa.</p>
+    ${gruppi.map(gr => sezione(`<span class="pallino" style="--c:${esc(tappa(gr.tappa).colore)}"></span>${esc(tappa(gr.tappa).citta || 'Altro')}`) + gr.giorni.map(g => rigaGiorno(g, giorni.indexOf(g), oggi)).join('')).join('')}
+    <div style="margin-top:14px">${piu('nuovoGiorno', '', 'Aggiungi un giorno')}</div>`;
 }
 /* la tua agenzia: sempre a portata di tocco, durante e dopo il viaggio */
 function schedaAgenzia(){
   const a = AGENZIA; if(!a.nome) return '';
-  const tel = String(a.telefono || '').replace(/[^+\d]/g, '');
+  const tel = n => String(n || '').replace(/[^+\d]/g, '');
+  const wa = n => { let d = String(n || '').replace(/\D/g, ''); if(/^3\d{8,9}$/.test(d)) d = '39' + d; return d ? 'https://wa.me/' + d : ''; };
+  const c = MARCHIO.consulente || {};
+  const social = [['instagram', 'Instagram'], ['facebook', 'Facebook']].filter(([k]) => linkOk(a[k]));
   return `${sezione('La tua agenzia')}
-    <div class="blocco" style="--c:var(--teal)">
-      <p style="font-weight:700;font-size:1.1rem">${esc(a.nome)}</p>
-      ${a.indirizzo ? `<p style="color:var(--muted);margin-top:4px">${esc(a.indirizzo)}</p>` : ''}
-      ${a.orari ? `<p style="color:var(--muted);margin-top:4px">${esc(a.orari)}</p>` : ''}
+    <div class="blocco agenzia">
+      <div class="ag-testa">${a.logo ? `<img class="ag-logo" src="${esc(a.logo)}" alt="${esc(a.nome)}">` : ''}
+        <div><p class="ag-nome">${esc(a.nome)}</p>${a.slogan ? `<p class="ag-slogan">${esc(a.slogan)}</p>` : ''}</div></div>
+      ${c.nome ? `<div class="ag-consulente"><p class="etichetta">Il tuo consulente</p><p><b>${esc(c.nome)}</b>${c.ruolo ? ' · ' + esc(c.ruolo) : ''}</p>
+        <div class="bottoni">
+          ${tel(c.telefono) ? `<a class="btn maps" href="tel:${esc(tel(c.telefono))}">${ic('telefono')}Chiama</a>` : ''}
+          ${wa(c.whatsapp || c.telefono) ? `<a class="btn" href="${esc(wa(c.whatsapp || c.telefono))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : ''}
+          ${c.email ? `<a class="btn full2" href="mailto:${esc(c.email)}">${ic('link')}${esc(c.email)}</a>` : ''}
+        </div></div>` : ''}
+      ${tel(a.emergenza) ? `<a class="ag-emergenza" href="tel:${esc(tel(a.emergenza))}"><span>${ic('telefono')}</span><span><b>Assistenza in viaggio${a.emergenzaOrari ? ' · ' + esc(a.emergenzaOrari) : ''}</b><br>${esc(a.emergenza)}</span></a>` : ''}
       <div class="bottoni">
-        ${tel ? `<a class="btn maps" href="tel:${esc(tel)}">${ic('telefono')}Chiama</a>` : ''}
-        ${a.email ? `<a class="btn" href="mailto:${esc(a.email)}">${ic('invia')}Scrivi</a>` : ''}
+        ${tel(a.telefono) ? `<a class="btn ${c.nome ? '' : 'maps'}" href="tel:${esc(tel(a.telefono))}">${ic('telefono')}Agenzia</a>` : ''}
+        ${wa(a.whatsapp) ? `<a class="btn" href="${esc(wa(a.whatsapp))}" target="_blank" rel="noopener">${ic('invia')}WhatsApp</a>` : a.email ? `<a class="btn" href="mailto:${esc(a.email)}">${ic('invia')}Scrivi</a>` : ''}
         ${linkOk(a.sito) ? `<a class="btn full2" href="${esc(a.sito)}" target="_blank" rel="noopener">${ic('link')}Sito dell'agenzia</a>` : ''}
+        ${social.map(([k, t]) => `<a class="btn" href="${esc(a[k])}" target="_blank" rel="noopener">${ic('link')}${t}</a>`).join('')}
       </div>
+      ${a.indirizzo || a.orari ? `<p class="ag-dove">${esc([a.indirizzo, a.orari].filter(Boolean).join(' · '))}</p>` : ''}
     </div>`;
 }
 function rigaGiorno(g, i, oggi){
@@ -918,14 +1088,15 @@ function vistaViaggio(){
     return sezione(`${esc(t.citta)} <span style="font-family:var(--sans);font-weight:500;font-size:.92rem;color:var(--muted)">${fmtD(t.dal, { day:'numeric', month:'short' })} → ${fmtD(t.al, { day:'numeric', month:'short' })} · ${n} ${n === 1 ? 'notte' : 'notti'}</span>`) +
       (scelti.map(rigaAlloggio).join('') || '<div class="vuoto">Hotel non ancora scelto.</div>');
   }).join('');
-  return `<div class="titolo">Voli e hotel</div><p class="sottotitolo">Tocca un hotel per aprire il suo sito. La freccia a destra apre i dettagli.</p>
+  return `<div class="titolo">Il viaggio</div><p class="sottotitolo">Voli, hotel, informazioni utili e la tua agenzia.</p>
     ${sezione('Voli', piu('nuovo', 'voli', 'Aggiungi'))}
     ${gruppiVoli(voli) || '<div class="vuoto">Nessun volo inserito.</div>'}
     ${sezione('Hotel', piu('nuovo', 'alloggi', 'Aggiungi'))}
     ${hotel}
     ${sezione('Info utili', piu('nuovo', 'info', 'Aggiungi'))}
     ${vis('info').map(x => `<button class="riga" style="--c:var(--c-cyan)" data-a="dett" data-k="info" data-id="${x.id}">
-      <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('')}`;
+      <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('')}
+    <div id="agenzia">${schedaAgenzia()}</div>`;
 }
 /* andata e ritorno sono viaggi con più tratte: ogni tratta è un volo a sé (campo tratta: 1, 2, …) */
 const ordineTratte = (a, b) => (+a.tratta || 1) - (+b.tratta || 1) || (a.partenza || a.data || '').localeCompare(b.partenza || b.data || '');
@@ -1180,6 +1351,8 @@ function foglioImpostazioni(){
 /* =========================== AZIONI =========================== */
 const A = {
   tab(d){ S.tab = d.v; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  mappaCitta(d){ S.tab = 'luoghi'; S.citta = d.v && trova('tappe', d.v) ? d.v : 'tutte'; S.cat = 'tutti'; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  agenzia(){ S.tab = 'viaggio'; render(); requestAnimationFrame(() => document.getElementById('agenzia')?.scrollIntoView({ behavior:'smooth', block:'start' })); },
   sync(){ syncOra(true); },
   async sblocca(){
     const c = normCodice(document.getElementById('codice-in').value);
@@ -1205,6 +1378,7 @@ const A = {
   tipo(d){ S.cat = d.v; render(); },
   cassetto(){ S.cassetto = !S.cassetto; render(); },
   aggiornaApp(){ aggiornaApp(); },
+  installaApp(){ installaApp(); }, installaDopo(){ installaDopo(); }, copiaLinkInstalla(){ copiaLinkInstalla(); },
   vediLuogo(d){
     const k = d.k || 'luoghi', r = trova(k, d.id);
     if(r && conPos(r) && MAPPA){ MAPPA.flyTo([r.lat, r.lon], Math.max(MAPPA.getZoom(), 15), { duration:.6 }); window.scrollTo({ top:0, behavior:'smooth' }); }
@@ -1363,7 +1537,7 @@ setInterval(() => { if(document.visibilityState === 'visible' && cfg.codice && D
     catch(e){ if(!D){ S.erroreBlocco = 'Il codice salvato non apre i dati: inseriscilo di nuovo.'; cfg.codice = ''; salvaCfg(); } }
   }
   render();
-  if(cfg.codice && D) syncOra();
+  if(cfg.codice && D){ syncOra(); setTimeout(() => mostraInstalla(), alba ? 3700 : 600); }
   if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   setTimeout(controllaVersione, 2500);
   setInterval(controllaVersione, 10 * 60 * 1000);
@@ -1379,6 +1553,15 @@ async function controllaVersione(){
     if(m && m[1] !== VERSIONE) avvisoVersione(m[1]);
   }catch(e){}
 }
+async function installaApp(){
+  if(!promptInstalla) return;
+  promptInstalla.prompt();
+  const r = await promptInstalla.userChoice.catch(() => ({}));
+  promptInstalla = null;
+  if(r.outcome !== 'accepted') mostraInstalla(true);
+}
+function installaDopo(){ try{ localStorage.setItem(NO_INSTALLA, '1'); }catch(e){} document.getElementById('installa')?.remove(); }
+async function copiaLinkInstalla(){ try{ await navigator.clipboard.writeText(linkInvito()); const b = document.querySelector('[data-a=copiaLinkInstalla]'); if(b) b.textContent = 'Link copiato: incollalo in Safari'; }catch(e){ prompt('Copia questo link e aprilo in Safari', linkInvito()); } }
 function avvisoVersione(v){
   let el = document.getElementById('nuova');
   if(!el){ el = document.createElement('div'); el.id = 'nuova'; document.body.appendChild(el); }
