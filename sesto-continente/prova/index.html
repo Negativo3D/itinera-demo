@@ -51,6 +51,9 @@
   svg:not(:where(.leaflet-zoom-animated)){width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
   @keyframes su{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .anim>*{animation:su .3s ease both}
+  @keyframes da-dx{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+  @keyframes da-sx{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+  .scorri-sx>*{animation:da-dx .25s ease both} .scorri-dx>*{animation:da-sx .25s ease both}
   .wrap{max-width:680px;margin:0 auto;padding:0 18px}
 
   /* barra in alto */
@@ -617,7 +620,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"p2p1zK30Rop9mEfGlBjc6g==","iv":"5UeIXt0IwgWm3kto","ct":"/7ZV93mBzdp5zIVIOVfGdnkgE6ibumluysUAuLsTy99v6DnAcY23DNuXT0jSxgRmyHev+gA2fXxZSb1VzTMsvHicRJ62PNW2F1sVWuE8ROqcslVFyhdykTMwWPRtUSDrNfnmerOF4iqo1DXA86TSo/wWDrN+hnRK4nfq1Ogo9b7uAedc+p/Uv+hU4FhtpBMiqxkGPRUdBtWN0ARQavfoSdjiVxNp+cjb6pA7Vgn1kHEi3hpG8OIjWjAGeLXuXl/J+AIO83FNsZzTUnimFi1lEpznopy6Z8CLywiW2FZ5apbfHM1z7iUHskgk4Mt6x1ajdgmI/1PO+PVzPbuDTQvUfPiKcDez06r9IC5dxpbrKNwkLaAd2Ois61RNGa4A1A+L1Zc0Uj/ACd4s5IOtJfsEYA4Y6OYrqgQZwkB6h9ZYhonb4n6VNRkiSEXkZAGfXxLRnNeYqz8ixChE160jujCQq/dFdqBYCs9kccxYrS0aOOZ7T/1Wh83t/y4w3bDUvp4IJIM="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"DNJGbbhlUN0HuQhBiAoR1g==","iv":"+JKV0j2M34evsDfz","ct":"HRrR5YEKbzf8//rXJnZ/EbCJw9WZbWCwjiFGKoGLcf6mylll9p93IkRUqariOOIIkMNzziuyaAFoTqqQBfcddOrAYDOtWUFghhhdbMYM9FbEqAHWavf3r1cySERCdLh9oR4pWn1ziUdo8qgNcuohbef1Sm1dVmizfBiDPgVlCntVM5G/lnJWogXw/+dURZ4N5nnJs3MekuyBQfnSlV9BgOJJqWA09hsg4asw+wl0Xe2EnGeSNN0ibpIDMbdw1ZyHoldXBx+3iz+hOvBhrx361zS71Us8l5pY5BUsJW00wvVrkJ98AgsN5YlQ7Yxxiuh2gDsl2In10zE7KkL1/xBacPjwuq7i4hZfi4B+KBaTlsxoSSsCIE7Yaq9dmrAG29PqnPPnUfeSvcFf585o3Ff/UMhdAjx7EFmmqXQDYjJe8F6wC3BMD3lP9IUfuHPd4AMsS6Zki0SXy71X0pNk4rZpoQZ/i9XLjfFzBygbPucBpTPJfwkgUZaOEoN7iKcDxDeW4UY="}</script>
 
 <script>
 'use strict';
@@ -628,7 +631,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010132';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010133';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -889,7 +892,7 @@ function pillHTML(){
 
 function render(){
   S.renderInSospeso = false;
-  S.anim = S.animProssimo; S.animProssimo = false;
+  S.anim = S.animProssimo; S.animProssimo = false; S.scorri = S.scorriProssimo; S.scorriProssimo = null;
   const app = document.getElementById('app');
   if(!cfg.codice || !D){ app.innerHTML = vistaBlocco(); return; }
   const corpo = ({ oggi:vistaOggi, programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio, agenzia:vistaAgenzia }[S.tab] || vistaOggi)();
@@ -899,7 +902,7 @@ function render(){
       <span id="pill">${pillHTML()}</span>
       <button class="iconbtn" data-a="impostazioni" aria-label="Impostazioni">${ic('gear')}</button>
     </div></header>
-    <main class="wrap ${S.anim ? 'anim' : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''} ${S.tab === 'oggi' ? 'home' : ''}">${corpo}</main>
+    <main class="wrap ${S.anim ? 'anim' : ''} ${S.scorri ? 'scorri-' + S.scorri : ''} ${S.tab === 'luoghi' ? 'con-mappa' : ''} ${S.tab === 'oggi' ? 'home' : ''}">${corpo}</main>
     <nav class="tabbar"><div class="wrap">${schede().map(([k, i, n, c]) =>
       `<button class="${S.tab === k ? 'on' : ''} ${c || ''}" data-a="tab" data-v="${k}" aria-label="${n}">${ic(i)}${c ? '' : `<span>${n}</span>`}</button>`).join('')}</div></nav>
     ${S.sheet ? vistaFoglio() : ''}`;
@@ -1794,6 +1797,21 @@ function salvaCampoAttivo(){
 }
 /* trascinare su o giù la testa del pannello dei luoghi lo apre o lo chiude */
 let tiroY = null;
+/* scorrere col dito a destra o a sinistra passa alla scheda accanto, nell'ordine della pillola (non sulla mappa, nei fogli o nei campi) */
+let dito = null;
+document.addEventListener('touchstart', e => {
+  const t = e.target;
+  dito = !S.sheet && S.tab !== 'luoghi' && !document.getElementById('alba') && !t.closest('input, textarea, select, .chips, .foglio, .velo, .tabbar, #installa, #nuova')
+    ? { x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() } : null;
+}, { passive:true });
+document.addEventListener('touchend', e => {
+  if(!dito) return;
+  const dx = e.changedTouches[0].clientX - dito.x, dy = e.changedTouches[0].clientY - dito.y, dt = Date.now() - dito.t; dito = null;
+  if(Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .6 || dt > 700) return;
+  const elenco = schede().map(x => x[0]), i = elenco.indexOf(S.tab), j = i + (dx < 0 ? 1 : -1);
+  if(i < 0 || j < 0 || j >= elenco.length) return;
+  S.tab = elenco[j]; S.scorriProssimo = dx < 0 ? 'sx' : 'dx'; render(); window.scrollTo(0, 0);
+}, { passive:true });
 document.addEventListener('touchstart', e => { tiroY = e.target.closest('.maniglia, .c-titolo') ? e.touches[0].clientY : null; }, { passive:true });
 document.addEventListener('touchend', e => {
   if(tiroY == null) return;
