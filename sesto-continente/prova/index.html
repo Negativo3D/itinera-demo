@@ -524,6 +524,17 @@
   .h-nome b{display:block;font-size:1.25rem;font-weight:500;line-height:1.25}
   .h-nome span{display:block;color:var(--muted);font-size:.92rem;margin-top:2px}
   .h-date{margin-top:8px;font-size:.92rem}
+  .h-trasf{margin-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 25%,transparent);padding-top:6px}
+  .h-trasf summary{list-style:none;display:flex;align-items:center;gap:12px;padding:8px 0;cursor:pointer;font-size:1.2rem;color:var(--c)}
+  .h-trasf summary::-webkit-details-marker{display:none}
+  .h-trasf summary span{flex:1;display:flex;flex-direction:column;font-size:.98rem;color:var(--ink)} .h-trasf summary b{font-weight:500} .h-trasf summary small{color:var(--muted);font-size:.85rem}
+  .h-trasf summary>svg:last-child{font-size:1rem;color:var(--muted);transition:transform .2s} .h-trasf[open] summary>svg:last-child{transform:rotate(180deg)}
+  .h-trasf ol{list-style:none;margin:4px 0 4px;padding:0 0 0 14px;border-left:2px solid color-mix(in srgb,var(--c) 40%,transparent)}
+  .h-trasf li{display:flex;flex-direction:column;gap:2px;padding:7px 0 7px 12px;font-size:.93rem;line-height:1.4}
+  .h-trasf li i{font-style:normal;font-weight:600;color:var(--c);font-size:.85rem} .h-trasf li a{color:var(--teal);font-weight:500}
+  .pg-trasf{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:16px;padding:12px 14px;margin:12px 0 4px;font-size:1.2rem;color:var(--teal)}
+  .pg-trasf span{flex:1;display:flex;flex-direction:column;font-size:.95rem;color:var(--ink)} .pg-trasf b{font-weight:500} .pg-trasf small{color:var(--muted);font-size:.83rem}
+  .pg-trasf>svg:last-child{font-size:1rem;color:var(--muted)}
   .h-ok{color:var(--c-green);font-weight:500}
   .h-vuoto{margin:6px 0 0;color:var(--muted)}
   .topbar .iconbtn{width:42px;height:42px;margin-right:4px;border-radius:50%;border:0;background:var(--teal);color:#fff;
@@ -897,7 +908,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"jhGmi8eXuxLZnSXKxlVk5w==","iv":"aF/E62SP5g4jTeUu","ct":"fuYzWqcafwu4A7HB76OebJQ75bC7/d9N++DCEY5D7o4Eio4xQ9089bIwWsx3Omz4KBHsP7Rd8KaoiXejeRcn1wFHbJaqVicSnaqSYv03hijIX6/jhnFq7Hnu7r3Rk83+WVCD0G8KhkfMgbALS1gUmlb+pQVaSqb2ahBvBkzf1jLbfj4V6ha2GVQ2gTn6HGAsKoGHfHjiA1nvXuxqEPbYVs/lArzKhOx7ea2lmZqxZkD7MJbsaUtgzvvOTSm9yiV+TLQyZeOijIb7zZ2QCDXmrVgSkjrCyZ3PO/F3Qmf49Ozm0B4WVUi9ADQAYqP7eopUg4yRSpSwhW4emfZB8GCTC+v1W3ehrHzoADb+cc590PiL57fcHD7U3+NI2w+nU3K7FTiFi+qgRbIybg/X4x4Nguu/A/bryxbLrqPj9c5l6sN2N8W+CDanUT+Qkb7/VZt/tBR+63efWhSiMx0ZuoEUOIwzt5g11PNM4urd4n93C+sIo/BwG+fW6mxp7nYEE2WgOyQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"txPTsxEzPZzCrRbzUvR8yA==","iv":"RJxobabqplalwSTr","ct":"7qZHSIY781Serlx9wNx2p+0Tm754mNlviMw2jfqbeh+GWaRXeC9P0oGbN5mWiR1rEpTCySmVaK5DfCfAdya/8t4djoCMaekSxqYZrwCpwnvsNNiVvPustoGHkb+bW7EKYtFVSxFob2Gke3k866wMyZayo8rF14Gc/cD8Kj6L2eZW6JWEw9edCE04XIX+afys9GTqx6zX9SWzrOnR3VdGLnwIevE1P+to7Q7K4vWWNxRchbQ7DvRNQPJLIzBYNSNZqpaQY427upy1Cw4gkHk+Me8YUH5tqgD21hKV/iSVCds7w9zfmZC+/n5y/qfWBxQByuSdrAtiM0wUwEi8rrYbTegDHXZzfAZv+RFLwc9xzlCvXdFugeleKOA+dCezp6kRoK8GLyeR4zmGmSRU+TapzmNIg0SBDbS98ZDBUxpmvDpH8aSINnlp6HNAuMW7O7wvwU58wpZPc3kgRlBASlk8Ylt0yungtL6NpAKz0fERiq5GcbVzSIQvWMR49cV4b9M9Rj8="}</script>
 
 <script>
 'use strict';
@@ -908,7 +919,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.8.202701011723';
+const VERSIONE = '4.9.202701011726';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1758,8 +1769,16 @@ const giorniOrdinati = () => vis('giorni').sort((a, b) => a.data.localeCompare(b
 const giornoEtichetta = g => { const i = giorniOrdinati().indexOf(g); return `Giorno ${i + 1} · ${fmtD(g.data, { weekday:'short', day:'numeric', month:'short' })}`; };
 function vociConLuogo(){ const s = new Map(); for(const g of vis('giorni')) for(const v of g.voci || []) if(v.l) s.set(v.l, g.id); return s; }
 const inProgramma = (l, V) => !!(l.giorno && trova('giorni', l.giorno)) || (V || vociConLuogo()).has(l.id);
+/* trasferimenti: nei giorni in cui si cambia città (e nel primo e nell'ultimo) le voci scritte dall'agenzia senza luogo
+   (treni, taxi, check-in) non stanno nel Programma, che è delle attività dei viaggiatori, ma in Viaggio › Hotel sulla carta dell'hotel */
+function giornoDiTrasferimento(g){
+  const G = giorniOrdinati(), i = G.findIndex(x => x.id === g.id);
+  return i === 0 || i === G.length - 1 || (i > 0 && G[i - 1].tappa !== g.tappa);
+}
+const voceTrasferimento = (g, v) => !v.l && !v.da && giornoDiTrasferimento(g);
+const vociTrasferimento = g => (g.voci || []).filter(v => voceTrasferimento(g, v));
 function tappeDelGiorno(g){
-  const voci = (g.voci || []).map((v, i) => ({ tipo:'voce', v, i, l: v.l ? trova('luoghi', v.l) : null, ora:v.ora }));
+  const voci = (g.voci || []).map((v, i) => ({ tipo:'voce', v, i, l: v.l ? trova('luoghi', v.l) : null, ora:v.ora })).filter(x => !voceTrasferimento(g, x.v));
   const gia = new Set(voci.map(x => x.l && x.l.id).filter(Boolean));
   const luoghi = vis('luoghi').filter(l => l.giorno === g.id && !gia.has(l.id)).map(l => ({ tipo:'luogo', l, ora:l.ora }));
   // per orario; una voce senza orario resta subito dopo la precedente; i luoghi senza orario vanno in fondo, nell'ordine in cui sono stati aggiunti
@@ -1805,9 +1824,10 @@ function vistaProgramma(){
   return `<div class="pg-giorni" id="pg-giorni">${G.map(x => { const d = new Date(x.data + 'T12:00:00');
       return `<button class="pg-g ${x.id === g.id ? 'on' : ''} ${x.data === oggi ? 'oggi' : ''}" data-a="giornoSel" data-id="${x.id}" style="--c:${esc(tappa(x.tappa).colore)}"><i>${d.toLocaleDateString('it-IT', { weekday:'short' })}</i><b>${d.getDate()}</b><span class="pg-punto"></span></button>`; }).join('')}</div>
     <div class="pg-testa"><h2>Giorno ${i + 1} · ${esc(t.citta || '')}</h2>
-      <p>${fmtD(g.data, { weekday:'long', day:'numeric', month:'long' })}${g.titolo && !/^giorno\s*\d/i.test(g.titolo) && g.titolo !== t.citta ? ' · ' + esc(g.titolo) : ''}</p>
+      <p>${fmtD(g.data, { weekday:'long', day:'numeric', month:'long' })}${g.titolo && !/^giorno\s*\d/i.test(g.titolo) && g.titolo !== t.citta && !vociTrasferimento(g).length ? ' · ' + esc(g.titolo) : ''}</p>
       ${h ? `<button class="pg-hotel" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('letto')}<span>${esc(h.nome)}</span></button>` : ''}</div>
     ${miniMappa(g, T, h)}
+    ${vociTrasferimento(g).length ? `<button class="pg-trasf" data-a="vaiTrasf" data-id="${g.id}">${ic('treno')}<span><b>${esc(g.titolo && !/^giorno\s*\d/i.test(g.titolo) ? g.titolo : 'Trasferimento')}</b><small>Treni e orari in Viaggio › Hotel</small></span>${ic('chev-r')}</button>` : ''}
     <div class="pg-lista">${T.map(x => rigaTappa(g, x)).join('') || `<div class="vuoto">Giornata libera: aggiungi un luogo o una nota.</div>`}</div>
     <div class="pg-azioni"><button class="btn primary" data-a="aggiungiGiorno" data-id="${g.id}">${ic('piu')}Aggiungi al giorno</button>
       <button class="btn" data-a="mappaGiorno" data-id="${g.id}">${ic('mappa')}Vedi sulla mappa</button></div>
@@ -2045,6 +2065,13 @@ function cartaTratta(v, n, tot){
       <div class="bp-ap dx"><b>${esc(iataDi(v.destinazione) || corto(v.destinazione).slice(0, 3).toUpperCase())}</b><span>${esc(corto(v.destinazione))}</span><i>${oraDi(v.arrivo) || '--:--'}${giorno}</i></div>
     </div></button>`;
 }
+function trasferimentiHotel(t){
+  return giorniOrdinati().filter(g => g.tappa === t.id && vociTrasferimento(g).length).map(g => {
+    const aperto = g.data === oggiISO() || S.trasfAperto === g.id;
+    return `<details class="h-trasf" id="tr-${g.id}" ${aperto ? 'open' : ''}><summary>${ic('treno')}<span><b>${esc(g.titolo && !/^giorno\s*\d/i.test(g.titolo) ? g.titolo : 'Trasferimento')}</b><small>${fmtD(g.data, { weekday:'short', day:'numeric', month:'short' })}</small></span>${ic('chev')}</summary>
+      <ol>${vociTrasferimento(g).map(v => `<li>${v.ora ? `<i>${esc(v.ora)}</i>` : ''}<span>${esc(v.t)}${linkOk(v.u) ? ` <a href="${esc(v.u)}" target="_blank" rel="noopener">Apri il sito</a>` : ''}</span></li>`).join('')}</ol></details>`;
+  }).join('');
+}
 function vistaViaggio(){
   const sez = S.viaggioSez || sezViaggioDefault();
   const voli = vis('voli');
@@ -2072,6 +2099,7 @@ function vistaViaggio(){
         <button class="h-nome" data-a="dett" data-k="alloggi" data-id="${h.id}"><b>${esc(h.nome)}</b>${h.indirizzo ? `<span>${esc(h.indirizzo)}</span>` : ''}</button>
         <div class="h-date">${date}${h.stato === 'prenotato' ? ' · <b class="h-ok">Prenotato</b>' : ''}</div>
         <div class="co-azioni" style="padding:12px 0 0">${ext(navigaA(h, t.citta), 'primary', ic('mappa') + 'Portami lì')}${sito ? ext(sito, '', ic('link') + 'Sito') : ''}<button class="btn" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('info')}Dettagli</button></div>
+        ${trasferimentiHotel(t)}
       </div>`;
     }).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
   }else{
@@ -2606,6 +2634,7 @@ function foglioImpostazioni(){
 /* =========================== AZIONI =========================== */
 const A = {
   tab(d){ S.tab = d.v; S.animProssimo = true; render(); window.scrollTo(0, 0); },
+  vaiTrasf(d){ S.tab = 'viaggio'; S.viaggioSez = 'hotel'; S.trasfAperto = d.id; render(); requestAnimationFrame(() => { const e = document.getElementById('tr-' + d.id); if(e) e.scrollIntoView({ block:'center' }); }); },
   sezViaggio(d){ S.viaggioSez = d.v; render(); window.scrollTo(0, 0); },
   mappaCitta(d){ S.tab = 'luoghi'; S.citta = d.v && trova('tappe', d.v) ? d.v : 'tutte'; S.filtro = 'tutti'; S.giornoMappa = null; S.animProssimo = true; render(); window.scrollTo(0, 0); },
   agenzia(){ S.tab = 'agenzia'; S.animProssimo = true; render(); window.scrollTo(0, 0); },
