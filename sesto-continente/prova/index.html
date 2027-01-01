@@ -434,6 +434,18 @@
   .app-u .au-ic{width:100%;height:100%;border-radius:22%;margin:0;font-size:1.3rem;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .app-u .au-ic img{padding:12%}
   .app-u .sos-ic{width:100%;height:100%;border-radius:22%;background:var(--c-red);color:#fff;font-weight:800;font-size:1.25rem;letter-spacing:.04em}
+  .chi-sei{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:30px 4px 40px}
+  .cs-logo{max-height:64px;max-width:180px;object-fit:contain;margin:0 auto 18px}
+  .chi-sei h1{font-family:var(--disp);font-weight:500;font-size:2rem;margin:0;text-align:center}
+  .chi-sei .sottotitolo{text-align:center;margin:8px 0 22px}
+  .cs-elenco{display:grid;gap:10px}
+  .cs-p{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:var(--r);background:var(--surface);text-align:left;color:var(--ink)}
+  .cs-p svg{color:var(--faint);font-size:1.2rem}
+  .cs-p.preso{opacity:.55}
+  .cs-ini{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:600;font-size:1.2rem}
+  .cs-t{flex:1;display:flex;flex-direction:column} .cs-t b{font-weight:500;font-size:1.1rem} .cs-t small{color:var(--muted)}
+  .io-sono{display:flex;align-items:center;gap:14px} .io-sono b{display:block;font-weight:500;font-size:1.1rem} .io-sono small{color:var(--muted)}
+  .chi-fatto{display:flex;align-items:center;gap:6px;margin:-2px 0 10px;color:var(--muted);font-size:.9rem}
   .app-piu{display:grid;place-items:center;border:2px dashed color-mix(in srgb,var(--teal) 45%,transparent);color:var(--teal);font-size:1.5rem}
   .app-max{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c-red) 10%,#fff);color:var(--c-red);font-size:.9rem}
   .sos{position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;z-index:25;display:flex;align-items:center;gap:12px;
@@ -687,7 +699,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"EhgqIMF7GwjmrTrCEbuiWw==","iv":"g+Twxs1gpHfWgt+K","ct":"ZeZ+l28aeqV/ZOLx0PIkWTloWIrWLyzAY/w6RmGkPQ9yLjT3HzV/8hYA1cDccRapwb66xlaaui6dbwbvSZzZcsXYMAbVI9Wq6sIfU+Ex/uiHmKpD96zvrOwulzsCY5L+wSxf0h3MYnPi3tzHoWd8rLsn1gx0UPWj17qdvxD4hjsion+JLmPUHFCNr0mnQ3aNwnvZvALBToGovnrbWazewtp0ru8ISCgtoFYDfxdg3IiY5BiorcPOeYsIgBGqdUDk256xSgmwYHGkaqvQfTiidHVS+Mq1saHF+tZWqm3DwSBMs0dPv78p/PuhqCgwTW/hkY5TR3zmCruqQMt/gzpx1OvS0emcqVuE2Od3D6iXMaFz4U+3NgzD9VJXvePv1Ka2JvE6j2/tiOcJ3rknfiA7Kl8KpCABd60DOqpd9l1xXJUo51bnb4Tso07l1SB9F2Ppz7gOFPlH7+5D6LTlqCD+cBgnL1vP6tzW/Aye5JmwrnxK2pcakzCAt1LSghw4EVyOkGo="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"Ql9nMKIEKOCp3HcgFN3CJg==","iv":"uf2r5ZpUCJ0eW8KD","ct":"MtnBSEvmk+mfrDqLZWgn0t8lUKD/5jExe7Chxs2D3p51Fh0dgJgLrubIYm3xvLu2dDGDyIpyl+6Ea2h4/XhsHWQjttDLX9nurVwOW4VH5OWkvBvlA0TJ6z1RrC3oImdX85eorGHrkVdmvjxZBhcWV7M9YsoyCbSYbe19y2XdzERC9zFdjFXaE7m1PQ4MXmbW6BWRfyuvKRgF798S+BpjwkN4NGuXM9Aq+hGmnjqp2RdUEVDDvWjD3V/DFY3+8h25dXABdOV+nj7oqJyTfLn8kethXByx7HNpbT7r8tp1fNaL/BS1V6LMeJPgjoSaLmhsQZdKrXKvj2Ucx30IBYT4rxqSjpcsK67hYu07zcrtXhTU6PnDx6BxDVVOiF7yF01JQQiHeUGFpPS1aqPCNVL1SYWRnKSkcjFb58nSytapvtCJ+E2054kQleTRlDqeNvaNrbKJqkxQHYVyr1nNeryGkYBCK9n5sdQT5K7LrtYsniIxSbJ1oNpnJ2n0/CyV4UqPHlQ="}</script>
 
 <script>
 'use strict';
@@ -698,7 +710,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010925';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010943';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -712,6 +724,8 @@ if(/^#[0-9a-f]{6}$/i.test(ACCENTO)){
   r.setProperty('--teal-soft', `color-mix(in srgb, ${ACCENTO} 15%, #fff)`);
 }
 const CFG_KEY = APP_ID + '-config', DATI_KEY = APP_ID + '-dati', SEME_KEY = APP_ID + '-seme';
+// app che esisteva già con altre chiavi (es. l'app di famiglia "g27-…"): la prima volta si portano dati e impostazioni
+if(MARCHIO.app.chiaviVecchie){ try{ for(const s of ['config', 'dati', 'seme']){ const v = localStorage.getItem(MARCHIO.app.chiaviVecchie + '-' + s), n = APP_ID + '-' + s; if(v != null && localStorage.getItem(n) == null) localStorage.setItem(n, v); } }catch(e){} }
 const COLL = ['viaggiatori','tappe','giorni','alloggi','voli','luoghi','todo','budget','spese','info'];
 const SEME = (() => { try{ return JSON.parse(document.getElementById('seme').textContent); }catch(e){ return {}; } })();
 
@@ -724,6 +738,12 @@ let D = leggiJSON(DATI_KEY);
 let S = { animProssimo:true, altre:{}, sel:null, tab:'oggi', aperto:null, sheet:null, citta:'tutte', cat:'tutti', soloPref:false,
   sync:{ stato:'', ora:null, errore:'' }, erroreBlocco:'', attesa:false, esitoImp:'' };
 function salvaCfg(){ scriviJSON(CFG_KEY, cfg); }
+// campi che i dati di un viaggio più vecchio non hanno (paese, fuso, coordinate delle città…): si aggiungono solo in memoria
+function predefiniti(){
+  const p = MARCHIO.predefiniti; if(!p || !D) return;
+  if(p.viaggio && D.viaggio) for(const k in p.viaggio) if(D.viaggio[k] == null || D.viaggio[k] === '') D.viaggio[k] = p.viaggio[k];
+  if(p.tappe) for(const t of (D.tappe || [])){ const q = p.tappe[t.id]; if(q) for(const k in q) if(t[k] == null || t[k] === '') t[k] = q[k]; }
+}
 function salvaLocale(){ if(!scriviJSON(DATI_KEY, D)) alert('Memoria del telefono piena: non riesco a salvare.'); }
 
 /* ---------- utilità ---------- */
@@ -893,6 +913,8 @@ function linkInvito(){
 /* =========================== VISTE =========================== */
 /* Icone a linea, stesso tratto delle app O&M. */
 const ICO = {
+  persona:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>',
+  lucchetto:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   servizi:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/>',
   sole:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
   pioggia:'<path d="M7 15a4.5 4.5 0 1 1 1-8.9A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 15.8"/><path d="M9 17.5l-1 2.5M13 17.5l-1 2.5M17 17.5l-1 2.5"/>',
@@ -961,10 +983,12 @@ function pillHTML(){
 }
 
 function render(){
+  predefiniti();
   S.renderInSospeso = false;
   S.anim = S.animProssimo; S.animProssimo = false; S.scorri = S.scorriProssimo; S.scorriProssimo = null;
   const app = document.getElementById('app');
   if(!cfg.codice || !D){ app.innerHTML = vistaBlocco(); return; }
+  if(serveChiSei()){ app.innerHTML = vistaChiSei(); return; }
   const corpo = ({ oggi:vistaOggi, programma:vistaProgramma, luoghi:vistaLuoghi, viaggio:vistaViaggio, agenzia:vistaAgenzia }[S.tab] || vistaOggi)();
   app.innerHTML = `
     <header class="topbar ${S.tab === 'luoghi' ? 'sopra-mappa' : ''}"><div class="wrap">
@@ -1094,6 +1118,33 @@ function aggiornaMappa(){
   }
 }
 
+/* ---------- chi sei: nelle app delle agenzie ogni telefono è di un viaggiatore ----------
+   Stesso QR per tutti; alla prima apertura si sceglie il proprio nome e quel viaggiatore resta legato a questo telefono
+   (campo dispositivo, che passa dal cloud): sugli altri telefoni non si può più scegliere. L'agenzia lo libera dallo Studio. */
+const DEV_KEY = APP_ID + '-dispositivo';
+const DISPOSITIVO = (() => { let d = ''; try{ d = localStorage.getItem(DEV_KEY) || ''; if(!d){ d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(DEV_KEY, d); } }catch(e){ d = 'd-sessione'; } return d; })();
+function serveChiSei(){
+  if(!AGENZIA.nome || !vis('viaggiatori').length) return false;
+  if(cfg.io){
+    const p = trova('viaggiatori', cfg.io);
+    if(p && p.dispositivo === DISPOSITIVO) return false;
+    // il profilo è stato preso da un altro telefono o liberato dall'agenzia: si sceglie di nuovo
+    S.chiPerso = !!p; cfg.io = ''; salvaCfg();
+  }
+  return true;
+}
+function vistaChiSei(){
+  const P = vis('viaggiatori');
+  return `<div class="chi-sei">
+    ${AGENZIA.logo ? `<img class="cs-logo" src="${esc(AGENZIA.logo)}" alt="">` : ''}
+    <h1>Chi sei?</h1>
+    <p class="sottotitolo">${S.chiPerso ? 'Il tuo nome è stato attivato su un altro telefono o liberato dall\'agenzia: sceglilo di nuovo.' : 'Scegli il tuo nome: questo telefono resterà tuo per tutto il viaggio e le tue modifiche porteranno il tuo nome.'}</p>
+    <div class="cs-elenco">${P.map(p => { const preso = p.dispositivo && p.dispositivo !== DISPOSITIVO;
+      return `<button class="cs-p ${preso ? 'preso' : ''}" data-a="scelgoIo" data-id="${p.id}" ${preso ? 'disabled' : ''}><span class="cs-ini">${esc((p.nome || '?').trim().slice(0, 1).toUpperCase())}</span>
+        <span class="cs-t"><b>${esc(p.nome)}</b>${preso ? '<small>Già attivato su un altro telefono</small>' : ''}</span>${preso ? ic('lucchetto') : ic('chev-r')}</button>`; }).join('')}</div>
+    <p class="nota-pie">Il tuo nome non c'è o risulta già preso? Chiedi a ${esc(AGENZIA.nome)}.</p>
+  </div>`;
+}
 function vistaBlocco(){
   return `<div class="accesso wrap"><div class="scheda">
     <span class="dot"></span>
@@ -1114,6 +1165,12 @@ function tappaDellaNotte(data){ return tappeNotte().find(t => t.dal <= data && d
 const CAT = { vedere:['torii','Da vedere','var(--c-blue)'], mangiare:['ciotola','Ristorante','var(--c-orange)'],
   caffe:['tazza','Caffè e dolci','var(--c-red)'], natura:['albero','Parchi e natura','var(--c-green)'],
   shopping:['borsa','Shopping','var(--c-purple)'], altro:['stella','Altro','var(--c-amber)'] };
+// chi ha fatto l'ultima modifica, se è stato un viaggiatore (le cose inserite dall'agenzia non hanno nome)
+function chiHaFatto(r){
+  const n = r && r.da && nomeDi(r.da); if(!n) return '';
+  const quando = r.agg ? new Date(r.agg).toLocaleDateString('it-IT', { day:'numeric', month:'short' }) : '';
+  return `<p class="chi-fatto">${ic('persona')}${r.da === io() ? 'Da te' : 'Da ' + esc(n)}${quando ? ' · ' + quando : ''}</p>`;
+}
 function haCuore(rec){ return !!(io() && rec.pref && rec.pref[io()]); }
 function quantiCuori(rec){ return Object.keys(rec.pref || {}).filter(p => rec.pref[p] && trova('viaggiatori', p)); }
 function bottoneCuore(k, rec){
@@ -1752,6 +1809,7 @@ function foglioDettaglio(){
     const c = CAT[r.cat] || CAT.altro, u = linkOk(r.link), chi = quantiCuori(r);
     return `${testaFoglio(esc(r.nome))}
       <p class="sottotitolo" style="margin-top:-6px">${esc(tappa(r.tappa).citta)} · ${c[1]}</p>
+      ${chiHaFatto(r)}
       ${azioniMaps(r, r.nome && !/^Nuovo/.test(r.nome) ? r.nome + ' ' + tappa(r.tappa).citta : r.q)}
       ${r.note ? `<div class="blocco" style="margin-top:12px"><p>${esc(r.note)}</p></div>` : ''}
       <div class="bottoni">
@@ -1824,9 +1882,8 @@ function foglioGiorno(){
 function foglioImpostazioni(){
   // nelle app delle agenzie: solo condividere il viaggio, uscire e la versione (il resto era dell'app di famiglia)
   if(AGENZIA.nome) return `${testaFoglio('Impostazioni')}
-    <button class="btn primary full" data-a="invita">${ic('invia')}Condividi con i compagni di viaggio</button>
-    <p class="nota-pie">Manda il link dell'app a chi viaggia con te, per esempio su WhatsApp: si apre già pronta con il vostro viaggio. Mandalo solo a loro, in privato.</p>
-    ${S.esitoImp ? `<p class="esito">${esc(S.esitoImp)}</p>` : ''}
+    <div class="blocco io-sono"><span class="cs-ini">${esc((nomeDi(io()) || '?').slice(0, 1).toUpperCase())}</span><div><b>${esc(nomeDi(io()) || '—')}</b><small>Questo telefono è tuo: le tue modifiche portano il tuo nome.</small></div></div>
+    <p class="nota-pie">Per aggiungere un compagno di viaggio o cambiare telefono chiedi a ${esc(AGENZIA.nome)}.</p>
     <button class="btn danger full" style="margin-top:22px" data-a="esci">Esci da questo telefono</button>
     <p class="nota-pie">Toglie il viaggio da questo telefono. Per riaprirlo serve di nuovo il link o il QR dell'agenzia.</p>
     <p class="nota-pie" style="text-align:center;margin-top:26px">Versione ${VERSIONE} · powered by Itinera</p>`;
@@ -1873,6 +1930,12 @@ const A = {
   },
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
   cambio(){ S.sheet = { tipo:'cambio' }; render(); },
+  scelgoIo(d){
+    const p = trova('viaggiatori', d.id); if(!p || (p.dispositivo && p.dispositivo !== DISPOSITIVO)) return;
+    cfg.io = p.id; salvaCfg(); S.chiPerso = false;
+    salva('viaggiatori', { ...p, dispositivo:DISPOSITIVO, attivato:Date.now() });
+    S.tab = 'oggi'; S.animProssimo = true; render();
+  },
   appModifica(){ S.sheet = { tipo:'app' }; render(); },
   emergenze(){ S.sheet = { tipo:'emergenze' }; render(); },
   farnesina(){ S.sheet = { tipo:'farnesina' }; render(); },
