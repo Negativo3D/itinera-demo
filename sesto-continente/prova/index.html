@@ -719,6 +719,11 @@
   .av.grande{width:84px;height:84px;font-size:2rem} .av.mini{width:20px;height:20px;font-size:.62rem;box-shadow:0 0 0 1.5px #fff}
   #mappa-box.cerca .m-io{display:none}
   .gp-av{position:absolute;right:-7px;top:-6px;z-index:2} .gp.piccolo .gp-av{display:none}
+  .rit-box{position:relative;width:260px;height:260px;margin:14px auto 16px;overflow:hidden;border-radius:18px;background:#111;touch-action:none;cursor:grab}
+  .rit-box img{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .rit-cerchio{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 400px rgba(0,0,0,.55);outline:2px solid rgba(255,255,255,.9);outline-offset:-2px;pointer-events:none}
+  .rit-zoom{display:flex;align-items:center;gap:12px;max-width:300px;margin:0 auto;color:var(--muted)} .rit-zoom input{flex:1;accent-color:var(--teal)}
+  .rit-azioni{display:flex;gap:10px;justify-content:center;margin:20px 0 6px} .rit-azioni .btn{flex:1;max-width:160px}
   .foto-prof{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 18px;text-align:center}
   .foto-prof b{font-weight:500;font-size:1.2rem} .foto-prof small{color:var(--muted)}
   .foto-prof label{position:relative;cursor:pointer} .foto-prof input{display:none}
@@ -914,7 +919,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"ScYgM3Dn8IB9f9ks+RmoeA==","iv":"xmPmI2imHkmzOoM5","ct":"xnkLC1coFtf/hMQ9+nMJtWnNe8GBwsjv04Wu2HZeK4RmpfX4T5Mmehz7PFTa+X7r+yUoiCYDoXQtmI3H4FO4fAxn6Kf1ZWNpKsq3v1+edpzeDtfzYUTIhyZOqn5HIfpM2DfOFu4DFc7d4gRyPtxmSSllxqgKHrPOQUQ/b/5LjL6XrFzRWMwSRiakSjfMNZnuVyrj2rgHv4lyrNfLWhPwc9VkFrlorz6N8aWhrc6+ZnxopE0oEKwnNz1cQ1JA9RmCeMTvJefrSNlfycO4Ytk2hVK0gW/iSST31iH97c+15NAGpiuLPQHKU3x+aFQosx+AcLvgGNPZXhXnTvpbAkH/n+VnpG6w4NujLo7aAxnns1Hk3C2kzS9i63y0fqd6Kq4WYlSD6foCIJbwC/fyHvC7nfZqbPV3EJo3UsiVQU2VDKe8+ipd9aNrdjQJZ4XCk6yzA39GsaBg/q32dEZBhB7+/EU9dtbpqgJQvvmxuw/3eEmrW6FKtCXoD4NuMx29Oi5UuCU="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"vUpXPuIHuwypCxrHMGBApg==","iv":"zhO1qt+cvgiEu9zm","ct":"rGSnxEnCPGxZ30gjyEa9s/56F370BczzWlPJT7MxKvrqW3YjcVadGPVpN2FKtqs859+WKnerjswaj07G+145BGrFJMygof84QbNtIrHWaa3RbSXezAr+E5KrE/bAS4L9+kguVZ3KvAchmAV3g541GzBvYXKSEgceAQQ/3C61PqkVZYA0L8b5u1gt5HeS11BfiIl31M01GXjf+I83SciGi0jBoB7dLa4+A2UMgrokkCR2eZWfhgyrfy7a1fsESTFShmnkOXkCcabxNgZbHmEl+ZFDpRqobZAdOLyKsk3RAVU8609ga5bW6gxUOCf9xobgpkm4ayzo7blHRIVk5iy6L7Hqa5ShQD/Mf3ilo9fWo3eUCIVXRIJsgedHtmGbsbThO3PcuhjW8QscVEw0KAiF6nOzzytNDe1IrUzjV90KcMgqzNVtqv3muJpyjbuNnHml7WPpOh5MNWhckdLqZrhzySabPViEe2vqyFkHJVPg5xdwB+vqgZUMQz6JxXkW51f8KZ0="}</script>
 
 <script>
 'use strict';
@@ -925,7 +930,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.13.202701011738';
+const VERSIONE = '4.14.202701011741';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -984,19 +989,64 @@ function avatar(id, cls = ''){
   const p = id && trova('viaggiatori', id), ini = esc(((p && p.nome) || '?').slice(0, 1).toUpperCase());
   return p && p.foto ? `<span class="av ${cls}"><img src="${esc(p.foto)}" alt=""></span>` : `<span class="av ${cls} vuoto">${p ? ini : ic('persona')}</span>`;
 }
+/* scelta la foto si apre il ritaglio: il viaggiatore la sposta col dito e la ingrandisce (pizzico o cursore) finché nel cerchio c'è quello che vuole */
+let RIT = null;
+const RIT_B = 260;
 function fotoProfilo(file){
   if(!file || !io()) return;
   const url = URL.createObjectURL(file), im = new Image();
   im.onload = () => {
-    const L = 160, c = document.createElement('canvas'); c.width = c.height = L;
-    const s = Math.min(im.naturalWidth, im.naturalHeight);
-    c.getContext('2d').drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, L, L);
-    URL.revokeObjectURL(url);
-    const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); r.foto = c.toDataURL('image/jpeg', .82);
-    salva('viaggiatori', r); ridisegnaAvatarMappa(); render();
+    const base = RIT_B / Math.min(im.naturalWidth, im.naturalHeight);
+    RIT = { im, url, w:im.naturalWidth, h:im.naturalHeight, base, z:1, x:0, y:0, dita:new Map() };
+    S.sheet = { tipo:'ritaglio' }; render(); ritaglioDisegna();
   };
   im.onerror = () => { URL.revokeObjectURL(url); alert('Non riesco a leggere questa immagine.'); };
   im.src = url;
+}
+function foglioRitaglio(){
+  return `${testaFoglio('Sistema la foto')}
+    <p class="nota-pie" style="text-align:center;margin-top:0">Sposta la foto col dito e ingrandiscila per scegliere cosa si vede nel cerchio.</p>
+    <div class="rit-box" id="rit-box"><img id="rit-img" src="${RIT ? RIT.url : ''}" alt="" draggable="false" style="${RIT ? `width:${RIT.w}px;height:${RIT.h}px;transform:translate(-50%,-50%) translate(${RIT.x}px,${RIT.y}px) scale(${RIT.base * RIT.z})` : ''}"><span class="rit-cerchio"></span></div>
+    <div class="rit-zoom">${ic('foto')}<input type="range" id="rit-zoom" min="1" max="4" step="0.01" value="${RIT ? RIT.z : 1}" aria-label="Ingrandisci">${ic('cerca')}</div>
+    <div class="rit-azioni"><button class="btn" data-a="ritaglioAnnulla">Annulla</button><button class="btn primary" data-a="ritaglioUsa">Usa la foto</button></div>`;
+}
+function ritaglioLimita(){
+  const s = RIT.base * RIT.z, mx = Math.max(0, (RIT.w * s - RIT_B) / 2), my = Math.max(0, (RIT.h * s - RIT_B) / 2);
+  RIT.x = Math.max(-mx, Math.min(mx, RIT.x)); RIT.y = Math.max(-my, Math.min(my, RIT.y));
+}
+function ritaglioDisegna(){
+  const im = document.getElementById('rit-img'); if(!im || !RIT) return;
+  ritaglioLimita();
+  im.style.width = RIT.w + 'px'; im.style.height = RIT.h + 'px';
+  im.style.transform = `translate(-50%,-50%) translate(${RIT.x}px,${RIT.y}px) scale(${RIT.base * RIT.z})`;
+  const z = document.getElementById('rit-zoom'); if(z && +z.value !== RIT.z) z.value = RIT.z;
+}
+function ritaglioZoom(nz){ const v = RIT.z; RIT.z = Math.max(1, Math.min(4, nz)); RIT.x *= RIT.z / v; RIT.y *= RIT.z / v; ritaglioDisegna(); }
+function ritaglioChiudi(){ if(RIT) URL.revokeObjectURL(RIT.url); RIT = null; }
+document.addEventListener('pointerdown', e => {
+  if(!RIT || !e.target.closest('#rit-box')) return;
+  e.preventDefault(); e.target.closest('#rit-box').setPointerCapture(e.pointerId);
+  RIT.dita.set(e.pointerId, { x:e.clientX, y:e.clientY });
+  if(RIT.dita.size === 2){ const [a, b] = [...RIT.dita.values()]; RIT.d0 = Math.hypot(a.x - b.x, a.y - b.y); RIT.z0 = RIT.z; }
+});
+document.addEventListener('pointermove', e => {
+  if(!RIT || !RIT.dita.has(e.pointerId)) return;
+  const p = RIT.dita.get(e.pointerId);
+  if(RIT.dita.size === 1){ RIT.x += e.clientX - p.x; RIT.y += e.clientY - p.y; }
+  p.x = e.clientX; p.y = e.clientY;
+  if(RIT.dita.size === 2){ const [a, b] = [...RIT.dita.values()]; ritaglioZoom(RIT.z0 * Math.hypot(a.x - b.x, a.y - b.y) / RIT.d0); }
+  else ritaglioDisegna();
+});
+['pointerup', 'pointercancel'].forEach(n => document.addEventListener(n, e => { if(RIT) RIT.dita.delete(e.pointerId); }));
+document.addEventListener('input', e => { if(e.target.id === 'rit-zoom' && RIT) ritaglioZoom(+e.target.value); });
+document.addEventListener('wheel', e => { if(RIT && e.target.closest('#rit-box')){ e.preventDefault(); ritaglioZoom(RIT.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); } }, { passive:false });
+function ritaglioUsa(){
+  const L = 200, k = L / RIT_B, c = document.createElement('canvas'); c.width = c.height = L;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, L, L);
+  g.translate(L / 2 + RIT.x * k, L / 2 + RIT.y * k); g.scale(RIT.base * RIT.z * k, RIT.base * RIT.z * k);
+  g.drawImage(RIT.im, -RIT.w / 2, -RIT.h / 2);
+  const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); r.foto = c.toDataURL('image/jpeg', .82);
+  salva('viaggiatori', r); ritaglioChiudi(); S.sheet = { tipo:'impostazioni' }; ridisegnaAvatarMappa(); render();
 }
 function ridisegnaAvatarMappa(){ const b = document.querySelector('#mappa-su .m-io'); if(b) b.innerHTML = avatar(io()); }
 const tappa = id => trova('tappe', id) || { citta:'', colore:'#888' };
@@ -2446,6 +2496,7 @@ function vistaFoglio(){
   const sh = S.sheet;
   let dentro;
   if(sh.tipo === 'impostazioni') dentro = foglioImpostazioni();
+  else if(sh.tipo === 'ritaglio') dentro = foglioRitaglio();
   else if(sh.tipo === 'giorno') dentro = foglioGiorno();
   else if(sh.tipo === 'giornoVista') dentro = foglioGiornoVista();
   else if(sh.tipo === 'cambio') dentro = foglioCambio();
@@ -2732,7 +2783,7 @@ const A = {
     S.sheet = { k:d.k, base }; render();
   },
   mod(d){ S.sheet = { k:d.k, id:d.id }; render(); },
-  chiudi(){ S.sheet = null; S.esitoImp = ''; render(); },
+  chiudi(){ ritaglioChiudi(); S.sheet = null; S.esitoImp = ''; render(); },
   sfondo(d, e){ if(e.target.classList.contains('velo')) A.chiudi(); },
   salvaModulo(){
     const f = document.getElementById('modulo'); if(!f.reportValidity()) return;
@@ -2784,6 +2835,8 @@ const A = {
       catch(e){ alert('Il file non è una copia di questa app.'); } }); };
     inp.click();
   },
+  ritaglioUsa(){ ritaglioUsa(); },
+  ritaglioAnnulla(){ ritaglioChiudi(); S.sheet = { tipo:'impostazioni' }; render(); },
   togliFoto(){ const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); delete r.foto; salva('viaggiatori', r); ridisegnaAvatarMappa(); render(); },
   dettaCerca(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, inp = document.getElementById('mcerca-q'), mic = document.querySelector('.m-mic');
