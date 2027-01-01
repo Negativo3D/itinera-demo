@@ -925,7 +925,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"vaDk060AEWHzMwwrBaJb7w==","iv":"URXCVx3ri4BOB//s","ct":"xPKT1ghp8fmpIk1C7ghM1W9dIA/DlSDdIdb0wgZbiTern5zYd1em9ssNZBObydzdM3Yq4qKjOECTtM/AkbR87Ka06TQG3y2s318SF7V6IhzIWvECqriUTbBc41fTQxqp9pnq0ciAJSfke+GSoV/qTa2Pi/i80nn8URuYn4dcEpTV28KizFmvizgCe5ff4DllSnt+tG1LTnoXmWweJInjnlxCDVeHEkHKdbwbGDck+eC27glGk453ErbJhuQOIfsnSX8vffw+ZjIhvM2CIaYy5In9RtIGqUVZHbMHlXkwshU97m7tbkX0DO3vB4twT49uDzgMM2pU45BQp3tuecVdOEv1kn3gCaQKDRNXyYTtAATKX/9tp85Sk9VBlpZ5CUt6Db94Ju8eTO99Gw20ndwMV8VYFqWd/rDOhw2s4ZHDa/ix98ar2JpVF4AKWDc8x9e/5BQxhR5XANTWipiNLo2WRw4zq5i05+6A2GknIVizDU841PRegoFwzDjoo2ocuy06ViE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"cOlCQXOnam38uAB3/rXX5w==","iv":"W7typn20wCQH+oBw","ct":"nzWJmrdd6dXT0RMFYlKMIPSGvRWtjmGj0xWhm3pxwXFE6MPR/0cd8h8JqGYyS1zCPilIk74ftuqvFZuxLCiRk+rcTVOb8BAoAjM6fmPRnldIJdhJcXBLx2v9z9fLWhdaI49KRS8YDN/1rot5yVwNxlEwts/4sea5X+ggtA/ivd1a8SI10zJMQllWv5qKnOX5g1zFsOwWvgXBI2yB+Ds59GebehgUYy6NsFZ5CnxTQEPV7LEyoICSLfGnXMyLB1lvA/Su/YoJx+zesa/c+3FrAy3ukXbKDpjbNaPeBmqlEmCRmpc75atcp1eFtGXvUspTsSYsCWXJS1aoZiQTm8dLBsaxw2X6z7lsadO99IOPM8W6G3I6+R+y0dkwRmI6oT1Lo94z5O7g+uG3WK+dRazR9OlFqyYkZ/lRceucMBP97FNChXDOKukhechziSLhLQv/ZJ8LgJMZxieJBrYkCVpoYhhcAr4YPq421SkTM4Q1uodDaFHYev0JT2fAR7U/pgYFGpE="}</script>
 
 <script>
 'use strict';
@@ -936,7 +936,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.18.202701011754';
+const VERSIONE = '4.19.202701011805';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2896,23 +2896,7 @@ function salvaCampoAttivo(){
 }
 /* trascinare su o giù la testa del pannello dei luoghi lo apre o lo chiude */
 let tiroY = null;
-/* scorrere col dito a destra o a sinistra passa alla scheda accanto, nell'ordine della pillola (sulla Mappa solo da pillola, barra in alto e pannello dei luoghi) */
-let dito = null;
-document.addEventListener('touchstart', e => {
-  const t = e.target;
-  // sulla pillola e sulla barra in alto funziona sempre; sulla Mappa anche sul pannello dei luoghi, ma non sulla mappa stessa
-  const sicuro = t.closest('.tabbar, .topbar') || (S.tab === 'luoghi' && t.closest('.cassetto'));
-  dito = !S.sheet && (S.tab !== 'luoghi' || sicuro) && !document.getElementById('alba') && !t.closest('input, textarea, select, .chips, .foglio, .velo, #installa, #nuova, .leaflet-container')
-    ? { x:e.touches[0].clientX, y:e.touches[0].clientY, t:Date.now() } : null;
-}, { passive:true });
-document.addEventListener('touchend', e => {
-  if(!dito) return;
-  const dx = e.changedTouches[0].clientX - dito.x, dy = e.changedTouches[0].clientY - dito.y, dt = Date.now() - dito.t; dito = null;
-  if(Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .6 || dt > 700) return;
-  const elenco = schede().map(x => x[0]), i = elenco.indexOf(S.tab), j = i + (dx < 0 ? 1 : -1);
-  if(i < 0 || j < 0 || j >= elenco.length) return;
-  S.tab = elenco[j]; S.scorriProssimo = dx < 0 ? 'sx' : 'dx'; render(); window.scrollTo(0, 0);
-}, { passive:true });
+/* lo scorrimento col dito tra le schede è stato tolto su richiesta dell'utente: si cambia scheda solo toccando la pillola */
 document.addEventListener('touchstart', e => { tiroY = e.target.closest('.maniglia, .c-titolo') ? e.touches[0].clientY : null; }, { passive:true });
 document.addEventListener('touchend', e => {
   if(tiroY == null) return;
