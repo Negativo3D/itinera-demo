@@ -408,7 +408,8 @@
   .cm-giorni b{font-weight:500} .cm-giorni span{font-size:.8rem;color:var(--muted)}
   .cc-conv{grid-template-columns:1fr auto 1fr !important;align-items:end;margin-top:10px}
   .cc-conv input{font-size:1.3rem;padding:8px 10px}
-  .cc-freccia{padding-bottom:12px;color:var(--teal);font-size:1.2rem}
+  .cc-freccia{width:44px;height:44px;margin-bottom:2px;border-radius:50%;background:var(--teal);color:#fff;font-size:1.3rem;display:grid;place-items:center;transition:transform .25s}
+  .cc-freccia:active{transform:rotate(180deg)}
   .cc-mini{padding:8px 12px}
   .cc-riga{display:flex;align-items:center;gap:6px;margin-top:4px}
   .cc-riga input{width:64px;font-size:1rem;padding:5px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink)}
@@ -620,7 +621,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"DNJGbbhlUN0HuQhBiAoR1g==","iv":"+JKV0j2M34evsDfz","ct":"HRrR5YEKbzf8//rXJnZ/EbCJw9WZbWCwjiFGKoGLcf6mylll9p93IkRUqariOOIIkMNzziuyaAFoTqqQBfcddOrAYDOtWUFghhhdbMYM9FbEqAHWavf3r1cySERCdLh9oR4pWn1ziUdo8qgNcuohbef1Sm1dVmizfBiDPgVlCntVM5G/lnJWogXw/+dURZ4N5nnJs3MekuyBQfnSlV9BgOJJqWA09hsg4asw+wl0Xe2EnGeSNN0ibpIDMbdw1ZyHoldXBx+3iz+hOvBhrx361zS71Us8l5pY5BUsJW00wvVrkJ98AgsN5YlQ7Yxxiuh2gDsl2In10zE7KkL1/xBacPjwuq7i4hZfi4B+KBaTlsxoSSsCIE7Yaq9dmrAG29PqnPPnUfeSvcFf585o3Ff/UMhdAjx7EFmmqXQDYjJe8F6wC3BMD3lP9IUfuHPd4AMsS6Zki0SXy71X0pNk4rZpoQZ/i9XLjfFzBygbPucBpTPJfwkgUZaOEoN7iKcDxDeW4UY="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"hX5ESlgeVFxP9uonX9n8tg==","iv":"e+Ts/nmE14soLhd6","ct":"G4EIgLibcmM8S8mOguhjM2plppiGyIiA/xKysgz5VFm5nuF3cO4bfblhnGiz73ItTlqOdKeGN+aADqKdUp+ensgAdOmCdHo2EZy2ofIa0YmhO7N6twTshuQB7ORu9N1+DQYjmuYU2kBmNtcj7ll6FDbFUdWC09jIaGiYzdFvD3gfWS+mBB7fj6pmiElakuBlVebkVch6lOYYN67pxNnQI/Y5jfM3AHzOopeErRcMAIh68HvrgGofOCJqHEz4PaDXzK2XOdcHCz95WNBOy3EhNeXzg03U9zyfLl3ZTbg/8Coqc/O60JMDkgkeIMADerwYsMxev58+DVQSyOBpuXvaa9oCAykr2o+t4qKGD5Rlzl53NQBLNphiyVV8cjHUIXZ0txgo/SyipJarInee7e78BI1sDSWGTI+4lLlF/1CYK9I15irq4wTwLUn9wlXUHbpks70btDOeauCwiBqeMhCa2jmzKTtqUAZmF7BvWJyCLJR+CLbaammDHBAdEvyhLhLkNe8="}</script>
 
 <script>
 'use strict';
@@ -631,7 +632,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010133';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010134';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
@@ -1127,9 +1128,9 @@ function vistaOggi(){
     ...(AGENZIA.nome ? [['agenzia', 'telefono', 'Agenzia', AGENZIA.nome, '', 'var(--teal)']] : [])
   ];
   return `    ${!dopo ? orologiHTML() : ''}
+    ${voloAndata}
     ${!dopo ? (() => { const tm = prima ? tappeNotte()[0] : (notte || tappeNotte()[tappeNotte().length - 1]), grande = prima;
       return grande ? cartaMeteo(tm, prima) + cartaCambio() : `<div class="meteo-cambio">${tesseraMeteo(tm, prima)}${tesseraCambio()}</div>`; })() : ''}
-    ${voloAndata}
     ${gOggi ? schedaGiornoOggi(gOggi, 'Oggi', true) : ''}
     ${!prima && !dopo && hotel ? schedaHotel(hotel, 'Stanotte dormi qui') : ''}
     `;
@@ -1175,8 +1176,8 @@ function cartaCambio(){
   if(!x) return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>€ → ${esc(val[0])}</b><span>Cambio in arrivo</span></div></div></div>`;
   const eur = S.cv ? S.cv.eur : 10, v = S.cv ? S.cv.val : Math.round(10 * x * 100) / 100;
   return `<div class="carta-o cc"><div class="cc-testa"><span class="ts-ic">${ic('wallet')}</span><div class="ts-t"><small>Cambio</small><b>1 € = ${fmtCambio(x)} ${esc(val[1])}</b></div></div>
-    <div class="conv cc-conv"><label>€<input id="cv-eur" type="number" inputmode="decimal" value="${eur}"></label><span class="cc-freccia">⇄</span>
-      <label>${esc(val[1])}<input id="cv-val" type="number" inputmode="decimal" value="${v}"></label></div></div>`;
+    ${(() => { const e = `<label>€<input id="cv-eur" type="number" inputmode="decimal" value="${eur}"></label>`, y = `<label>${esc(val[1])}<input id="cv-val" type="number" inputmode="decimal" value="${v}"></label>`;
+      return `<div class="conv cc-conv">${S.cvInv ? y : e}<button class="cc-freccia" data-a="cvInverti" aria-label="Inverti">⇄</button>${S.cvInv ? e : y}</div>`; })()}</div>`;
 }
 let meteoInCorso = false;
 async function caricaMeteo(t){
@@ -1668,6 +1669,7 @@ const A = {
   },
   apriGiorno(d){ S.sheet = { tipo:'giornoVista', id:d.id }; render(); },
   cambio(){ S.sheet = { tipo:'cambio' }; render(); },
+  cvInverti(){ S.cvInv = !S.cvInv; render(); requestAnimationFrame(() => document.querySelector('.cc-conv input')?.focus()); },
   cvRapido(d){ const e = document.getElementById('cv-val'); if(e){ e.value = d.v; e.dispatchEvent(new Event('input', { bubbles:true })); } },
   sonoIo(d){
     cfg.io = d.id; salvaCfg();
