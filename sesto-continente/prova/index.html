@@ -540,37 +540,53 @@
 <body>
 <!-- Animazione d'apertura: il tramonto dell'icona prende vita. Si salta con un tocco. -->
 <div id="alba" aria-hidden="true">
-<!-- scena "orbita": compaiono globo e nome, poi l'aereo gira intorno al globo tracciando le scie e si posa al suo posto nel logo -->
+<!-- scena "orbita": compaiono globo e nome, poi l'aereo gira intorno al globo seguendo le scie, che escono dietro di lui, e si posa al suo posto nel logo -->
   <style>
     #alba{background:radial-gradient(120% 80% at 50% 45%,#fff 0 45%,color-mix(in srgb,#a87b00 14%,#fff) 100%)}
     #alba .a-titolo{display:none}
     .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:0 8vw}
     .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
     .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
-    .dc-scia{-webkit-mask-image:conic-gradient(from 110deg at 21.67% 60.64%,#000 var(--dc-a),transparent 0);mask-image:conic-gradient(from 110deg at 21.67% 60.64%,#000 var(--dc-a),transparent 0);
-      animation:dc-traccia 2.2s cubic-bezier(.4,.1,.35,1) 0.6000000000000001s forwards}
-    .dc-senza-prop .dc-scia{-webkit-mask-image:none;mask-image:none;opacity:0;animation:dc-appare .6s ease 2.45s forwards}
-    @keyframes dc-traccia{to{--dc-a:310deg}}
-    @keyframes dc-appare{to{opacity:1}}
-    .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43))}
-    .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;offset-path:path("M 370 470 C 320 540, 120 520, 70 380 C 20 240, 110 60, 280 45 C 360 38, 420 98, 488 98");offset-rotate:auto;offset-distance:0%;opacity:0;
-      animation:dc-orbita 2.2s cubic-bezier(.4,.1,.35,1) 0.55s forwards}
-    .dc-volo img{display:block;width:100%;height:100%;transform:scale(.45);animation:dc-cresce 2.2s ease-in 0.55s forwards}
-    .dc-testo{text-align:center;color:#1f1f1f;opacity:0;transform:translateY(10px);animation:dc-testo .6s ease 2.55s forwards;font-family:var(--disp)}
+    .dc-scia{-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+    .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43));pointer-events:none}
+    .dc-volo{position:absolute;left:0;top:0;width:439px;height:130px;transform-origin:147px 64px;opacity:0}
+    .dc-volo img{display:block;width:100%;height:100%}
+    .dc-testo{text-align:center;color:#1f1f1f;opacity:0;transform:translateY(10px);animation:dc-testo .6s ease 2.9s forwards;font-family:var(--disp)}
     .dc-testo b{display:block;font-size:1.9rem;font-weight:500;letter-spacing:-.01em}
     .dc-testo span{display:block;margin-top:4px;color:#5f6368;font-size:1rem}
     @keyframes dc-logo{to{opacity:1;transform:none}}
-    @keyframes dc-orbita{0%{offset-distance:0%;opacity:0}5%{opacity:1}100%{offset-distance:100%;opacity:1}}
-    @keyframes dc-cresce{0%,55%{transform:scale(.45)}100%{transform:scale(1)}}
     @keyframes dc-testo{to{opacity:1;transform:none}}
   </style>
   <div class="dc">
-    <div class="dc-logo"><img src="decollo-logo.png" alt=""><img class="dc-scia" src="decollo-scia.png" alt=""><div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
+    <div class="dc-logo"><img src="decollo-logo.png" alt=""><img class="dc-scia" src="decollo-scia.png" alt="">
+      <div class="dc-spazio"><div class="dc-volo"><img src="decollo-aereo.png" alt=""></div></div></div>
     <div class="dc-testo"><b>Prova</b><span>Il tuo viaggio</span></div>
   </div>
+  <svg width="0" height="0" style="position:absolute"><path id="dc-percorso" d="M 324 513 C 320 514, 308 517, 298 515 C 288 512, 275 502, 266 496 C 256 490, 248 484, 240 479 C 233 473, 226 468, 220 464 C 214 459, 209 454, 204 450 C 199 446, 195 442, 191 438 C 187 435, 184 431, 180 428 C 177 425, 174 421, 171 418 C 168 415, 166 413, 163 410 C 160 407, 158 405, 156 402 C 153 400, 151 399, 149 396 C 147 394, 146 390, 144 387 C 142 385, 140 383, 138 381 C 137 378, 135 376, 133 374 C 131 372, 130 369, 129 367 C 127 364, 125 362, 124 360 C 122 357, 121 355, 119 353 C 118 350, 116 348, 115 345 C 113 342, 112 340, 110 337 C 109 334, 108 331, 106 328 C 104 325, 102 322, 101 319 C 99 315, 98 312, 96 308 C 95 304, 93 300, 92 296 C 91 292, 89 288, 88 283 C 87 278, 86 273, 84 268 C 83 263, 82 257, 81 250 C 80 244, 79 238, 78 231 C 78 224, 78 216, 78 209 C 78 201, 78 192, 79 184 C 80 175, 82 166, 84 157 C 86 148, 89 138, 92 128 C 96 119, 100 109, 105 99 C 111 90, 117 80, 123 71 C 130 63, 138 54, 147 47 C 155 39, 165 32, 175 27 C 184 21, 195 17, 206 15 C 217 12, 228 11, 239 10 C 250 10, 261 11, 272 13 C 283 15, 294 19, 304 23 C 314 26, 325 30, 335 35 C 345 40, 354 46, 364 52 C 373 58, 382 65, 390 72 C 399 79, 410 91, 415 95 C 419 99, 415 97, 415 97"/></svg>
   <script>(() => {
-    try{ CSS.registerProperty({ name:'--dc-a', syntax:'<angle>', inherits:false, initialValue:'0deg' }); }catch(e){ if(!(window.CSS && CSS.registerProperty)) document.getElementById('alba').classList.add('dc-senza-prop'); }
-    const l = document.querySelector('.dc-logo'); if(l) l.style.setProperty('--k', l.getBoundingClientRect().width / 900 / .92);
+    const logo = document.querySelector('.dc-logo'), volo = document.querySelector('.dc-volo'), scia = document.querySelector('.dc-scia'), via = document.getElementById('dc-percorso');
+    if(!logo || !volo || !via) return;
+    logo.style.setProperty('--k', logo.getBoundingClientRect().width / 900 / .92);
+    const L = via.getTotalLength(), T = 2300, T0 = 600, DA = 140;
+    const cx = '21.67%', cy = '60.64%';
+    const facile = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    let prec = DA, t0 = null;
+    const maschera = a => { const m = 'conic-gradient(from ' + DA + 'deg at ' + cx + ' ' + cy + ',#000 ' + a + 'deg,transparent ' + (a + .5) + 'deg)'; scia.style.webkitMaskImage = scia.style.maskImage = m; };
+    function passo(ora){
+      if(t0 === null) t0 = ora;
+      const e = Math.min(1, Math.max(0, (ora - t0 - T0) / T)), f = facile(e), l = f * L;
+      const q = via.getPointAtLength(l), q2 = via.getPointAtLength(Math.min(L, l + 3)), q0 = via.getPointAtLength(Math.max(0, l - 3));
+      let ang = Math.atan2(q2.y - q0.y, q2.x - q0.x);
+      if(f > .82){ const k = (f - .82) / .18, s = k * k * (3 - 2 * k); ang = ang * (1 - s); }
+      const sc = f < .55 ? .55 : .55 + .45 * Math.min(1, (f - .55) / .45);
+      volo.style.opacity = e > 0 ? 1 : 0;
+      volo.style.transform = 'translate(' + (q.x - 147) + 'px,' + (q.y - 64) + 'px) rotate(' + ang + 'rad) scale(' + sc + ',' + (Math.cos(ang) < 0 ? -sc : sc) + ')';   // verso sinistra si specchia, così non vola a pancia in su
+      let a = Math.atan2(q.x - 195, -(q.y - 322)) * 180 / Math.PI; while(a < prec - 180) a += 360; while(a > prec + 180) a -= 360; prec = a;
+      if(e > 0) maschera(Math.max(0, a - DA));
+      if(e < 1) requestAnimationFrame(passo);
+      else { scia.style.transition = 'none'; scia.style.webkitMaskImage = scia.style.maskImage = 'none'; }
+    }
+    requestAnimationFrame(passo);
   })();</script>
   <div class="a-titolo"><img class="a-logo" src="logo.png" alt=""><b>Prova</b><span>Il tuo viaggio</span></div>
 </div>
@@ -585,7 +601,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","logo":"logo.png"},"consulente":null}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"tepQ1goSFXo0O3epOmIX2Q==","iv":"Z0G4JhClZkDnZAUT","ct":"aL9KUNNNIvTWRrRjMAQ2hlRH1pqhCIGxpAGELE7/WyVnlnE+5k3/y3ZhlULpVH3fAEPAOh55WiFNP3r4ObHzf6FQYzB0hJcUwXblPFZKwyxPZTzICfw65MNPsQFLeEFZKDYf/M4wZwbe7DUOmZzVsTWXawNDMqUJ7wLXwKV9QWBRt/2Pieh1KmfvTx0spU7+9y18NgzswByzrfHpT1ZG7fInpVQEesisy+k+JRJCToyDb6f+tTV/tuHDaHquZiNhyvc7UsrEXOe/Gu18hmkpNO6UDsLY2nAIy5KGb0R2xSVRR4T9WWCItsuTBuijo6Y4hb5kwWnXuQvHuZC7ZFxiLyOgGB5r8MLLFwajYzscsH3gZmWKbKqPG31dDVd16gEa1hHYLt4sbFWhoRs7qgesyDlwL8Pw9lL48Xu5VDUhgZfhPtsj0eENIEdpYM8Z7Wo6gfVf6uo+EZ9OhEbe9Xe2jv6Sl6p0rIjuRAWItQm8ew0bmDhoLXym+ZUzJuUL6EUhAlE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"rHGlXUE2imiMnHRyXo+GSA==","iv":"I7xEzNg2MBzkrKF4","ct":"+/deNZt9bC3A8j53EmF4HoUVlHd1y8d4smIEIuaW2F09/4X607M3Nm+RwkJBq/YrkEqwD8E8gQJmjgLbu+SCIkexR5t1urLpVYdqtew95i5tu0IYt2e7sWK7ko/auRDAgAoN5dL5Y/Lg0FC0MGR28vUTmDdlOvlkRRdzQL28HlUqrbKnwOy9Ym9QhfDuKNHAhOrNpmJkyFTKwvNHgAQN5q+19OV5TybbYmHDkDpDTgA4Ho2PNsr0SrnEPV8dKn+QR3d4oTpQU1SvkX3hMGa7OVXxGltcqh4ooEe2SitSf/lgl9CNwQcNwQUiLnRcDb0tsPMmhy+oVOaqe8GXgancH2A6CudWXMEdLYfjmKopPkUdtH58y3U4T2WLzUK6Fm/kaaWATkD49Fem5r54agSenEe6VvUwfgCq2ynhqEkx33KcchK+ZAANCYfJ8/LuqaKdwmShQTIESmjFHOFHz/TrRkZp8itzZFhOXJB39ex7FFUqPQLVcrH8Nj3Xs4gPx6IIm54="}</script>
 
 <script>
 'use strict';
@@ -596,7 +612,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '3.8.202701010127';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
+const VERSIONE = '3.8.202701010129';  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
 const APP_ID = MARCHIO.app.id;  // più app possono stare sullo stesso dominio: tutte le chiavi locali portano il suo id
 const AGENZIA = MARCHIO.agenzia || {};
