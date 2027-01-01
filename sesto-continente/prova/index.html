@@ -153,7 +153,10 @@
   /* righe grandi (elenco) */
   #nuova{position:fixed;left:0;right:0;top:calc(84px + env(safe-area-inset-top));z-index:60;display:flex;justify-content:center;pointer-events:none;animation:appare .25s ease}
   #nuova button{pointer-events:auto;display:inline-flex;flex-direction:column;align-items:center;gap:5px;padding:9px 8px 8px;border-radius:24px;background:var(--ink);color:#fff;font-size:.82rem;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-  body:has(#mappa-box:not([hidden])) #nuova{top:calc(186px + env(safe-area-inset-top))}
+  body:has(#mappa-box:not([hidden])) #nuova{top:calc(128px + env(safe-area-inset-top))}
+  /* sulla Mappa niente intestazione: in cima c'è la barra di ricerca (col logo dell'agenzia e il tondo del profilo, che apre le impostazioni) */
+  .topbar.sopra-mappa{display:none!important}
+  #mappa-su{top:calc(10px + env(safe-area-inset-top))!important}
   #nuova button svg{font-size:1.25rem} #nuova button b{background:var(--teal);color:#fff;font-weight:600;border-radius:999px;padding:5px 12px}
   .viaggio-volo{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
   .vv-testa{display:flex;align-items:center;gap:14px;padding:14px 16px 10px}
@@ -909,7 +912,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"pqdg2mQF6vsQo8wmxaq8jw==","iv":"v6C5LaArUxmC++c/","ct":"0IegNoNhN6KQIU6AaOcORHz3CSX8SI/vJ8ljgYfqNneq75KvsO4AyefShvq96JAf/FMUbGD/ysFtz0/NtD/TkhWwyk1bYxHVhMEMti8pClwgDgKV7v02jN1r2MpJhA+aPHhk1APqdgAEUOObBbbB9bPPIDgaXd0dVcid8lShg9N0ArKiTSv/x/3T94I1xD6Hhfdmf0zPdEvcNsJCD8W+T2jR/3XcVCNqiQfNZsXwE36BENGJHqt4uoKyug8JcsWcyq6EItb6PmLO/z7Djz28FMwCwC7en09vS5ZRqJvzsADJssIV/MfQ7boyFXtM156z1pwlcd7MiwCi75hhZD5LRbfiz8V68TS0/2cCcCya8alN/tZPrpiayaWqpgM7VMXxB3dyyj/O+0G4sYW4MGGjrHqxMipmOB0tZSgreu5n5dj/qkA6YHRzeDOHzBAnWMyNA2LgRmiOSQbzYFU3iL0Hv0ZxuyXO02wfWcn5cU1HRITrdkSNrCDMder5lHbBMB1UkFQ="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"4rA6IV05HIj3iwqR7Vl4ag==","iv":"9qIC0LxkSs9TAHMS","ct":"UaXix6kvpqzQ8iYKa9utzWC+1X9sJvcvxsZHyvTdqtlBUquoEJtoYnRnEba3UbvAGPx3Bcb+RtmFAktRJ0mqjPSYKaD17+BcI95Ur/rar802qRN0sZMop9Ijh5jrtv6ftGNqhB4FF6DjbEVkihKvp2Yns/RrTdiTVMolZ6yjcqmFZm7vP5zbR1f83J/NrAaus1IcsNV16vQ4rXkPH61NC1qq34y99i9MdehkpxnSqceIOjUxM1DowH9HcrKBJiEtJ7EFUpGfqoyHQrtqWBcJAOy0ZkfwfR2LUaaEPak6ve4WD2r/FNYvHMsv8OXVAbYcdhJgj1Y/KRmpi9Lq5D62vb03TLmTVsj+Je7uO8/sqLiwHbFqpYTswfQNZkYlqCATcUDWD947KB5vuTkuxWvWv+eDskNC7GIBbHAW+EfiBWqPPcEQJKdJd4EgYC9eg2ncTYUwSUxwXK0GcMm8tjVEOoorb7Bmux8aYwLJ9+Dut5s1+bV/qmhOFxsvHhP9B+pxbHk="}</script>
 
 <script>
 'use strict';
@@ -920,7 +923,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.11.202701011731';
+const VERSIONE = '4.12.202701011736';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
