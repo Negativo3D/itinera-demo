@@ -468,12 +468,12 @@
   .wg-farn .wg-num b{font-size:1.15rem;color:#0b3d91} .wg-farn .wg-num small{color:var(--muted);opacity:1}
   .cg-date{margin:-4px 0 12px;color:var(--muted);font-size:.92rem} .cg-hotel{color:#c2185b}
   .cg-mappa{display:block;width:100%;height:auto}
-  .cg-carta{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:18px;overflow:hidden;cursor:pointer}
+  .cg-carta{position:sticky;top:-2px;z-index:6;display:block;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 6px 14px -10px rgba(0,0,0,.35);background:#e8e6e1}
   .cg-leaf{position:absolute;inset:0;z-index:0;background:#e8e6e1} .cg-carta.vera .cg-mappa{visibility:hidden}
   .cg-leaf .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
-  .cg-apri{position:absolute;right:10px;bottom:22px;z-index:500;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .cg-apri{position:absolute;right:10px;bottom:22px;z-index:500;border:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   .cg-q-seg i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-  .cg-q-seg span{position:absolute;left:0;top:8px;transform:translateX(-50%);white-space:nowrap;font:600 11px var(--sans);color:#1f1f1f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+  .cg-q-seg span{position:absolute;left:0;top:8px;transform:translateX(-50%);white-space:nowrap;font:700 12.5px var(--sans);color:#1f1f1f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
   .cg-h-seg i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#e0457b;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
   .cg-et{font:500 11px var(--sans);fill:#1f1f1f;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
   .cg-leg{display:flex;align-items:center;gap:6px;margin:6px 2px 0;font-size:.78rem;color:var(--muted)} .cg-pall{width:9px;height:9px;border-radius:50%;background:#e0457b;display:inline-block}
@@ -483,6 +483,8 @@
   .cg-sez summary::-webkit-details-marker{display:none} .cg-sez summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
   .cg-sez[open] summary::after{transform:rotate(-135deg)} .cg-sez p{margin:0 0 12px;line-height:1.55;font-size:.95rem}
   .cg-q{list-style:none;margin:0;padding:0 0 10px} .cg-q li{display:flex;flex-direction:column;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--c) 15%,transparent)} .cg-q li:first-child{border-top:0}
+  .cg-q button{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:4px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-radius:12px;background:none;text-align:left;color:inherit}
+  .cg-q button.on{background:color-mix(in srgb,var(--c) 16%,transparent)} .cg-q button.on b{color:var(--c)}
   .cg-q b{font-weight:500} .cg-q span{font-size:.9rem;color:var(--muted)}
   .cg-riga{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:10px;margin-bottom:10px;color:var(--ink)}
   .cg-riga .cg-mappa{width:84px;flex:none;border-radius:12px}
@@ -1034,7 +1036,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"EDr1xYNwT6NaMbRVZrIV4g==","iv":"wFgZhpNeT5mlVYad","ct":"doMqjCByWiF5p7zwr1FqeRizuAtPQ2O4LBh8eSrwiVk2EMKaqglQ5uO9tRQNkGW0cOiXaJPU/fiLvj3HIzh6vkzmlJ1qvur45Sod6ye8Kd9AnbqqkzzXm1tfw97xr85ysoPK3AFBeXFqi1+KDRw9RLpV5ni/5epp+tZLk26CXOvCWd66BDEOmmuIDdlhqAGTkwW2V/4eE+5sIuL0+UrSm2mhiMaHJikVrodvGBoUFRzej8qevGY1Se19+3WEJPbn74mGqY7c3R/XtjMI1s/V2vT2WqGQpmKOmNG3RQJlVcKw0MCLoVOsINK9OHq9zQzZJpxnaEB+PEzO3fqYLuWIk6wNKJCjUDunALZo9LgxKdnJ/V2j88I98BOVcPO5XdRhZlb6n/cJTZKUxYClwmoBZU2f02Qp3JdAHBHBGe3qf5aPL0mL+e2AWNdKYtmD1ZwMN+a7fkMbSnGOUHLlonU/ZVAY2vATbEIT6WLQ/iRbn2JOpMjMG7lxG4aAO9MbacW8W9Y="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"pKlGpp1Y2LEsqcm2mgoYdw==","iv":"1AwrU23KX/amaBFn","ct":"CC0cbQYSSaIg67yTuubAokTUDdN+xAyPZOD+P8ZzeuEduDwyhun/mH8yvDFT+hlVYpKaWLT5RZlihuRm6Mt4ZMk3k2HKeFsZtEOcJavLaiIP3iqMUjrmU/yJsGAVXBkkoEMaGxpOuAwQXA+/f6+GYU7fry2/XuB8fCa+mQVIp94UT6haEPaOke9GLgNQz+NlXz43buLo8JysvPFw6UcKQhg2PV/Db3cgaiL5nossKBziUrOSY/EPQZYwZwvcXhpJTdAViItfyVGaX5jW0s0HY02Zf2CxDxcPGub4K0hT1r0XLIyTjvKX+Kd3DfwJnp1HqcscWnL96ZMqlrrNmQzJlWxeyh4dytBmYapvM7DBZ+Mdp3Zc7cskRQuldb95H4oULdM/pKvZsyfFKc0m2l5LtRoHxOQjA5bbXnBzKlsfc2FqkAR0WnfEIyvV2jbOpv+y/FT4AUk4vNiXljMYMMTHcwIQkUlHnm9Vk+6d/Jsb7+oLljA4h3lQmUouL/RXBZN/S2s="}</script>
 
 <script>
 'use strict';
@@ -1045,7 +1047,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.35.202701021029';
+const VERSIONE = '4.37.202701021501';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2308,14 +2310,25 @@ function cartaCitta(id){
   const Q = quartieriDi(x), H = hotelScelti().filter(h => h.tappa === x.id && conPos(h));
   const P = Q.length ? Q : vis('luoghi').filter(l => l.tappa === x.id && conPos(l)).map(l => ({ nome:l.nome, lat:l.lat, lon:l.lon }));
   const div = document.createElement('div'); div.className = 'cg-leaf'; box.prepend(div);
-  const m = L.map(div, { zoomControl:false, attributionControl:true, dragging:false, touchZoom:false, scrollWheelZoom:false, doubleClickZoom:false, boxZoom:false, keyboard:false, tap:false });
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom:19, maxNativeZoom:18, attribution:'&copy; Esri, OpenStreetMap' }).addTo(m);
+  // interattiva (si sposta e si ingrandisce col dito, richiesta dell'utente) ma essenziale: fondo grigio chiaro senza i dettagli delle strade,
+  // i quartieri come macchie colorate con il nome; per navigare nel dettaglio c'è "Apri sulla mappa"
+  const m = L.map(div, { zoomControl:false, attributionControl:true, minZoom:10, maxZoom:16, tap:false, scrollWheelZoom:false });
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom:16, attribution:'&copy; Esri' }).addTo(m);
   const col = x.colore || getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#555';
+  CARTA_Q = P.map((p, n) => L.circle([p.lat, p.lon], { radius:650, color:col, weight:1.5, opacity:.6, fillColor:col, fillOpacity:.16, interactive:false }).addTo(m));
   P.forEach(p => L.marker([p.lat, p.lon], { interactive:false, icon:L.divIcon({ className:'cg-q-seg', html:`<i style="background:${esc(col)}"></i><span>${esc(p.nome)}</span>`, iconSize:[0, 0] }) }).addTo(m));
   H.forEach(h => L.marker([h.lat, h.lon], { interactive:false, icon:L.divIcon({ className:'cg-h-seg', html:'<i></i>', iconSize:[0, 0] }) }).addTo(m));
   const pts = [...P, ...H].map(p => [p.lat, p.lon]);
   if(pts.length > 1) m.fitBounds(pts, { padding:[34, 34], maxZoom:15 }); else m.setView(pts[0] || [x.lat, x.lon], pts.length ? 14 : (x.zoom || 12));
   box.classList.add('vera'); CARTA_C = m;
+  if(S.quartiere != null && CARTA_Q[S.quartiere]) illumina(S.quartiere, false);
+}
+let CARTA_Q = [];
+// toccando un quartiere nell'elenco si illumina sulla cartina (richiesta dell'utente)
+function illumina(n, vola = true){
+  CARTA_Q.forEach((c, i) => c.setStyle(i === n ? { weight:3.5, opacity:1, fillOpacity:.45 } : { weight:1.5, opacity:.6, fillOpacity:.16 }));
+  const c = CARTA_Q[n]; if(!c || !CARTA_C) return;
+  c.bringToFront(); if(vola) CARTA_C.flyTo(c.getLatLng(), Math.min(Math.max(CARTA_C.getZoom(), 13), 14), { duration:.6 });
 }
 function foglioCitta(id){
   const x = trova('tappe', id); if(!x) return testaFoglio('Città');
@@ -2323,10 +2336,10 @@ function foglioCitta(id){
   return `${testaFoglio(x.citta)}
     <div class="cg" style="--c:${esc(x.colore || 'var(--teal)')}">
       <p class="cg-date">${esc(datePeriodo(x))}${h ? ` · <span class="cg-hotel">${esc(h.nome)}</span>` : ''}</p>
-      <button class="cg-carta" id="cg-carta" data-a="cittaMappa" data-id="${x.id}" aria-label="Apri ${esc(x.citta)} sulla mappa">${miniCitta(x)}<span class="cg-apri">${ic('mappa')}Apri sulla mappa</span></button>
+      <div class="cg-carta" id="cg-carta">${miniCitta(x)}<button class="cg-apri" data-a="cittaMappa" data-id="${x.id}">${ic('mappa')}Apri sulla mappa</button></div>
       ${Q.length ? `<p class="cg-leg">${h ? '<i class="cg-pall"></i>il vostro hotel · ' : ''}i quartieri principali</p>` : ''}
       ${G.intro ? `<div class="cg-intro">${G.intro.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : `<p class="cg-vuoto">L'agenzia non ha ancora scritto la guida di ${esc(x.citta)}.</p>`}
-      ${Q.length ? `<details class="cg-sez" open><summary>Quartieri</summary><ul class="cg-q">${Q.map(q => `<li><b>${esc(q.nome)}</b>${q.d ? `<span>${esc(q.d)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${Q.length ? `<details class="cg-sez" open><summary>Quartieri</summary><ul class="cg-q">${Q.map((q, n) => `<li><button class="${S.quartiere === n ? 'on' : ''}" data-a="quartiere" data-n="${n}"><b>${esc(q.nome)}</b>${q.d ? `<span>${esc(q.d)}</span>` : ''}</button></li>`).join('')}</ul></details>` : ''}
       ${G.sezioni.map(s => `<details class="cg-sez"><summary>${esc(s.t)}</summary>${s.testo.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</details>`).join('')}
       <button class="btn full" data-a="cittaMappa" data-id="${x.id}" style="margin-top:14px">${ic('mappa')}Apri ${esc(x.citta)} sulla mappa</button>
     </div>`;
@@ -3053,7 +3066,11 @@ const A = {
   },
   ritaglioUsa(){ ritaglioUsa(); },
   ritaglioAnnulla(){ ritaglioChiudi(); S.sheet = { tipo:'impostazioni' }; render(); },
-  citta(d){ S.sheet = { tipo:'citta', id:d.id }; render(); },
+  citta(d){ S.quartiere = null; S.sheet = { tipo:'citta', id:d.id }; render(); },
+  quartiere(d){ const n = +d.n; S.quartiere = S.quartiere === n ? null : n;
+    document.querySelectorAll('.cg-q button').forEach((b, i) => b.classList.toggle('on', i === S.quartiere));
+    if(S.quartiere == null){ CARTA_Q.forEach(c => c.setStyle({ weight:1.5, opacity:.6, fillOpacity:.16 })); return; }
+    illumina(n); },
   cittaMappa(d){ const x = trova('tappe', d.id); S.sheet = null; S.tab = 'luoghi'; S.filtro = 'tutti'; S.giornoMappa = null; render(); if(x && x.lat) setTimeout(() => MOT.vola && MOT.vola(x.lat, x.lon, x.zoom || 13), 300); },
   togliFoto(){ const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); delete r.foto; salva('viaggiatori', r); ridisegnaAvatarMappa(); render(); },
   dettaCerca(){
