@@ -1036,7 +1036,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"pKlGpp1Y2LEsqcm2mgoYdw==","iv":"1AwrU23KX/amaBFn","ct":"CC0cbQYSSaIg67yTuubAokTUDdN+xAyPZOD+P8ZzeuEduDwyhun/mH8yvDFT+hlVYpKaWLT5RZlihuRm6Mt4ZMk3k2HKeFsZtEOcJavLaiIP3iqMUjrmU/yJsGAVXBkkoEMaGxpOuAwQXA+/f6+GYU7fry2/XuB8fCa+mQVIp94UT6haEPaOke9GLgNQz+NlXz43buLo8JysvPFw6UcKQhg2PV/Db3cgaiL5nossKBziUrOSY/EPQZYwZwvcXhpJTdAViItfyVGaX5jW0s0HY02Zf2CxDxcPGub4K0hT1r0XLIyTjvKX+Kd3DfwJnp1HqcscWnL96ZMqlrrNmQzJlWxeyh4dytBmYapvM7DBZ+Mdp3Zc7cskRQuldb95H4oULdM/pKvZsyfFKc0m2l5LtRoHxOQjA5bbXnBzKlsfc2FqkAR0WnfEIyvV2jbOpv+y/FT4AUk4vNiXljMYMMTHcwIQkUlHnm9Vk+6d/Jsb7+oLljA4h3lQmUouL/RXBZN/S2s="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"YaJAXbsMPVTJH7WT+iZi2w==","iv":"SRaIWpcmmyyYf/Au","ct":"exNzNm4VDSvQYCCGbXJge4yDa83ljRe4z0QD+3VE18Lw3VwtjrMWEnjFSlOgKfBB23ydNH2Iq/8JGXchsMExHecn5ZSuj2dSsmO8tfFefM4WfJ58VUqSAr6HPWZz+jj3cocUgCMtsEPmcZySbwNXL4IbkLQqfmk1pkLEtxfco8B+xrDQ3tggM9zsNKOyfI2LBe+ovhz2NLSBHZVuCxjdk29D8OykHB8NqTQNMCTVbWBBFLCtiZVP/9Db/IXzusCgsfoLc8TOWsUNPjT1jUvePgKeDUjbnpYDdeT7cnhey6IwW38fev35oqHbbmMgFAwt4qddeP8pMc1PmkgeowaPHvLPJ5GlUmBlQrFZKJLpxsydTEj3jJziBeXdMHsTQ0oxOaLc8zguOiOr0L/bYw4OD485ePBXaGFaHCeWjl8ZgAfgG8J3Betr1UxnsyemvtbB9VjjOXYiRPhK8ra2DuYp2XWNvjB99YfCfT48J2R/9XtP3vx1Dvjq2HqPnpeFc672NRo="}</script>
 
 <script>
 'use strict';
@@ -1047,7 +1047,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.37.202701021501';
+const VERSIONE = '4.38.202701021502';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2341,7 +2341,6 @@ function foglioCitta(id){
       ${G.intro ? `<div class="cg-intro">${G.intro.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : `<p class="cg-vuoto">L'agenzia non ha ancora scritto la guida di ${esc(x.citta)}.</p>`}
       ${Q.length ? `<details class="cg-sez" open><summary>Quartieri</summary><ul class="cg-q">${Q.map((q, n) => `<li><button class="${S.quartiere === n ? 'on' : ''}" data-a="quartiere" data-n="${n}"><b>${esc(q.nome)}</b>${q.d ? `<span>${esc(q.d)}</span>` : ''}</button></li>`).join('')}</ul></details>` : ''}
       ${G.sezioni.map(s => `<details class="cg-sez"><summary>${esc(s.t)}</summary>${s.testo.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</details>`).join('')}
-      <button class="btn full" data-a="cittaMappa" data-id="${x.id}" style="margin-top:14px">${ic('mappa')}Apri ${esc(x.citta)} sulla mappa</button>
     </div>`;
 }
 function vistaViaggio(){
