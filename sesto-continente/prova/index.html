@@ -627,6 +627,13 @@
   .copertina{margin-top:10px;border-radius:24px;padding:16px 18px;background:var(--teal);color:#fff;display:flex;flex-direction:column;line-height:1.15}
   .copertina small{font-size:.85rem;opacity:.85}
   /* la Home occupa tutta la schermata: la copertina si allarga nello spazio libero (richiesta dell'utente) */
+  /* le città della copertina si vedono toccabili: pillola chiara, nome sottolineato e una riga d'invito */
+  .copertina .cop-tappe{flex:0 0 auto;margin:8px 0 auto!important}
+  .cop-hint{display:flex;align-items:center;gap:5px;margin:auto 0 0;padding-top:14px;font-size:.76rem;opacity:.85} .cop-hint svg{font-size:.9rem}
+  .cop-tappe button{background:rgba(255,255,255,.14)!important;border-radius:14px!important;padding:8px 2px 7px!important}
+  .cop-tappe button:active{background:rgba(255,255,255,.3)!important}
+  .cop-tappe button b{text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px}
+  .cop-tappe i{margin-top:0!important;flex-basis:8px!important}
   .home{display:flex;flex-direction:column;min-height:calc(100dvh - 196px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
   .home .copertina{flex:1 1 auto;min-height:210px;max-height:330px}
   .home{justify-content:space-between}
@@ -1014,7 +1021,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"adoWRiiKp4Hoey/l9uqA1g==","iv":"SuN62oszEepM3vln","ct":"Nl/pJqCuw6WtH0MVaUD4o3q4MxqTeHz7Zn1wM/n75FMnfwCHVYTIHdf8nnK7y3/XBtjCakpr6m3YOvEEU25RXoC5KG9YEU/O24+kAhVbPfPaLun4ivXI/JIHbmtFgCohPrxeb/i0PdUVUtfVtEULKbEt5K+RQB83t+39gTVyV7PcEqNZuHHM0Pkvr8414PASkS0rFP+I4ep3tubS9wq0J0kahJTxUZfSBZ8vWgg5rtPGPvN0e/oQuiKVHm5Lt1dLnN3B7sh1dljsY/ObMjtCfquX+iCgjhlrhBI+0kfnEzrHHFSA9nUL10k/XYDTMPZp/fAXFcvWHwQAnTHExR+gvIyDIIndxCAfdajWq2WZ8TRxcTtTtNfEq4p4cNDYn7Kj5vj3J1EBWIGs1R71ozWhr9SVgq9Cs+Qn/0T7+3pfcggjFcj6gIZuJEQCSu8P0IVqVl/eUH9qQbNe1oaVSj8ITGqkEsDPjlRgO4URwwsIZbtQVSk8GilbxerClaDhAGFaQZY="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"KzZFZO+7ailZHdv779+j1A==","iv":"LRf7DG0kNsQM+fCD","ct":"8yTuboIueubisCHGG7VzKKHACyyuUqy4FNZ6y3ztKT/PEmV2szjiLNP3VfLMp8BUAoNMsDPnXD5Q3VJcGgRl+XOxl8+LQSauzZ713peZOGgfhSJrZN90OEOgOYSZ3QugkUgFsbiAhZWp+dxBPVbdNgfsylPPalbKS6mJ2l+Vo2k8SBLdlUCkU8eskzGpNWSDdOatJMzOTmQFA2p19Q9a6vuw0L24ltImnlEDW2KksYTgRZr29xP1rf4+57/fgBhyD7SpOrRToduP2RspQ+RO+7fGpSBI5U5iAIvOFewvWvqK9RpIl+mbamEC4i7vlY48at+OK3sXp53D74ZmOh8Bncy0aWc404vEI/GxQslZFGMp97bEjKx1A5jq4oAvNXOQsVxh/kyDQLnbE0yo4YBS52OW8jq94Az6+bRXzN1FdDrhemf47bBsZ+7RirRUB1AqneA5oGeSOaHe72UC1yJP8sT1+/c9E01W7WENzUKwUXQ77O7SZzyg3cG8fiQ2PJ3z4eA="}</script>
 
 <script>
 'use strict';
@@ -1025,7 +1032,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.30.202701020704';
+const VERSIONE = '4.31.202701020752';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1789,6 +1796,7 @@ function vistaOggi(){
       <small>${esc(MARCHIO.app.nome || v.titolo || '')}</small>
       ${prima ? `<b>${nGiorni === 0 ? 'Si parte!' : nGiorni === 1 ? 'Domani' : nGiorni + ' giorni'}</b><span>${nGiorni > 1 ? 'alla partenza · ' : ''}${fmtD(v.partenza, { day:'numeric', month:'long' })}</span>`
         : `<b>Giorno ${giorniTra(v.partenza, oggi) + 1}</b><span>di ${totale}${notte ? ' · ' + esc(notte.citta) : ''} · ${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</span>`}
+      <p class="cop-hint">${ic('pin')}Tocca una città per la sua guida</p>
       <div class="cop-tappe">${tappeNotte().map(x => `<button class="${notte && notte.id === x.id ? 'ora' : ''}" data-a="citta" data-id="${x.id}" aria-label="Guida di ${esc(x.citta)}"><b>${esc(x.citta)}</b><small>${fmtD(x.dal, { day:'numeric', month:'short' })}</small></button>`).join('<i></i>')}</div>
       ${prima && andata ? `<button class="cop-volo" data-a="dett" data-k="voli" data-id="${andata.id}"><span>${bandiera('it')}<b>${esc(iata(andata.origine))}</b>${esc(ora(andata.partenza))}</span>${ic('aereo')}<span>${bandiera(v.bandiera)}<b>${esc(iata((arr || andata).destinazione))}</b>${esc(ora((arr || andata).arrivo))}</span></button>` : ''}
     </div>`;
