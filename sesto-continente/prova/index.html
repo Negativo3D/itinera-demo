@@ -592,7 +592,8 @@
   .t-testo{display:flex;flex-direction:column;align-items:center;line-height:1.05;text-align:center;font-family:var(--sans)}
   .t-num{font-size:2rem;font-weight:600;color:var(--teal);letter-spacing:-.02em}
   .t-testo small{font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap}
-  .t-pagina{font-size:1.2rem;font-weight:500;color:var(--ink);white-space:nowrap} .t-pagina b{color:var(--teal);font-weight:600}
+  .t-pagina{font-size:1.2rem;font-weight:500;color:var(--ink);white-space:nowrap;line-height:1.35;padding-bottom:2px;overflow:visible}
+  .topbar .t-centro,.t-testo{overflow:visible} .t-pagina b{color:var(--teal);font-weight:600}
   .topbar .t-centro{flex:1 1 auto;max-width:none}
   .t-io{flex:none;width:46px;height:46px;min-height:0;margin:0 4px 0 auto;display:grid;place-items:center;background:none;border:0;padding:0;line-height:1}
   .t-io .av{width:42px;height:42px;font-size:1.1rem;box-shadow:0 0 0 2px #fff,0 0 0 4px color-mix(in srgb,var(--teal) 55%,transparent)}
@@ -987,7 +988,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"TpE02ViHPD+OMPW/sMgn9Q==","iv":"ToM2Sfc+2dHt034/","ct":"h4Sp8oPD8+zoFNl2BOWY/uKc8MC4W2wiSmeiiY/TyJdC9s3vaJX36vOLmy9cmiLa+aTguaa1lQNS6H1FvmUMdq7Ot7aw0OGzvw6w7x45Mcv6zMvS4lFOBdpCGeKzpyp0cDv1q/FSZLW2WJVlMjmXvY4QiyRQMkysL0QgSs5KD0IZTrwTJn9uGJbANvq/Cn4TKWQ5x11QnAIcpU+vXt3KsOJ8p4b2QuK9YUD4ppLMQ81Xu+KOqSgthKIMRL2gNOMh65CshVIsuCSDHuBVDScXDURk/F0NlXoNCW755NHnw2xD09DzPomlPdDU5WV1pIfNlWT8m1Op26TiUrWejDO5s4RnMDM9TJ0UlMrssP9VziBPmv/shcIDdb1Bb76rugCbFHcfubiW6J1hB+DCWPMXFuGY7hKcduWsxXRH/+f+b/fNm9Y/QgUeLxNJVTZjHbayd1tOUkI3KPmJzQ67/tC0aEWwaeB2/ZnG8QZTmb1eshc0C8AFuUZqKky5+KhhPIHucpA="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"4ObZI6LzlyMOrgR6BejiZQ==","iv":"JM/LIQ+Zei5VUyBu","ct":"ZkA1ITJaXvqLxYIJnHdrM9lxZCOUPKtr6XbyLFfnrOpcnQOMdfI7koiWVGsFcNTqUgeA377tzDOYi2MaGBpqEukvhdDtesx1shYzYEEpemhB0/Mz+YxwUvTFUpAYkmx3hJzSi09Be8uT0iex1fvfmRyG5a2a+tE8zVUam/Jpdh02/iB/UjVYU8lDjB2aIX+8lRmOgUV7VH5i/lQUJc/RYieDrUXqZyJ5xpaWpgr4n8fzvR3k5WUv8STqmnPOfRdavvmgHuiMliz2aLAXEPohFyg8vaf8Pj67HFa3cxcUkFP3rZ7RG/Rv9PkolSMbiq1EfJN9gSLvrCRP3hPjYm1p/WiXT2GL84HqTWvaTriUhDuxc0d0IoEHGKjQjzrDRnkVPVwY+4pYI3p27XdIjE0ByfRlDp3Vg1iJ6HK23QNbF0cr+n0AKB5XebRPdwiN7oBFw9vVUyRq8lxxjE2YoDwJiHzLHbD7J6gVE1qWgHFK/MfIYZu8O1mTAUdu1Jyqs/oPCXE="}</script>
 
 <script>
 'use strict';
@@ -998,7 +999,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.26.202701011937';
+const VERSIONE = '4.27.202701020657';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
