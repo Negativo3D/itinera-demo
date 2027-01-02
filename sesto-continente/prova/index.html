@@ -936,7 +936,7 @@
     .dc-logo{position:relative;width:min(78vw,420px);aspect-ratio:900/531;opacity:0;transform:scale(.92);animation:dc-logo .55s cubic-bezier(.2,.8,.2,1) .05s forwards}
     .dc-logo>img{position:absolute;inset:0;width:100%;height:100%}
     .dc-spazio{position:absolute;left:0;top:0;width:900px;height:531px;transform-origin:0 0;transform:scale(var(--k,.43));pointer-events:none}
-    .dc-fetta{position:absolute;left:195px;top:-458px;width:780px;height:1560px;overflow:hidden;transform-origin:0 50%}
+    .dc-fetta{position:absolute;left:195px;top:-458px;width:780px;height:1560px;overflow:hidden;transform-origin:0 50%;visibility:hidden}
     #dc-f1{transform:rotate(119deg)} #dc-f2{transform:rotate(298.7deg)}
     .dc-fm{position:absolute;inset:0;overflow:hidden;transform-origin:0 50%;transform:rotate(-180deg)}
     .dc-fi{position:absolute;left:0;top:780px;width:0;height:0;transform-origin:0 0}
@@ -992,7 +992,7 @@
     const A0 = C[0].g - 2, PRE = Math.max(0, Math.min(170, A0 - DA));
     const fette = [...logo.querySelectorAll('.dc-fetta')];
     fette[0].style.transform = 'rotate(' + A0.toFixed(3) + 'deg)'; fette[1].style.transform = 'rotate(' + (A0 + 179.7).toFixed(3) + 'deg)';
-    fette[2].style.transform = 'rotate(' + (A0 - 180).toFixed(3) + 'deg)';
+    fette[2].style.transform = 'rotate(' + (A0 - 180).toFixed(3) + 'deg)'; fm[2].style.transform = 'rotate(180deg)';   // il ventaglio all'indietro parte vuoto
     const indietro = (fi0, off) => { const m = 180 - fi0; km[2].push({ offset:off, transform:'rotate(' + m.toFixed(3) + 'deg)' }); ki[2].push({ offset:off, transform:'rotate(' + (fi0 - A0).toFixed(3) + 'deg)' }); };   // TC: dopo l'arrivo la scia finisce di chiudersi (il tratto oltre l'aereo) invece di comparire di colpo
     const ventagli = (th, off) => [Math.min(180, th), Math.min(180, Math.max(0, th - 179.7))].forEach((v, n) => {
       km[n].push({ offset:off, transform:'rotate(' + (v - 180).toFixed(3) + 'deg)' });
@@ -1023,6 +1023,9 @@
       logo.querySelectorAll('.dc-fetta').forEach(f => anim.push(f.animate([{ opacity:1 }, { opacity:0 }], { duration:1, delay:T0 + T + TC, fill:'forwards' })));
       const t = document.timeline ? document.timeline.currentTime : null;
       if(t != null) anim.forEach(a => { a.startTime = t; });   // tutte partono nello stesso istante, sincronizzate
+      // i ventagli restano nascosti finché le animazioni non sono al loro posto: dopo "Aggiorna", con le immagini già in memoria,
+      // il terzo ventaglio mostrava un pezzo di scia prima della partenza, che poi spariva (segnalato dall'utente)
+      fette.forEach(f => { f.style.visibility = 'visible'; });
     };
     Promise.race([pronte, new Promise(r => setTimeout(r, 4000))]).then(() => requestAnimationFrame(parti));
   })();</script>
@@ -1039,7 +1042,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"fFpH4WRUKOL2eXeKJmuEdA==","iv":"afiJ85kfXBxX7Ygt","ct":"x7JW7dL86sBJIzbUIBlOZoalOwsBUnkPwxZHpn0x5fPXj5gJS1O89lAvLVPk0DcvEbz/OCAflvp5H39m6XraysrTldkUFXsj38EYdkpt21i83MzwFl9/jFJUTlmF7FTRLR0QUl6OaQlrhKw6tNZ1Pj2kE/1+BZ2x33w5vWYnUE+7cyGfajjDkVedoN7sFmLeUl13cAddu30XYyUXSaVi8j4Vjwb0KwxqlSAHbuxltLdUG7XGTGAu+zDe/X80GsesAydwpARbRmu+9wkyWHcgo00a+ynjyd/isSLxrwHPAB2/E8zTuw7pxZ5nukm/CjSni2Ha5goQOwzDnU93kuSfwwYkuwBlhIUh7y3TuCTXstzvReV+N9pynDc0unBOYWGZMq4Jb5wMbC8N1KkgG9E3OnZI65LS9duKC9VTnXvoOfHQyazw7MYZKaAcQng4XSlMEb+q7t8nyWdoQjCuixyPu+YjhKMjheW8rfKdmGyPh8KzLkPm66Em48GDXjUHc+3DG6s="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"mASwzLDnXhtTvgB7NAOHEw==","iv":"tnUp2kleFQ5b0whU","ct":"Ix+0cZPjeQ2+VoXDOocvI6Ymdph+hFVI4RnaTkuE4Kg/MSCAbJU2FoNDUcjKZlCpFR9Itwg184mS5btfvRqXKo+NxlPc/AnkAZlPT6bVFwE3ij4K/zez+FfdcDkzEQxYBBZoKxQEdBOgs+HiCs4Zr5PT3rSeTroJLWeL36UxZNvpvzlrTS54kDddiQtEEKE7E8L8jLHkE+VbIu5kWKAi04LPQyYlkwe44j+iwx34By+nXIQ0xYRshXQ6s8KKStNv4qcAohmbifaHR5e4f5Tb91MG8bW2t2718jzU++Yc6GZfTU4bR468cmuT7NMPZF1yRSowgMwN5pSFTXB7z7g5YK9Ok0HAqcBvXy069zx/bOrILz/ovVbBGgNAylt5DDEyKwYO6uAtSWYMXhGJAJ5gCdSjZ7iAXWpNlMnwNICJwU/tlWYwYOlgKXgQWIjUsBOTAcKXZP99UZ6SPMO00TZHGfwkR8+Cb0wGW7KFNq7Kp8KwEgqLveL8iAKCB5Jt1QEJmTI="}</script>
 
 <script>
 'use strict';
@@ -1050,7 +1053,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.42.202701021512';
+const VERSIONE = '4.43.202701021516';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
