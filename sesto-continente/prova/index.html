@@ -470,6 +470,7 @@
   .cg-mappa{display:block;width:100%;height:auto}
   .cg-carta{position:sticky;top:-2px;z-index:6;display:block;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 6px 14px -10px rgba(0,0,0,.35);background:#e8e6e1}
   .cg-leaf{position:absolute;inset:0;z-index:0;background:#e8e6e1} .cg-carta.vera .cg-mappa{visibility:hidden}
+  .cg-leaf .leaflet-tile-pane{filter:contrast(1.35) brightness(.97)}
   .cg-leaf .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.7)}
   .cg-apri{position:absolute;right:10px;bottom:22px;z-index:500;border:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   .cg-q-seg i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
@@ -1036,7 +1037,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"waQ3xi742VGQMYNxMQjQkg==","iv":"i+T60gH0nPoefQlp","ct":"FSV2upkpT7UhAayIUzqRsAOG7vBJpKeSYhraz9h9wHkQ2+7GuxAcmjyfwBlMEKxFfH47pew8VBWQFT+FO42P1XL24dybFGvkKNQpCHOose/dl8NTd0/Pc5nNqMQBUDyUwi7Mu7oxRPlK+OPB10lWE5MxRXDG69Evz4GI9usqz2Ww4A2kBF0IRF5j2FgXmy83SQehZmVIK667rqdSHqNA/IujXbjocnAAIVTaU0R1Mu2K3N9jyFD/95VigcW2LX3RBRugYS+JnYatUjn2pHvQF1S2EV0++bipmyXK6JiDhzgZ0P4QLLd06dEL1gnwH1GoRXkLlRbrq6jo1cE7VLzZ8agMPjBi99IThqqbI1qMMGBTIeY2utvKRQE4w7BWv6bZVa8B2a8t7DEl19iBpLT01SNiPfFCHmqQGMPa9Z997qyTi6lzJW5RIlAWk79WG7CeSvt8OGy2wVdqfMxLBmY/HDysVg2oUg1TZOvf6uScvJAfjrDif3Op3aeKgJ8GDIpsxGE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"MnC+Pnq3/fSSW4NdZDyksw==","iv":"lWNEPB00agN6Z4kD","ct":"6s4jkPe3ssWLVL3OalLss+X0TjaeDmxS9IQGq+sUop8AOZsNU7E5cx11+VCwv1xGF4UX1i6UyUDhirhim6qI+JJIELLUIVRpCZYiYvlspnWiXLYT2oUJ0Zh+gBHWm5VluR2T57kcVrQDBAsfI1lFkWXzlXU5O/7kEm1NfBGMYUcKxjQl6QkovujeGG5b/eQG1Kt4zkSWijfUJP2lV4LOTovGXz+psUAB9s7E9MsXfzv83k/NldrzYC0dqMFHnNB1xUJf6oi8PQfngO9fhpEtKeCOR1CYMIaHD8qICG1V5gXQgPOTIBLAK+BvwIagqxaHv2s4p+82rfqjSR2ExBRXrUC2AXk2XnJUTD9AP4yGR3YwllQ7ONUidVFQiAbYN2x9C9VpIu2ESPK5XmmyAY6g6Ev1dZaMEKXSF90f+zXGoE/XiaKaodesd0tF5n80BNGcgngvB0BjI+SbisgQw6/iLH7fja0gKA1ciCUs48dN60kWPVr15hRgnP0FKnJs6QQ6QcI="}</script>
 
 <script>
 'use strict';
@@ -1047,7 +1048,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.39.202701021506';
+const VERSIONE = '4.40.202701021508';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2314,12 +2315,15 @@ function cartaCitta(id){
   // i quartieri come macchie colorate con il nome; per navigare nel dettaglio c'è "Apri sulla mappa"
   const m = L.map(div, { zoomControl:false, attributionControl:true, minZoom:10, maxZoom:16, tap:false, scrollWheelZoom:false });
   L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom:16, attribution:'&copy; Esri' }).addTo(m);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom:16, opacity:.8 }).addTo(m);
   const col = x.colore || getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#555';
   CARTA_Q = P.map((p, n) => L.circle([p.lat, p.lon], { radius:650, color:col, weight:1.5, opacity:.6, fillColor:col, fillOpacity:.16, interactive:false }).addTo(m));
   P.forEach(p => L.marker([p.lat, p.lon], { interactive:false, icon:L.divIcon({ className:'cg-q-seg', html:`<i style="background:${esc(col)}"></i><span>${esc(p.nome)}</span>`, iconSize:[0, 0] }) }).addTo(m));
   H.forEach(h => L.marker([h.lat, h.lon], { interactive:false, icon:L.divIcon({ className:'cg-h-seg', html:'<i></i>', iconSize:[0, 0] }) }).addTo(m));
   const pts = [...P, ...H].map(p => [p.lat, p.lon]);
-  if(pts.length > 1) m.fitBounds(pts, { padding:[34, 34], maxZoom:15 }); else m.setView(pts[0] || [x.lat, x.lon], pts.length ? 14 : (x.zoom || 12));
+  // la cartina nasce mentre il foglio sta comparendo: si inquadra di nuovo quando ha la sua misura, altrimenti partiva lontanissima e tutta grigia
+  const inquadra = () => { m.invalidateSize(); if(pts.length > 1) m.fitBounds(pts, { padding:[30, 30], maxZoom:15 }); else m.setView(pts[0] || [x.lat, x.lon], pts.length ? 14 : (x.zoom || 12)); };
+  m.setView([x.lat || pts[0][0], x.lon || pts[0][1]], 13); inquadra(); setTimeout(inquadra, 120); setTimeout(inquadra, 450);
   box.classList.add('vera'); CARTA_C = m;
   if(S.quartiere != null && CARTA_Q[S.quartiere]) illumina(S.quartiere, false);
 }
