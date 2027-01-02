@@ -657,10 +657,16 @@
   .home-ore .quadrante{background:transparent!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 6px!important}
   .home-ore .q-nome{margin:0!important} .home-ore .q-schermo{padding:0!important}
   .home-ore .q-ora{font-size:clamp(1.05rem,5.2vw,1.45rem)!important;white-space:nowrap}
-  .home-ore .orologi{display:grid!important;grid-template-columns:1fr 1fr}
+  .home-ore .orologi{display:flex!important;justify-content:space-evenly;align-items:center}
   .home-ore .quadrante{min-width:0;gap:6px!important;padding:8px 4px!important;overflow:hidden}
   .home-ore .q-nome{font-size:.82rem!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .home-ore .q-band{width:20px;height:20px}
+  /* orologi centrati nella carta (richiesta dell'utente): nome e ora sulla stessa linea, ogni metà centrata */
+  .home-ore .quadrante{flex-direction:row!important;align-items:center!important;justify-content:center!important;text-align:left}
+  .home-ore .q-nome{display:flex!important;align-items:center;gap:6px;line-height:1!important;height:auto;padding-top:2px}
+  .home-ore .q-schermo{display:flex!important;align-items:center;line-height:1!important;height:auto;margin:0!important}
+  .home-ore .q-ora{line-height:1!important;display:flex;align-items:center}
+  .home-ore .q-analogico,.home-ore .q-giorno{display:none!important}
   .pg-citta{padding:0;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--teal) 50%,transparent);text-underline-offset:4px;text-decoration-thickness:2px}
   .home .orologi{margin-top:10px;gap:8px}
   .home .quadrante{padding:8px 8px 8px;border-radius:18px}
@@ -1021,7 +1027,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"KzZFZO+7ailZHdv779+j1A==","iv":"LRf7DG0kNsQM+fCD","ct":"8yTuboIueubisCHGG7VzKKHACyyuUqy4FNZ6y3ztKT/PEmV2szjiLNP3VfLMp8BUAoNMsDPnXD5Q3VJcGgRl+XOxl8+LQSauzZ713peZOGgfhSJrZN90OEOgOYSZ3QugkUgFsbiAhZWp+dxBPVbdNgfsylPPalbKS6mJ2l+Vo2k8SBLdlUCkU8eskzGpNWSDdOatJMzOTmQFA2p19Q9a6vuw0L24ltImnlEDW2KksYTgRZr29xP1rf4+57/fgBhyD7SpOrRToduP2RspQ+RO+7fGpSBI5U5iAIvOFewvWvqK9RpIl+mbamEC4i7vlY48at+OK3sXp53D74ZmOh8Bncy0aWc404vEI/GxQslZFGMp97bEjKx1A5jq4oAvNXOQsVxh/kyDQLnbE0yo4YBS52OW8jq94Az6+bRXzN1FdDrhemf47bBsZ+7RirRUB1AqneA5oGeSOaHe72UC1yJP8sT1+/c9E01W7WENzUKwUXQ77O7SZzyg3cG8fiQ2PJ3z4eA="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"QTtKHpNx/n5C+Z34NwEXSA==","iv":"xriRx/Grmo0XpRaz","ct":"z5oE6oNLEtLzSKb3vDhW5mHVL97JKa+h+sZajuKBt+/UCbblHW7g0Fs9ll6Y8BpjXtSKEf2HxRzlsHJyCIQeGNfTMnL6ApPDOa84V/cK7X0yWzSZ3QzHetoE1zIGLQF3WQelPKnUlc89skte9Nrq8dMdROHOvfWmd0iRqS2c3MY9gDIHg0T7tSXHIJzapHKjutFSRbTbdht4fOs41vfXhEQV7pJSUf+SjVcuLXeKFyru16k9Sg3L/9Fs3c82SN2eDw2VfODvO0NOWJbfe34A9JQjBbu5OVo0OU732tiT/h4utgfr+qG0U+LJ/jUBOSNw61XK4HWKjVA1Wkf68oUiCu8ZZcZl9Dk+cFfVN3LQLX5Gj0wBPGX/tn/jF6vRiXIYTYxMAD59Zj7QVMv2kOEqGJ5jy8Xpv8xlm2RDXuVJSnZHfXlFMJyDFCekoFmmlduS1RBCIkR0oYAPB314EeRz/KNPCOHFQh0wBl419Yr4mPjaiyOJySEzoRE5llnb/wLEr/E="}</script>
 
 <script>
 'use strict';
@@ -1032,7 +1038,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.31.202701020752';
+const VERSIONE = '4.32.202701020754';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();

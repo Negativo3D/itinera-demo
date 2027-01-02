@@ -2,7 +2,7 @@
    anche senza rete. Prima prova la rete, se non c'è usa la copia salvata.
    Più app possono stare sullo stesso dominio: ognuna tocca solo le sue cache (prefisso APP_ID). */
 const APP_ID = 'sesto-continente--prova';
-const CACHE = APP_ID + '-4.31.202701020752';
+const CACHE = APP_ID + '-4.32.202701020754';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icona-180.png', './icona-192.png', './icona-512.png', './vendor/leaflet/leaflet.js', './vendor/leaflet/leaflet.css'];
 // immagini dell'apertura col logo dell'agenzia, se ci sono: in memoria subito, così l'animazione non aspetta la rete
 const FACOLTATIVI = ['./decollo-logo.png', './decollo-aereo.png', './decollo-scia.png'];
