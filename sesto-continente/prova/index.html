@@ -475,7 +475,8 @@
   .cg-apri{position:absolute;right:10px;bottom:22px;z-index:500;border:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--ink);font-size:.85rem;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.2)}
   .cg-q-seg i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
   .cg-q-seg span{position:absolute;left:0;top:8px;transform:translateX(-50%);white-space:nowrap;font:700 12.5px var(--sans);color:#1f1f1f;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
-  .cg-h-seg i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#e0457b;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .cg-h-seg i{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#e0457b;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;color:#fff;font-size:15px}
+  .cg-h-seg span{position:absolute;left:18px;top:-8px;white-space:nowrap;font:600 11px var(--sans);color:#c2185b;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
   .cg-et{font:500 11px var(--sans);fill:#1f1f1f;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
   .cg-leg{display:flex;align-items:center;gap:6px;margin:6px 2px 0;font-size:.78rem;color:var(--muted)} .cg-pall{width:9px;height:9px;border-radius:50%;background:#e0457b;display:inline-block}
   .cg-intro{margin-top:14px;font-size:1rem;line-height:1.55} .cg-intro p{margin:0 0 10px} .cg-vuoto{color:var(--muted);margin-top:14px}
@@ -1037,7 +1038,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"MnC+Pnq3/fSSW4NdZDyksw==","iv":"lWNEPB00agN6Z4kD","ct":"6s4jkPe3ssWLVL3OalLss+X0TjaeDmxS9IQGq+sUop8AOZsNU7E5cx11+VCwv1xGF4UX1i6UyUDhirhim6qI+JJIELLUIVRpCZYiYvlspnWiXLYT2oUJ0Zh+gBHWm5VluR2T57kcVrQDBAsfI1lFkWXzlXU5O/7kEm1NfBGMYUcKxjQl6QkovujeGG5b/eQG1Kt4zkSWijfUJP2lV4LOTovGXz+psUAB9s7E9MsXfzv83k/NldrzYC0dqMFHnNB1xUJf6oi8PQfngO9fhpEtKeCOR1CYMIaHD8qICG1V5gXQgPOTIBLAK+BvwIagqxaHv2s4p+82rfqjSR2ExBRXrUC2AXk2XnJUTD9AP4yGR3YwllQ7ONUidVFQiAbYN2x9C9VpIu2ESPK5XmmyAY6g6Ev1dZaMEKXSF90f+zXGoE/XiaKaodesd0tF5n80BNGcgngvB0BjI+SbisgQw6/iLH7fja0gKA1ciCUs48dN60kWPVr15hRgnP0FKnJs6QQ6QcI="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"IkjiWMawBkWpecfJ7HGphg==","iv":"XzMv5rF3mOCItQTo","ct":"DI1JX4PI1WLEQ0PejqZEY37LdmC+OuOLQ6rFShzsXWyzK7aA9iaJB3yPDr6wkccmXCn2B5sEgsTqG1E4P+riiuAsVYqryQhN5W/VNxJNyh4IEs06CHBMjk9sMvx1k0gxBeYPARTZrghHucMQT1hrBnqbFhwZq+VzWUGz4M/PUbjoYZEprB1cReUWBeuha52OsE/vtnBoYFaBln1yVxG1V6TAm7eW2mHHM13ihTFIH1nihJ1qe7YENVvP25R1jgmeUDciQunQ5WEKPWizEbVcIIG5DA7TkU7JnIUb88NDok0AxA7uWbb87qMjM14UGawDp2iokUeNXXN8qVqI4O/H+iSz5pSS0/ve5MrTgODCdVcR2Q0+idKWVayU8ZviOfEarMaYyuXypYHpM0htpPVQhrMiheEoi9NhsSd2o8KJ42lpds3LGeZH5VHRJTNia7djFcjZU9o65AVzM8HO2FwN6P6FoiZIn9mLPugwVQpb86ZgOGmtQVjSaZhh3A8GU+PH0e0="}</script>
 
 <script>
 'use strict';
@@ -1048,7 +1049,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.40.202701021508';
+const VERSIONE = '4.41.202701021509';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2298,7 +2299,7 @@ function miniCitta(x, cls = ''){
     ${P.map(p => `<circle cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${cls ? 12 : 26}" fill="${col}" opacity=".16"/>`).join('')}
     ${P.map(p => `<circle cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${cls ? 3 : 4.5}" fill="${col}"/>`).join('')}
     ${cls ? '' : P.map(p => `<text x="${X(p.lon).toFixed(1)}" y="${(Y(p.lat) - 9).toFixed(1)}" text-anchor="middle" class="cg-et">${esc(p.nome)}</text>`).join('')}
-    ${H.map(h => `<g transform="translate(${X(h.lon).toFixed(1)},${Y(h.lat).toFixed(1)})"><circle r="${cls ? 5 : 8}" fill="#e0457b" stroke="#fff" stroke-width="2"/></g>`).join('')}
+    ${H.map(h => `<g transform="translate(${X(h.lon).toFixed(1)},${Y(h.lat).toFixed(1)})"><circle r="${cls ? 6 : 11}" fill="#e0457b" stroke="#fff" stroke-width="2"/>${cls ? '' : '<path d="M-6 3v-7M-6 0h12v3M-6-1h4v-3h8v4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}</g>`).join('')}
   </svg>`;
 }
 /* cartina vera della città nella guida: tessere Esri (le stesse della mappa di riserva) con i quartieri sopra, ferma (si tocca per aprire la Mappa);
@@ -2319,7 +2320,8 @@ function cartaCitta(id){
   const col = x.colore || getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#555';
   CARTA_Q = P.map((p, n) => L.circle([p.lat, p.lon], { radius:650, color:col, weight:1.5, opacity:.6, fillColor:col, fillOpacity:.16, interactive:false }).addTo(m));
   P.forEach(p => L.marker([p.lat, p.lon], { interactive:false, icon:L.divIcon({ className:'cg-q-seg', html:`<i style="background:${esc(col)}"></i><span>${esc(p.nome)}</span>`, iconSize:[0, 0] }) }).addTo(m));
-  H.forEach(h => L.marker([h.lat, h.lon], { interactive:false, icon:L.divIcon({ className:'cg-h-seg', html:'<i></i>', iconSize:[0, 0] }) }).addTo(m));
+  // l'hotel con la sua icona (letto), come sulla Mappa: niente legenda (richiesta dell'utente)
+  H.forEach(h => L.marker([h.lat, h.lon], { interactive:false, zIndexOffset:1000, icon:L.divIcon({ className:'cg-h-seg', html:`<i>${ic('letto')}</i>`, iconSize:[0, 0] }) }).addTo(m));
   const pts = [...P, ...H].map(p => [p.lat, p.lon]);
   // la cartina nasce mentre il foglio sta comparendo: si inquadra di nuovo quando ha la sua misura, altrimenti partiva lontanissima e tutta grigia
   const inquadra = () => { m.invalidateSize(); if(pts.length > 1) m.fitBounds(pts, { padding:[30, 30], maxZoom:15 }); else m.setView(pts[0] || [x.lat, x.lon], pts.length ? 14 : (x.zoom || 12)); };
@@ -2341,7 +2343,6 @@ function foglioCitta(id){
     <div class="cg" style="--c:${esc(x.colore || 'var(--teal)')}">
       <p class="cg-date">${esc(datePeriodo(x))}${h ? ` · <span class="cg-hotel">${esc(h.nome)}</span>` : ''}</p>
       <div class="cg-carta" id="cg-carta">${miniCitta(x)}<button class="cg-apri" data-a="cittaMappa" data-id="${x.id}">${ic('mappa')}Apri sulla mappa</button></div>
-      ${Q.length ? `<p class="cg-leg">${h ? '<i class="cg-pall"></i>il vostro hotel · ' : ''}i quartieri principali</p>` : ''}
       ${G.intro ? `<div class="cg-intro">${G.intro.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : `<p class="cg-vuoto">L'agenzia non ha ancora scritto la guida di ${esc(x.citta)}.</p>`}
       ${Q.length ? `<details class="cg-sez" open><summary>Quartieri</summary><ul class="cg-q">${Q.map((q, n) => `<li><button class="${S.quartiere === n ? 'on' : ''}" data-a="quartiere" data-n="${n}"><b>${esc(q.nome)}</b>${q.d ? `<span>${esc(q.d)}</span>` : ''}</button></li>`).join('')}</ul></details>` : ''}
       ${G.sezioni.map(s => `<details class="cg-sez"><summary>${esc(s.t)}</summary>${s.testo.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</details>`).join('')}
