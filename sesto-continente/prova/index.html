@@ -489,7 +489,8 @@
   .cg-q button.on{background:color-mix(in srgb,var(--c) 16%,transparent)} .cg-q button.on b{color:var(--c)}
   .cg-q b{font-weight:500} .cg-q span{font-size:.9rem;color:var(--muted)}
   .cg-riga{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:10px;margin-bottom:10px;color:var(--ink)}
-  .cg-riga .cg-mappa{width:84px;flex:none;border-radius:12px}
+  .cg-pin{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:1.3rem}
+  .cg-riga{padding:14px!important}
   .cg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .cg-t b{font-weight:500;font-size:1.05rem;color:var(--c)} .cg-t small{font-size:.8rem;color:var(--muted)}
   .cg-t span{font-size:.85rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .cg-riga>svg:last-child{flex:none;color:var(--muted)}
@@ -1038,7 +1039,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"IkjiWMawBkWpecfJ7HGphg==","iv":"XzMv5rF3mOCItQTo","ct":"DI1JX4PI1WLEQ0PejqZEY37LdmC+OuOLQ6rFShzsXWyzK7aA9iaJB3yPDr6wkccmXCn2B5sEgsTqG1E4P+riiuAsVYqryQhN5W/VNxJNyh4IEs06CHBMjk9sMvx1k0gxBeYPARTZrghHucMQT1hrBnqbFhwZq+VzWUGz4M/PUbjoYZEprB1cReUWBeuha52OsE/vtnBoYFaBln1yVxG1V6TAm7eW2mHHM13ihTFIH1nihJ1qe7YENVvP25R1jgmeUDciQunQ5WEKPWizEbVcIIG5DA7TkU7JnIUb88NDok0AxA7uWbb87qMjM14UGawDp2iokUeNXXN8qVqI4O/H+iSz5pSS0/ve5MrTgODCdVcR2Q0+idKWVayU8ZviOfEarMaYyuXypYHpM0htpPVQhrMiheEoi9NhsSd2o8KJ42lpds3LGeZH5VHRJTNia7djFcjZU9o65AVzM8HO2FwN6P6FoiZIn9mLPugwVQpb86ZgOGmtQVjSaZhh3A8GU+PH0e0="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"fFpH4WRUKOL2eXeKJmuEdA==","iv":"afiJ85kfXBxX7Ygt","ct":"x7JW7dL86sBJIzbUIBlOZoalOwsBUnkPwxZHpn0x5fPXj5gJS1O89lAvLVPk0DcvEbz/OCAflvp5H39m6XraysrTldkUFXsj38EYdkpt21i83MzwFl9/jFJUTlmF7FTRLR0QUl6OaQlrhKw6tNZ1Pj2kE/1+BZ2x33w5vWYnUE+7cyGfajjDkVedoN7sFmLeUl13cAddu30XYyUXSaVi8j4Vjwb0KwxqlSAHbuxltLdUG7XGTGAu+zDe/X80GsesAydwpARbRmu+9wkyWHcgo00a+ynjyd/isSLxrwHPAB2/E8zTuw7pxZ5nukm/CjSni2Ha5goQOwzDnU93kuSfwwYkuwBlhIUh7y3TuCTXstzvReV+N9pynDc0unBOYWGZMq4Jb5wMbC8N1KkgG9E3OnZI65LS9duKC9VTnXvoOfHQyazw7MYZKaAcQng4XSlMEb+q7t8nyWdoQjCuixyPu+YjhKMjheW8rfKdmGyPh8KzLkPm66Em48GDXjUHc+3DG6s="}</script>
 
 <script>
 'use strict';
@@ -1049,7 +1050,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.41.202701021509';
+const VERSIONE = '4.42.202701021512';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -2379,7 +2380,7 @@ function vistaViaggio(){
     }).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
   }else if(sez === 'citta'){
     corpo = vis('tappe').sort((a, b) => (a.dal || '').localeCompare(b.dal || '')).map(x => `<button class="cg-riga" style="--c:${esc(x.colore || 'var(--teal)')}" data-a="citta" data-id="${x.id}">
-      ${miniCitta(x, 'piccola')}<span class="cg-t"><b>${esc(x.citta)}</b><small>${esc(datePeriodo(x))}</small><span>${esc(primaFrase(x.guida) || 'Guida della città')}</span></span>${ic('chev-r')}</button>`).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
+      <span class="cg-pin" style="background:${esc(x.colore || 'var(--teal)')}">${ic('pin')}</span><span class="cg-t"><b>${esc(x.citta)}</b><small>${esc(datePeriodo(x))}</small><span>${esc(primaFrase(x.guida) || 'Guida della città')}</span></span>${ic('chev-r')}</button>`).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
   }else{
     corpo = vis('info').map(x => `<button class="riga" style="--c:var(--teal)" data-a="dett" data-k="info" data-id="${x.id}">
       <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('') || '<div class="vuoto">Nessuna informazione.</div>';
