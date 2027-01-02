@@ -466,6 +466,22 @@
   .wg-tric{position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,#009246 33.3%,#fff 33.3% 66.6%,#ce2b37 66.6%)}
   .wg-farn .farn-ic{width:56px;height:56px;border-radius:0;background:none;box-shadow:none}
   .wg-farn .wg-num b{font-size:1.15rem;color:#0b3d91} .wg-farn .wg-num small{color:var(--muted);opacity:1}
+  .cg-date{margin:-4px 0 12px;color:var(--muted);font-size:.92rem} .cg-hotel{color:#c2185b}
+  .cg-mappa{display:block;width:100%;height:auto}
+  .cg-et{font:500 11px var(--sans);fill:#1f1f1f;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .cg-leg{display:flex;align-items:center;gap:6px;margin:6px 2px 0;font-size:.78rem;color:var(--muted)} .cg-pall{width:9px;height:9px;border-radius:50%;background:#e0457b;display:inline-block}
+  .cg-intro{margin-top:14px;font-size:1rem;line-height:1.55} .cg-intro p{margin:0 0 10px} .cg-vuoto{color:var(--muted);margin-top:14px}
+  .cg-sez{margin-top:10px;background:var(--surface);border-radius:16px;padding:0 14px}
+  .cg-sez summary{list-style:none;padding:13px 0;font-weight:500;font-size:1.02rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+  .cg-sez summary::-webkit-details-marker{display:none} .cg-sez summary::after{content:"";width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+  .cg-sez[open] summary::after{transform:rotate(-135deg)} .cg-sez p{margin:0 0 12px;line-height:1.55;font-size:.95rem}
+  .cg-q{list-style:none;margin:0;padding:0 0 10px} .cg-q li{display:flex;flex-direction:column;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--c) 15%,transparent)} .cg-q li:first-child{border-top:0}
+  .cg-q b{font-weight:500} .cg-q span{font-size:.9rem;color:var(--muted)}
+  .cg-riga{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border-radius:18px;padding:10px;margin-bottom:10px;color:var(--ink)}
+  .cg-riga .cg-mappa{width:84px;flex:none;border-radius:12px}
+  .cg-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .cg-t b{font-weight:500;font-size:1.05rem;color:var(--c)} .cg-t small{font-size:.8rem;color:var(--muted)}
+  .cg-t span{font-size:.85rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .cg-riga>svg:last-child{flex:none;color:var(--muted)}
   .ip-griglia{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px;margin-top:16px;padding:0 6px}
   .ip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;background:none;border:0;text-decoration:none;color:var(--ink);min-width:0}
   .ip-ic{position:relative;width:min(100%,76px);aspect-ratio:1;border-radius:23%;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14);color:#fff;font-weight:700;font-size:1.3rem;margin:0;height:auto}
@@ -614,11 +630,11 @@
   .ts-giorni span{display:flex;flex-direction:column;align-items:center;gap:1px} .ts-giorni small{font-size:.7rem;color:var(--muted);text-transform:capitalize}
   .ts-giorni svg{font-size:1rem;color:var(--teal)} .ts-giorni b{font-size:.82rem;font-weight:500}
   .cop-tappe{flex:1;display:flex;align-items:center;gap:6px;margin:14px 0 2px;min-height:64px}
-  .cop-tappe span{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
-  .cop-tappe span b{font-size:.95rem;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cop-tappe span small{font-size:.75rem;opacity:.8}
-  .cop-tappe span::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;opacity:.85;margin-bottom:4px}
-  .cop-tappe span.ora::before{opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+  .cop-tappe button{padding:0;background:none;color:inherit;border:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+  .cop-tappe button b{font-size:.95rem;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cop-tappe button small{font-size:.75rem;opacity:.8}
+  .cop-tappe button::before{content:"";width:12px;height:12px;border-radius:50%;background:#fff;opacity:.85;margin-bottom:4px}
+  .cop-tappe button.ora::before{opacity:1;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
   .cop-tappe i{flex:0 0 14px;height:2px;margin-top:-30px;background:rgba(255,255,255,.5)}
   .home .meteo-cambio{margin-bottom:6px}
   .copertina>b{font-size:2.5rem;font-weight:500;letter-spacing:-.02em;margin-top:4px}
@@ -628,7 +644,12 @@
   .home-ore .orologi{margin-top:10px;gap:0;background:var(--surface);border-radius:18px;padding:4px}
   .home-ore .quadrante{background:transparent!important;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 6px!important}
   .home-ore .q-nome{margin:0!important} .home-ore .q-schermo{padding:0!important}
-  .home-ore .q-ora{font-size:1.55rem!important}
+  .home-ore .q-ora{font-size:clamp(1.05rem,5.2vw,1.45rem)!important;white-space:nowrap}
+  .home-ore .orologi{display:grid!important;grid-template-columns:1fr 1fr}
+  .home-ore .quadrante{min-width:0;gap:6px!important;padding:8px 4px!important;overflow:hidden}
+  .home-ore .q-nome{font-size:.82rem!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home-ore .q-band{width:20px;height:20px}
+  .pg-citta{padding:0;background:none;border:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--teal) 50%,transparent);text-underline-offset:4px;text-decoration-thickness:2px}
   .home .orologi{margin-top:10px;gap:8px}
   .home .quadrante{padding:8px 8px 8px;border-radius:18px}
   .home .q-ora{font-size:clamp(1.8rem,9vw,2.2rem)}
@@ -988,7 +1009,7 @@
 <!-- Marchio dell'agenzia e identità dell'app: pubblici, scritti dal generatore Itinera. -->
 <script id="marchio" type="application/json">{"app":{"id":"sesto-continente--prova","nome":"Prova"},"stile":{"id":"classico","accento":null},"agenzia":{"nome":"Il Sesto Continente","colore":"#a87b00","telefono":"030 2650478","email":"info@ilsestocontinente.com","sito":"https://www.ilsestocontinente.com","indirizzo":"Via Kennedy 40, Torbole Casaglia (BS)","orari":"Lun–sab 9–12, lun–ven anche 15–19","whatsapp":"339 235 7975","logo":"logo.png"},"consulente":null,"cloud":{"url":"https://igcfibqofhmvyyhuserf.supabase.co","key":"sb_publishable_Uku0KpQkmX9lLSzOggFpVw_gzne2aVA","tabella":"itinera_sync"},"google":{"chiave":"AIzaSyD-_a1JKQu8HY9H8u4bjV6Kko1cWJS5cTA"}}</script>
 <!-- Dati del viaggio cifrati (AES-GCM): si leggono solo con il codice del cliente. Scritti dal generatore. -->
-<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"4ObZI6LzlyMOrgR6BejiZQ==","iv":"JM/LIQ+Zei5VUyBu","ct":"ZkA1ITJaXvqLxYIJnHdrM9lxZCOUPKtr6XbyLFfnrOpcnQOMdfI7koiWVGsFcNTqUgeA377tzDOYi2MaGBpqEukvhdDtesx1shYzYEEpemhB0/Mz+YxwUvTFUpAYkmx3hJzSi09Be8uT0iex1fvfmRyG5a2a+tE8zVUam/Jpdh02/iB/UjVYU8lDjB2aIX+8lRmOgUV7VH5i/lQUJc/RYieDrUXqZyJ5xpaWpgr4n8fzvR3k5WUv8STqmnPOfRdavvmgHuiMliz2aLAXEPohFyg8vaf8Pj67HFa3cxcUkFP3rZ7RG/Rv9PkolSMbiq1EfJN9gSLvrCRP3hPjYm1p/WiXT2GL84HqTWvaTriUhDuxc0d0IoEHGKjQjzrDRnkVPVwY+4pYI3p27XdIjE0ByfRlDp3Vg1iJ6HK23QNbF0cr+n0AKB5XebRPdwiN7oBFw9vVUyRq8lxxjE2YoDwJiHzLHbD7J6gVE1qWgHFK/MfIYZu8O1mTAUdu1Jyqs/oPCXE="}</script>
+<script id="seme" type="application/json">{"v":1,"it":310000,"salt":"KYsKPe3VQmG2cB9F8gGkDw==","iv":"RRLjbwsWnqYpnEoB","ct":"MN3x/AECEQwyhkRk2nsyUFjXB6Z3lScYDIo/Nej5pFAKj1uSA7vD2/7sDMK7xYfxri++jFWOdTi5qxE2e5ANCcep83YEZuxt4Z8FJlPnxTMK+9O2RcO2RXx7bUoDxbjxNhMCVXON4fVD3+bIhMqmVuHSkIsZQzCrwwxDCve/7jVTBEbxD2Y2H1wuab5aQ1af8w+gXF0yeQNmdf3Mf5vLSgGWH9x8bNUCvvHF2alsOyfPdpIZzFry6PjEWHqNyIp/kpnI4XB5hVkaIdZoqe3Rv8NJIrHqdyNRoE3U1WlM4lx3YKWeKwSzu/PZqvwbhuukRsAFEgo1IIilm5G/Wf76K7up/J88e5MEtcKLgrRom4pS63l2JyRpXHVHvK/gm4JsWnSq8a/PwSYwOFfgGCV1fpu0xbrNbYt/JJo9CQfiYhQrBYSVvAu8fgT4f6P5SEMxNQYSgf6rap/8Qqdp/bxa0VoSNTymOWUekr3D9M9BPZaYvKd83251/Vpj25S3DrdpfR4="}</script>
 
 <script>
 'use strict';
@@ -999,7 +1020,7 @@
    file (blocco "seme") e nel cloud (Supabase, stessa tabella di CHO):
    senza il codice del viaggio nessuno li può leggere.
    ==================================================================== */
-const VERSIONE = '4.27.202701020657';
+const VERSIONE = '4.29.202701020702';
 const VERSIONE_BREVE = (() => { const m = /^(\d+\.\d+)\.(\d{4})(\d{2})(\d{2})/.exec(VERSIONE); if(!m) return VERSIONE;
   return m[1] + ' · ' + new Date(+m[2], +m[3] - 1, +m[4]).toLocaleDateString('it-IT', { day:'numeric', month:'short', year:'numeric' }); })();  // scritta dal generatore: cambia a ogni nuova generazione e fa comparire l'avviso Aggiorna
 const MARCHIO = (() => { try{ return JSON.parse(document.getElementById('marchio').textContent); }catch(e){ return { app:{ id:'itinera', nome:'Il tuo viaggio' }, agenzia:{} }; } })();
@@ -1763,7 +1784,7 @@ function vistaOggi(){
       <small>${esc(MARCHIO.app.nome || v.titolo || '')}</small>
       ${prima ? `<b>${nGiorni === 0 ? 'Si parte!' : nGiorni === 1 ? 'Domani' : nGiorni + ' giorni'}</b><span>${nGiorni > 1 ? 'alla partenza · ' : ''}${fmtD(v.partenza, { day:'numeric', month:'long' })}</span>`
         : `<b>Giorno ${giorniTra(v.partenza, oggi) + 1}</b><span>di ${totale}${notte ? ' · ' + esc(notte.citta) : ''} · ${fmtD(oggi, { weekday:'long', day:'numeric', month:'long' })}</span>`}
-      <div class="cop-tappe">${tappeNotte().map(x => `<span class="${notte && notte.id === x.id ? 'ora' : ''}"><b>${esc(x.citta)}</b><small>${fmtD(x.dal, { day:'numeric', month:'short' })}</small></span>`).join('<i></i>')}</div>
+      <div class="cop-tappe">${tappeNotte().map(x => `<button class="${notte && notte.id === x.id ? 'ora' : ''}" data-a="citta" data-id="${x.id}" aria-label="Guida di ${esc(x.citta)}"><b>${esc(x.citta)}</b><small>${fmtD(x.dal, { day:'numeric', month:'short' })}</small></button>`).join('<i></i>')}</div>
       ${prima && andata ? `<button class="cop-volo" data-a="dett" data-k="voli" data-id="${andata.id}"><span>${bandiera('it')}<b>${esc(iata(andata.origine))}</b>${esc(ora(andata.partenza))}</span>${ic('aereo')}<span>${bandiera(v.bandiera)}<b>${esc(iata((arr || andata).destinazione))}</b>${esc(ora((arr || andata).arrivo))}</span></button>` : ''}
     </div>`;
   return `    ${copertina}
@@ -1972,7 +1993,7 @@ function vistaProgramma(){
   const T = tappeDelGiorno(g);
   return `<div class="pg-giorni" id="pg-giorni">${G.map(x => { const d = new Date(x.data + 'T12:00:00');
       return `<button class="pg-g ${x.id === g.id ? 'on' : ''} ${x.data === oggi ? 'oggi' : ''}" data-a="giornoSel" data-id="${x.id}" style="--c:${esc(tappa(x.tappa).colore)}"><i>${d.toLocaleDateString('it-IT', { weekday:'short' })}</i><b>${d.getDate()}</b><span class="pg-punto"></span></button>`; }).join('')}</div>
-    <div class="pg-testa"><button class="pg-piu" data-a="aggiungiGiorno" data-id="${g.id}" aria-label="Aggiungi qualcosa a questa giornata">${ic('piu')}</button><h2>Giorno ${i + 1} · ${esc(t.citta || '')}</h2>
+    <div class="pg-testa"><button class="pg-piu" data-a="aggiungiGiorno" data-id="${g.id}" aria-label="Aggiungi qualcosa a questa giornata">${ic('piu')}</button><h2>Giorno ${i + 1} · <button class="pg-citta" data-a="citta" data-id="${t.id}">${esc(t.citta || '')}</button></h2>
       <p>${fmtD(g.data, { weekday:'long', day:'numeric', month:'long' })}${g.titolo && !/^giorno\s*\d/i.test(g.titolo) && g.titolo !== t.citta && !vociTrasferimento(g).length ? ' · ' + esc(g.titolo) : ''}</p>
       ${h ? `<button class="pg-hotel" data-a="dett" data-k="alloggi" data-id="${h.id}">${ic('letto')}<span>${esc(h.nome)}</span></button>` : ''}</div>
     ${miniMappa(g, T, h)}
@@ -2217,6 +2238,52 @@ function trasferimentiHotel(t){
       <ol>${vociTrasferimento(g).map(v => `<li>${v.ora ? `<i>${esc(v.ora)}</i>` : ''}<span>${esc(v.t)}${linkOk(v.u) ? ` <a href="${esc(v.u)}" target="_blank" rel="noopener">Apri il sito</a>` : ''}</span></li>`).join('')}</ol></details>`;
   }).join('');
 }
+/* guida della città (richiesta dell'utente): si apre dalle città della copertina in Home, da Viaggio › Città e dal titolo del giorno nel Programma.
+   L'agenzia la scrive nello Studio (scheda Città): tappa.guida = testo con i titoli delle sezioni su righe che iniziano con "## ",
+   tappa.quartieri = una riga per quartiere «Nome | lat | lon | breve descrizione». La piantina è disegnata nell'app (niente Google, va anche senza rete). */
+function quartieriDi(x){
+  return String(x.quartieri || '').split('\n').map(r => r.split('|').map(s => s.trim())).filter(r => r[0] && !isNaN(parseFloat(r[1])) && !isNaN(parseFloat(r[2])))
+    .map(([nome, lat, lon, d]) => ({ nome, lat:parseFloat(lat), lon:parseFloat(lon), d:d || '' }));
+}
+function sezioniGuida(testo){
+  const parti = String(testo || '').split(/\n(?=##\s)/), intro = parti[0].startsWith('## ') ? '' : parti.shift();
+  return { intro:(intro || '').trim(), sezioni:parti.map(s => { const [tt, ...r] = s.replace(/^##\s*/, '').split('\n'); return { t:tt.trim(), testo:r.join('\n').trim() }; }).filter(s => s.t) };
+}
+const primaFrase = g => { const i = sezioniGuida(g).intro; const m = i.match(/^[^.!?]*[.!?]/); return (m ? m[0] : i).slice(0, 110); };
+const datePeriodo = x => { const n = x.dal && x.al ? giorniTra(x.dal, x.al) : 0; return x.dal ? `${fmtD(x.dal, { day:'numeric', month:'short' })}${x.al && x.al !== x.dal ? ' – ' + fmtD(x.al, { day:'numeric', month:'short' }) : ''}${n ? ` · ${n} ${n === 1 ? 'notte' : 'notti'}` : x.solo ? ' · in giornata' : ''}` : ''; };
+function miniCitta(x, cls = ''){
+  const Q = quartieriDi(x), H = hotelScelti().filter(h => h.tappa === x.id && conPos(h));
+  const P = Q.length ? Q : vis('luoghi').filter(l => l.tappa === x.id && conPos(l)).map(l => ({ nome:l.nome, lat:l.lat, lon:l.lon }));
+  const punti = [...P, ...H.map(h => ({ lat:h.lat, lon:h.lon }))];
+  const W = cls ? 150 : 340, Hh = cls ? 110 : 230, m = cls ? 16 : 34;
+  if(!punti.length) return `<svg class="cg-mappa ${cls}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><rect width="${W}" height="${Hh}" rx="18" fill="color-mix(in srgb,${esc(x.colore || '#888')} 10%,#fff)"/></svg>`;
+  let [a, b, c, d] = [Math.min(...punti.map(p => p.lat)), Math.max(...punti.map(p => p.lat)), Math.min(...punti.map(p => p.lon)), Math.max(...punti.map(p => p.lon))];
+  const kx = Math.cos((a + b) / 2 * Math.PI / 180), sx = Math.max((d - c) * kx, 0.004), sy = Math.max(b - a, 0.004);
+  const sc = Math.min((W - 2 * m) / sx, (Hh - 2 * m) / sy), ox = (W - sx * sc) / 2, oy = (Hh - sy * sc) / 2;
+  const X = lon => ox + ((lon - c) * kx + (sx - (d - c) * kx) / 2) * sc, Y = lat => oy + ((b - lat) + (sy - (b - a)) / 2) * sc;
+  const col = esc(x.colore || 'var(--teal)');
+  return `<svg class="cg-mappa ${cls}" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Piantina di ${esc(x.citta)}">
+    <rect width="${W}" height="${Hh}" rx="18" fill="color-mix(in srgb,${col} 8%,#fff)"/>
+    ${P.map(p => `<circle cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${cls ? 12 : 26}" fill="${col}" opacity=".16"/>`).join('')}
+    ${P.map(p => `<circle cx="${X(p.lon).toFixed(1)}" cy="${Y(p.lat).toFixed(1)}" r="${cls ? 3 : 4.5}" fill="${col}"/>`).join('')}
+    ${cls ? '' : P.map(p => `<text x="${X(p.lon).toFixed(1)}" y="${(Y(p.lat) - 9).toFixed(1)}" text-anchor="middle" class="cg-et">${esc(p.nome)}</text>`).join('')}
+    ${H.map(h => `<g transform="translate(${X(h.lon).toFixed(1)},${Y(h.lat).toFixed(1)})"><circle r="${cls ? 5 : 8}" fill="#e0457b" stroke="#fff" stroke-width="2"/></g>`).join('')}
+  </svg>`;
+}
+function foglioCitta(id){
+  const x = trova('tappe', id); if(!x) return testaFoglio('Città');
+  const G = sezioniGuida(x.guida), Q = quartieriDi(x), h = hotelScelti().find(a => a.tappa === x.id);
+  return `${testaFoglio(x.citta)}
+    <div class="cg" style="--c:${esc(x.colore || 'var(--teal)')}">
+      <p class="cg-date">${esc(datePeriodo(x))}${h ? ` · <span class="cg-hotel">${esc(h.nome)}</span>` : ''}</p>
+      ${miniCitta(x)}
+      ${Q.length ? `<p class="cg-leg">${h ? '<i class="cg-pall"></i>il vostro hotel · ' : ''}i quartieri principali</p>` : ''}
+      ${G.intro ? `<div class="cg-intro">${G.intro.split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>` : `<p class="cg-vuoto">L'agenzia non ha ancora scritto la guida di ${esc(x.citta)}.</p>`}
+      ${Q.length ? `<details class="cg-sez" open><summary>Quartieri</summary><ul class="cg-q">${Q.map(q => `<li><b>${esc(q.nome)}</b>${q.d ? `<span>${esc(q.d)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+      ${G.sezioni.map(s => `<details class="cg-sez"><summary>${esc(s.t)}</summary>${s.testo.split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')}</details>`).join('')}
+      <button class="btn full" data-a="cittaMappa" data-id="${x.id}" style="margin-top:14px">${ic('mappa')}Apri ${esc(x.citta)} sulla mappa</button>
+    </div>`;
+}
 function vistaViaggio(){
   const sez = S.viaggioSez || sezViaggioDefault();
   const voli = vis('voli');
@@ -2246,11 +2313,14 @@ function vistaViaggio(){
         ${trasferimentiHotel(t)}
       </div>`;
     }).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
+  }else if(sez === 'citta'){
+    corpo = vis('tappe').sort((a, b) => (a.dal || '').localeCompare(b.dal || '')).map(x => `<button class="cg-riga" style="--c:${esc(x.colore || 'var(--teal)')}" data-a="citta" data-id="${x.id}">
+      ${miniCitta(x, 'piccola')}<span class="cg-t"><b>${esc(x.citta)}</b><small>${esc(datePeriodo(x))}</small><span>${esc(primaFrase(x.guida) || 'Guida della città')}</span></span>${ic('chev-r')}</button>`).join('') || '<div class="vuoto">Nessuna città inserita.</div>';
   }else{
     corpo = vis('info').map(x => `<button class="riga" style="--c:var(--teal)" data-a="dett" data-k="info" data-id="${x.id}">
       <div class="ic">${ic('info')}</div><div class="testo"><div class="nome">${esc(x.titolo)}</div></div><span class="vai">${ic('chev-r')}</span></button>`).join('') || '<div class="vuoto">Nessuna informazione.</div>';
   }
-  return `<div class="segmenti">${[['voli', 'aereo', 'Voli'], ['hotel', 'letto', 'Hotel'], ['info', 'info', 'Info']].map(([k, i, n]) =>
+  return `<div class="segmenti">${[['voli', 'aereo', 'Voli'], ['hotel', 'letto', 'Hotel'], ['citta', 'pin', 'Città'], ['info', 'info', 'Info']].map(([k, i, n]) =>
       `<button class="${sez === k ? 'on' : ''}" data-a="sezViaggio" data-v="${k}">${ic(i)}${n}</button>`).join('')}</div>${corpo}`;
 }
 /* Servizi: la tua agenzia (chiama, WhatsApp) e le scorciatoie alle app utili in viaggio, scelte in base al paese */
@@ -2592,6 +2662,7 @@ function vistaFoglio(){
   let dentro;
   if(sh.tipo === 'impostazioni') dentro = foglioImpostazioni();
   else if(sh.tipo === 'ritaglio') dentro = foglioRitaglio();
+  else if(sh.tipo === 'citta') dentro = foglioCitta(sh.id);
   else if(sh.tipo === 'giorno') dentro = foglioGiorno();
   else if(sh.tipo === 'giornoVista') dentro = foglioGiornoVista();
   else if(sh.tipo === 'cambio') dentro = foglioCambio();
@@ -2935,6 +3006,8 @@ const A = {
   },
   ritaglioUsa(){ ritaglioUsa(); },
   ritaglioAnnulla(){ ritaglioChiudi(); S.sheet = { tipo:'impostazioni' }; render(); },
+  citta(d){ S.sheet = { tipo:'citta', id:d.id }; render(); },
+  cittaMappa(d){ const x = trova('tappe', d.id); S.sheet = null; S.tab = 'luoghi'; S.filtro = 'tutti'; S.giornoMappa = null; render(); if(x && x.lat) setTimeout(() => MOT.vola && MOT.vola(x.lat, x.lon, x.zoom || 13), 300); },
   togliFoto(){ const r = JSON.parse(JSON.stringify(trova('viaggiatori', io()))); delete r.foto; salva('viaggiatori', r); ridisegnaAvatarMappa(); render(); },
   dettaCerca(){
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, inp = document.getElementById('mcerca-q'), mic = document.querySelector('.m-mic');
